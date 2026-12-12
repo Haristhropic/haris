@@ -52,14 +52,7 @@ function LenisSync() {
 export default function SmoothScroll({children}) {
   const reduced = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Intro lock: body scroll is held while the intro plays, then released (as on the original).
-  useEffect(() => {
-    if (reduced) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const t = setTimeout(() => { document.body.style.overflow = prevOverflow; }, 900);
-    return () => { clearTimeout(t); document.body.style.overflow = prevOverflow; };
-  }, [reduced]);
+  // Scroll locking during load is owned by PageLoader (it covers the intro window).
 
   if (reduced) return <>{children}</>;
   return (

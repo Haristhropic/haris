@@ -2,6 +2,7 @@ import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PageLoader from "@/components/PageLoader";
 
 // All typography uses the Helvetica Neue system stack (see --sans in globals.css).
 
@@ -28,6 +29,7 @@ export default function RootLayout({children}) {
           <main>{children}</main>
           <Footer />
         </SmoothScroll>
+        <PageLoader />
       </body>
     </html>
   );
