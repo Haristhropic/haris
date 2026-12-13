@@ -15,6 +15,11 @@ export const metadata = {
     siteName: "Rahmad Haris",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Rahmad Haris — Cloud & DevOps Engineer",
+    description: "Cloud and DevOps engineer for websites, stores, platforms and apps. Infrastructure, CI/CD, containers and security, built to run reliably.",
+  },
   other: {"page-type": "service", "site-kind": "other"},
 };
 
