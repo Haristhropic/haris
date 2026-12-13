@@ -4,7 +4,7 @@
 import {useMemo, useState} from "react";
 import Link from "next/link";
 import {useRouter} from "next/navigation";
-import {CATEGORIES, CATEGORY_LABELS} from "./constants";
+import {CATEGORIES, CATEGORY_LABELS, isValidSlug} from "@/lib/vocabulary";
 import ImageSlot from "./ImageSlot";
 import {rowUrl} from "@/lib/cloudinary";
 
@@ -17,7 +17,6 @@ const blank = () => ({
 
 const medUrl = (r) => rowUrl(r);
 const fmt = (d) => (d ? new Intl.DateTimeFormat("id-ID", {day: "numeric", month: "short", year: "numeric"}).format(new Date(d)) : "");
-const slugOk = (s) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s);
 
 function Thumb({src, alt}) {
   const [bad, setBad] = useState(false);
@@ -63,7 +62,7 @@ export default function ProjectsEditor({initial, media}) {
 
   const save = async (p) => {
     const key = p._key;
-    if (!slugOk(p.slug)) return setMsg((m) => ({...m, [key]: {t: "e", text: "Slug wajib: huruf kecil, angka, tanda hubung."}}));
+    if (!isValidSlug(p.slug)) return setMsg((m) => ({...m, [key]: {t: "e", text: "Slug wajib: huruf kecil, angka, tanda hubung."}}));
     if (!p.title.trim()) return setMsg((m) => ({...m, [key]: {t: "e", text: "Judul wajib diisi."}}));
     setBusy((b) => ({...b, [key]: true}));
     const payload = {...p, story: p.story.filter((s) => s.trim()), outcomes: p.outcomes.filter((s) => s.trim())};
@@ -112,7 +111,7 @@ export default function ProjectsEditor({initial, media}) {
           const key = p._key;
           const isNew = key === "__new";
           const isOpen = open.has(key);
-          const slugReady = slugOk(p.slug);
+          const slugReady = isValidSlug(p.slug);
           const m = msg[key];
           return (
             <article key={key} className={`ad-item${isOpen ? " open" : ""}`}>

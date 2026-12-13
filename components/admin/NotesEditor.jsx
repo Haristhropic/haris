@@ -3,14 +3,13 @@
 import {useMemo, useState} from "react";
 import Link from "next/link";
 import {useRouter} from "next/navigation";
-import {CATEGORIES, CATEGORY_LABELS} from "./constants";
+import {CATEGORIES, CATEGORY_LABELS, isValidSlug} from "@/lib/vocabulary";
 import ImageSlot from "./ImageSlot";
 import {rowUrl} from "@/lib/cloudinary";
 
 const blank = () => ({_key: "__new", slug: "", title: "", meta: "", description: "", lead: "", category: "websites", position: 0, tags: "Field notes", body: ""});
 const medUrl = (r) => rowUrl(r);
 const fmt = (d) => (d ? new Intl.DateTimeFormat("id-ID", {day: "numeric", month: "short", year: "numeric"}).format(new Date(d)) : "");
-const slugOk = (s) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s);
 
 function Thumb({src}) {
   const [bad, setBad] = useState(false);
@@ -41,7 +40,7 @@ export default function NotesEditor({initial, media}) {
 
   const save = async (n) => {
     const key = n._key;
-    if (!slugOk(n.slug)) return setMsg((m) => ({...m, [key]: {t: "e", text: "Slug wajib: huruf kecil, angka, tanda hubung."}}));
+    if (!isValidSlug(n.slug)) return setMsg((m) => ({...m, [key]: {t: "e", text: "Slug wajib: huruf kecil, angka, tanda hubung."}}));
     if (!n.title.trim()) return setMsg((m) => ({...m, [key]: {t: "e", text: "Judul wajib diisi."}}));
     setBusy((b) => ({...b, [key]: true}));
     const res = await fetch("/api/admin/notes", {
@@ -84,7 +83,7 @@ export default function NotesEditor({initial, media}) {
           const key = n._key;
           const isNew = key === "__new";
           const isOpen = open.has(key);
-          const slugReady = slugOk(n.slug);
+          const slugReady = isValidSlug(n.slug);
           const m = msg[key];
           return (
             <article key={key} className={`ad-item${isOpen ? " open" : ""}`}>

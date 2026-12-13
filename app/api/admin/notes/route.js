@@ -2,9 +2,7 @@ import {NextResponse} from "next/server";
 import {revalidatePath} from "next/cache";
 import {requireAdmin} from "@/lib/admin-guard";
 import {listNotes, upsertNote, deleteNote} from "@/lib/db";
-
-const CATEGORIES = ["websites", "stores", "platforms", "personal", "apps"];
-const slugOk = (s) => typeof s === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s);
+import {CATEGORIES, isValidSlug} from "@/lib/vocabulary";
 
 export async function GET() {
   const denied = await requireAdmin();
@@ -16,7 +14,7 @@ export async function POST(req) {
   const denied = await requireAdmin();
   if (denied) return denied;
   const n = await req.json().catch(() => null);
-  if (!n || !slugOk(n.slug) || !n.title?.trim()) {
+  if (!n || !isValidSlug(n.slug) || !n.title?.trim()) {
     return NextResponse.json({error: "Slug dan judul wajib diisi (slug: huruf kecil, angka, tanda hubung)."}, {status: 400});
   }
   if (!CATEGORIES.includes(n.category)) {

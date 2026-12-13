@@ -1,9 +1,9 @@
 import Link from "next/link";
 import {Fragment} from "react";
+import {NAV} from "@/lib/vocabulary";
 import BackToTop from "./BackToTop";
 import FooterClouds3D from "./FooterClouds3D";
 
-const FOOT_NAV = [["Work", "/work"], ["Notes", "/notes"], ["About", "/about"], ["Contact", "/contact"]];
 const lines = (s) => String(s || "").split("\n");
 const withBreaks = (s) => {
   const ls = lines(s);
@@ -17,7 +17,7 @@ export default function Footer({site}) {
       <div className="closing-main">
         <div className="closing-top">
           <nav className="foot-nav" aria-label="Footer">
-            {FOOT_NAV.map(([t, u]) => <Link key={u} href={u}>{t}</Link>)}
+            {NAV.map(([t, u]) => <Link key={u} href={u}>{t}</Link>)}
           </nav>
           <FooterClouds3D />
         </div>

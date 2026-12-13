@@ -7,7 +7,7 @@
 import {useEffect, useLayoutEffect, useRef, useState} from "react";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
-import {NAV} from "@/lib/data";
+import {NAV} from "@/lib/vocabulary";
 
 export default function Header({menuMeta = "Sidoarjo, Indonesia — Available worldwide"}) {
   const dialogRef = useRef(null);

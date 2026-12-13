@@ -10,8 +10,9 @@ import Link from "next/link";
 import {useRouter} from "next/navigation";
 import {captureFlight} from "@/lib/flight";
 import SmartImg from "./SmartImg";
+import {CATEGORIES, CATEGORY_LABELS_PUBLIC} from "@/lib/vocabulary";
 
-const FILTERS = [["all", "All"], ["websites", "Websites"], ["stores", "Stores"], ["platforms", "Platforms"], ["personal", "Personal sites"], ["apps", "Apps"]];
+const FILTERS = [["all", "All"], ...CATEGORIES.map((c) => [c, CATEGORY_LABELS_PUBLIC[c]])];
 
 function Row({w, i, building, onEnter, onCapture}) {
   const {slug, title, desc, role, year, industry} = w;

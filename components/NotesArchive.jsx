@@ -5,9 +5,7 @@
 import {useState} from "react";
 import Link from "next/link";
 import SmartImg from "./SmartImg";
-
-const CAT_ORDER = ["websites", "stores", "platforms", "personal", "apps"];
-const CAT_LABELS = {websites: "Websites", stores: "Stores", platforms: "Platforms", personal: "Personal sites", apps: "Apps"};
+import {CATEGORIES, CATEGORY_LABELS_PUBLIC} from "@/lib/vocabulary";
 const ACCENTS = ["#b8a888", "#8a9a8e", "#c9b8a3", "#7d8b96", "#a98a68", "#98a48f"];
 
 function Media({accent, phone, slug, img}) {
@@ -38,7 +36,7 @@ function CardBody({n}) {
 
 export default function NotesArchive({notes}) {
   const [filter, setFilter] = useState("all");
-  const filters = [["all", "All"], ...CAT_ORDER.filter((c) => notes.some((n) => n.cat === c)).map((c) => [c, CAT_LABELS[c]])];
+  const filters = [["all", "All"], ...CATEGORIES.filter((c) => notes.some((n) => n.cat === c)).map((c) => [c, CATEGORY_LABELS_PUBLIC[c]])];
   const visible = notes.filter((n) => filter === "all" || n.cat === filter);
   const count = (f) => f === "all" ? notes.length : notes.filter((n) => n.cat === f).length;
   const [lead, ...rest] = visible;
