@@ -44,8 +44,6 @@ body.menu-open .overlay{visibility:visible;opacity:1}
 .hero-h{margin:0;font-size:clamp(42px,6.1vw,77px);font-weight:500;line-height:.94;letter-spacing:-.03em;text-transform:uppercase}
 .hero-h .mask{display:block;overflow:hidden}
 .hero-h .mask b{display:block;font-weight:500;animation:rise 1s var(--ease) both}
-/* Entrance animations stay paused until the loader finishes (lib/loaded.js toggles .app-ready). */
-html:not(.app-ready) .hero-h .mask b,html:not(.app-ready) .idx>li,html:not(.app-ready) .note-card,html:not(.app-ready) .flight-target{animation-play-state:paused}
 .hero-h .mask:nth-child(2) b{animation-delay:.08s}.hero-h .mask:nth-child(3) b{animation-delay:.16s}.hero-h .mask:nth-child(4) b{animation-delay:.24s}
 @keyframes rise{from{transform:translateY(105%)}to{transform:none}}
 .hero-bio{margin:41px 0 0;font-size:24px;line-height:1.6;letter-spacing:-.01em;max-width:379px}
@@ -384,19 +382,6 @@ body{overflow-wrap:break-word}
 .error-home:hover{background:var(--ink);color:var(--bg);text-decoration:none}
 .error-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 .error-link{font-weight:600}
-.loader{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
-.loader-mark{font-weight:700;font-size:20px;letter-spacing:.02em}
-.loader-track{position:relative;display:block;width:160px;height:1px;background:var(--hair);overflow:hidden}
-.loader-progress{position:absolute;inset:0;width:100%;height:100%;opacity:0}
-.loader-fill{display:block;height:100%;width:38%;background:var(--ink);animation:loadslide 1.1s ease-in-out infinite}
-@keyframes loadslide{0%{transform:translateX(-110%)}100%{transform:translateX(420%)}}
-.loader-text{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-/* --- page loader overlay (first load ~1.8s, navigations ~0.9s) --- */
-.page-loader{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .65s cubic-bezier(.22,1,.36,1);animation:loaderIn .55s cubic-bezier(.22,1,.36,1)}
-@keyframes loaderIn{from{opacity:0}to{opacity:1}}
-.page-loader canvas{transition:transform .65s cubic-bezier(.22,1,.36,1)}
-.page-loader.done{opacity:0}
-.page-loader.done canvas{transform:translateY(10px) scale(.98)}
 /* --- fixed frosted-glass header --- */
 html{scroll-padding-top:64px}
 main{padding-top:64px}

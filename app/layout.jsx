@@ -1,7 +1,7 @@
 import "./globals.css";
 
-// Root shell only. The public site's chrome (header, footer, loader, smooth
-// scroll) lives in app/(site)/layout.jsx; the admin area has its own shell in
+// Root shell only. The public site's chrome (header, footer, smooth scroll)
+// lives in app/(site)/layout.jsx; the admin area has its own shell in
 // app/admin/layout.jsx, so the two never share navigation.
 export const metadata = {
   title: {default: "Rahmad Haris — Cloud & DevOps Engineer", template: "%s — Rahmad Haris"},

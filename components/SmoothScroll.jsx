@@ -52,8 +52,6 @@ function LenisSync() {
 export default function SmoothScroll({children}) {
   const reduced = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Scroll locking during load is owned by PageLoader (it covers the intro window).
-
   if (reduced) return <>{children}</>;
   return (
     <ReactLenis root options={{autoRaf: false, duration: 1.1, lerp: 0.1, smoothWheel: true, wheelMultiplier: 1, touchMultiplier: 1.5}}>
