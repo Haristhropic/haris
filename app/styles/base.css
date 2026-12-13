@@ -37,5 +37,4 @@ body.menu-open .overlay{visibility:visible;opacity:1}
 .sec-label{font-size:12px;font-weight:500;letter-spacing:.025em;text-transform:uppercase;color:var(--muted);margin:56px auto 0;max-width:1166px}
 /* placeholder visuals */
 .ph{background:linear-gradient(135deg,var(--acc,#ccc) 0%,#f4f1ec 52%,#8f867d 130%);position:relative;overflow:hidden}
-.ph:after{content:"";position:absolute;inset:auto -8% -30% 20%;height:68%;background:rgba(255,255,255,.32);transform:rotate(-4deg)}
 .ph figcaption{position:absolute;left:14px;bottom:12px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:rgba(23,23,23,.65);text-transform:uppercase;z-index:1}
