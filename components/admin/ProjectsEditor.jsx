@@ -121,7 +121,7 @@ export default function ProjectsEditor({initial, media}) {
                   <b>{p.title || (isNew ? "Project baru" : p.slug)}</b>
                   <span>{p.slug || "slug-belum-diisi"}{isNew ? " · belum disimpan" : ""}</span>
                 </span>
-                <span className={`ad-status ${p.status}`}><i aria-hidden="true" />{p.status === "launched" ? "Launched" : "Building"}</span>
+                <span className={`ad-status ${p.status}`}>{p.status === "launched" ? "Launched" : "Building"}</span>
                 <span className="ad-cat">{p.category}</span>
                 <svg className="ad-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="m5 8 5 5 5-5"/></svg>
               </button>

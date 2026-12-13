@@ -51,7 +51,7 @@ export default function AdminShell({children, unread = 0}) {
       <div className="ad-body">
         <header className="ad-topbar">
           <p className="ad-crumb">Admin <span aria-hidden="true">/</span> <b>{current?.[1] || "Dashboard"}</b></p>
-          <a className="ad-live" href="/" target="_blank" rel="noreferrer"><i />Situs live ↗</a>
+          <a className="ad-live" href="/" target="_blank" rel="noreferrer">Situs live ↗</a>
         </header>
         <div className="ad-main">{children}</div>
       </div>

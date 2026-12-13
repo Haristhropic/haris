@@ -40,7 +40,6 @@
 .ad-crumb{font-size:12px;color:var(--ad-muted);display:flex;align-items:center;gap:8px;letter-spacing:.02em}
 .ad-crumb b{color:var(--ad-ink);font-weight:600}
 .ad-live{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--ad-muted)}
-.ad-live i{width:6px;height:6px;background:var(--ad-ink)}
 .ad-live:hover{color:var(--ad-ink)}
 .ad-main{padding:clamp(26px,3.6vw,44px) clamp(20px,3.4vw,42px) 96px;max-width:1180px;width:100%}
 
@@ -92,16 +91,11 @@ a.ad-row:hover{background:var(--ad-wash)}
 .ad-row-time{font-size:11px;color:var(--ad-faint);white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .ad-kind{font-size:10px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ad-faint);width:62px;flex:none}
 .ad-cat{font-size:10px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ad-faint);white-space:nowrap;flex:none}
-.ad-dot{width:6px;height:6px;background:var(--ad-ink);flex:none}
-.ad-dot.off{background:transparent;border:1px solid var(--ad-line-2)}
 .ad-empty{padding:22px 0;color:var(--ad-muted);font-size:12.5px;line-height:1.6;margin:0}
 .ad-empty b{display:block;font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ad-faint);margin-bottom:6px}
 
 /* status marks: type, not pills */
 .ad-status{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ad-muted);white-space:nowrap}
-.ad-status i{width:5px;height:5px;background:var(--ad-ink)}
-.ad-status.building i{background:transparent;border:1px solid var(--ad-ink)}
-.ad-status.building{color:var(--ad-muted)}
 .ad-badge{display:inline-flex;align-items:center;height:20px;padding:0 7px;border:1px solid var(--ad-line-2);font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ad-muted);white-space:nowrap}
 
 /* ---------- forms: site underline fields ---------- */
@@ -212,7 +206,6 @@ a.ad-row:hover{background:var(--ad-wash)}
 .ad-msg:hover{background:var(--ad-wash)}
 .ad-msg.active{background:var(--ad-wash)}
 .ad-msg.active .ad-msg-main b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.ad-msg-dot{margin-top:5px}
 .ad-msg-main{min-width:0;flex:1}
 .ad-msg-main b{display:block;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ad-msg.read .ad-msg-main b{font-weight:500;color:#4e4e4a}

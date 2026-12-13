@@ -74,7 +74,6 @@ export default function MessagesInbox({initial}) {
           {visible.length === 0 && <p className="ad-empty"><b>Kosong</b>{messages.length === 0 ? "Belum ada pesan. Form kontak di situs akan mengisi inbox ini." : "Tidak ada pesan yang cocok dengan pencarian."}</p>}
           {visible.map((m) => (
             <button key={m.id} type="button" className={`ad-msg${m.read ? " read" : ""}${String(m.id) === String(selected) ? " active" : ""}`} onClick={() => open(m)}>
-              <span className={`ad-dot ad-msg-dot${m.read ? " off" : ""}`} />
               <span className="ad-msg-main">
                 <b>{m.name}</b>
                 <span>{m.topic || "Tanpa topik"} — {m.message.slice(0, 60)}</span>

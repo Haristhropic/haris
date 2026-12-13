@@ -57,7 +57,6 @@ export default async function DashboardPage() {
           )}
           {recentMessages.map((m) => (
             <Link key={m.id} className="ad-row" href="/admin/messages">
-              <span className={`ad-dot${m.read ? " off" : ""}`} aria-label={m.read ? "Sudah dibaca" : "Belum dibaca"} />
               <span className="ad-row-main"><b>{m.name}</b><span>{m.topic || "Tanpa topik"} — {m.email}</span></span>
               <span className="ad-row-time">{fmt(m.created_at)}</span>
             </Link>
