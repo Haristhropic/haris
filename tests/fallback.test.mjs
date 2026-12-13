@@ -19,8 +19,8 @@ test("fallback projects are complete in final public shape", () => {
     assert.ok(p.overview.startsWith(p.desc), p.slug);
     assert.ok(CATEGORIES.includes(p.cat), `${p.slug} cat ${p.cat}`);
     assert.ok(p.platform && p.deliverables && p.website, p.slug);
-    assert.equal(p.shots[0], `/shots/${p.slug}-1.jpg`);
-    assert.equal(p.phones[4], `/shots/${p.slug}-m5.jpg`);
+    assert.equal(p.shots[0], `/images/shots/${p.slug}-1.jpg`);
+    assert.equal(p.phones[4], `/images/shots/${p.slug}-m5.jpg`);
   }
 });
 
@@ -29,14 +29,14 @@ test("fallback notes are complete in final public shape", () => {
   for (const n of FALLBACK_NOTES) {
     assert.ok(n.meta && n.desc && n.lead && n.tags, n.slug);
     assert.ok(CATEGORIES.includes(n.cat), `${n.slug} cat ${n.cat}`);
-    assert.equal(n.image, `/notes/${n.slug}.jpg`);
+    assert.equal(n.image, `/images/notes/${n.slug}.jpg`);
     assert.equal(n.body, "");
   }
 });
 
 test("path generators and text fallbacks", () => {
-  assert.equal(shotsFor("x")[5], "/shots/x-6.jpg");
-  assert.equal(phonesFor("x")[0], "/shots/x-m1.jpg");
+  assert.equal(shotsFor("x")[5], "/images/shots/x-6.jpg");
+  assert.equal(phonesFor("x")[0], "/images/shots/x-m1.jpg");
   assert.equal(fallbackOverview("DESC").startsWith("DESC"), true);
   assert.equal(fallbackStory("DESC")[0].startsWith("DESC"), true);
   assert.equal(fallbackStory("DESC").length, 3);

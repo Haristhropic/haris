@@ -1,9 +1,9 @@
 // CV download card: document preview + file facts + download action.
 // The PDF is either an upload stored in Neon (/api/media/site/cv) or the
-// static public/rahmad-haris-cv.pdf fallback.
+// static public/images/cv.pdf fallback.
 export default function CvDownload({cv}) {
   const file = cv?.filename || "rahmad-haris-cv.pdf";
-  const url = cv?.url || "/rahmad-haris-cv.pdf";
+  const url = cv?.url || "/images/cv.pdf";
   const downloadName = file.replace(/\.pdf$/i, "") || "Rahmad-Haris-CV";
   return (
     <section className="cv-section" aria-labelledby="cv-title">

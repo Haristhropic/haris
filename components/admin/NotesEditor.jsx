@@ -11,7 +11,7 @@ export default function NotesEditor({initial, media}) {
   const {items, open, msg, busy, q, setQ, hasDraft, patch, toggle, addDraft, dirty, setItemMsg, setItemBusy, completeSave, completeRemove} = useEditableList(initial);
   const mediaMap = useMediaMap(media);
   const [covers, setCovers] = useState(() =>
-    Object.fromEntries(initial.map((n) => [n.slug, mediaMap[noteCoverKey(n.slug)] || `/notes/${n.slug}.jpg`])));
+    Object.fromEntries(initial.map((n) => [n.slug, mediaMap[noteCoverKey(n.slug)] || `/images/notes/${n.slug}.jpg`])));
 
   const visible = items.filter((n) => {
     const needle = q.trim().toLowerCase();
@@ -56,7 +56,7 @@ export default function NotesEditor({initial, media}) {
           return (
             <article key={key} className={`ad-item${isOpen ? " open" : ""}`}>
               <ItemShell isOpen={isOpen} onToggle={() => toggle(key)} head={<>
-                <Thumb src={covers[n.slug] || mediaMap[noteCoverKey(n.slug)] || (n.slug ? `/notes/${n.slug}.jpg` : "")} />
+                <Thumb src={covers[n.slug] || mediaMap[noteCoverKey(n.slug)] || (n.slug ? `/images/notes/${n.slug}.jpg` : "")} />
                 <span className="ad-item-id"><b>{n.title || (isNew ? "Note baru" : n.slug)}</b><span>{n.slug || "slug-belum-diisi"}</span></span>
                 <span className="ad-cat">{n.category}</span>
                 <span className="ad-row-time">{fmtDate(n.updated_at)}</span>
@@ -108,7 +108,7 @@ export default function NotesEditor({initial, media}) {
                     {!slugReady && <p className="ad-hint">Isi slug dulu, lalu unggah gambar.</p>}
                     <div style={{maxWidth: 380}}>
                       <ImageSlot label="Cover" mediaKey={slugReady ? noteCoverKey(n.slug) : ""}
-                        fallback={slugReady ? `/notes/${n.slug}.jpg` : ""} apiUrl={slugReady ? (mediaMap[noteCoverKey(n.slug)] || "") : ""}
+                        fallback={slugReady ? `/images/notes/${n.slug}.jpg` : ""} apiUrl={slugReady ? (mediaMap[noteCoverKey(n.slug)] || "") : ""}
                         onSaved={(url) => setCovers((c) => ({...c, [n.slug]: url}))} />
                     </div>
                   </div>

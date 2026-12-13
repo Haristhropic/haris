@@ -128,7 +128,7 @@ export default function ContentEditor({initial, media}) {
                 <ListEditor label="Selected projects" items={s.about.clients} onChange={(v) => update(["about", "clients"], v)} />
                 <div style={{maxWidth: 320, marginTop: 6}}>
                   <ImageSlot label="Foto portrait" mediaKey={PORTRAIT_KEY}
-                    fallback="/about-portrait.jpg?v=2" apiUrl={mediaMap[PORTRAIT_KEY] || ""} maxW={1400}
+                    fallback="/images/portrait.jpg?v=2" apiUrl={mediaMap[PORTRAIT_KEY] || ""} maxW={1400}
                     onSaved={() => router.refresh()} />
                 </div>
               </div>

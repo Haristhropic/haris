@@ -13,11 +13,11 @@ function Media({accent, phone, slug, img}) {
     <span className="note-media">
       <span className="note-browser">
         <span className="note-bar" aria-hidden="true"><i /><i /><i /></span>
-        <span className="note-screen ph" style={{"--acc": accent}}><SmartImg src={img || `/notes/${slug}.jpg`} seed={slug} w={800} h={520} loading="lazy" /></span>
+        <span className="note-screen ph" style={{"--acc": accent}}><SmartImg src={img || `/images/notes/${slug}.jpg`} seed={slug} w={800} h={520} loading="lazy" /></span>
       </span>
       {phone && (
         <span className="note-phone" aria-hidden="true">
-          <span className="note-screen ph" style={{"--acc": accent}}><SmartImg src={img || `/notes/${slug}.jpg`} seed={slug} w={800} h={520} loading="lazy" /></span>
+          <span className="note-screen ph" style={{"--acc": accent}}><SmartImg src={img || `/images/notes/${slug}.jpg`} seed={slug} w={800} h={520} loading="lazy" /></span>
         </span>
       )}
     </span>

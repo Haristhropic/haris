@@ -54,9 +54,9 @@ const projects = await sql`select slug from projects order by position`;
 const notes = await sql`select slug from notes order by position`;
 let done = 0;
 for (const {slug} of projects) {
-  for (let n = 1; n <= 6; n++) if (await migrate(projectShotKey(slug, n), pub(`shots/${slug}-${n}.jpg`))) done++;
-  for (let n = 1; n <= 5; n++) if (await migrate(projectPhoneKey(slug, n), pub(`shots/${slug}-m${n}.jpg`))) done++;
+  for (let n = 1; n <= 6; n++) if (await migrate(projectShotKey(slug, n), pub(`images/shots/${slug}-${n}.jpg`))) done++;
+  for (let n = 1; n <= 5; n++) if (await migrate(projectPhoneKey(slug, n), pub(`images/shots/${slug}-m${n}.jpg`))) done++;
 }
-for (const {slug} of notes) if (await migrate(noteCoverKey(slug), pub(`notes/${slug}.jpg`))) done++;
-if (await migrate(PORTRAIT_KEY, pub("about-portrait.jpg"))) done++;
+for (const {slug} of notes) if (await migrate(noteCoverKey(slug), pub(`images/notes/${slug}.jpg`))) done++;
+if (await migrate(PORTRAIT_KEY, pub("images/portrait.jpg"))) done++;
 console.log(`migrated ${done} assets`);

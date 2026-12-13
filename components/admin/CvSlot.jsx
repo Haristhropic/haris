@@ -6,7 +6,7 @@ import {formatBytes} from "@/lib/media";
 
 export default function CvSlot({mediaKey, apiUrl = "", filename = "", size = ""}) {
   const fileRef = useRef(null);
-  const [url, setUrl] = useState(apiUrl || "/rahmad-haris-cv.pdf");
+  const [url, setUrl] = useState(apiUrl || "/images/cv.pdf");
   const [has, setHas] = useState(!!apiUrl);
   const [name, setName] = useState(filename || "rahmad-haris-cv.pdf");
   const [sizeText, setSizeText] = useState(size);
@@ -45,7 +45,7 @@ export default function CvSlot({mediaKey, apiUrl = "", filename = "", size = ""}
     try {
       const res = await fetch(`/api/admin/media?key=${encodeURIComponent(mediaKey)}`, {method: "DELETE"});
       if (!res.ok) throw new Error("Could not remove the CV.");
-      setUrl("/rahmad-haris-cv.pdf"); setHas(false);
+      setUrl("/images/cv.pdf"); setHas(false);
       setName("rahmad-haris-cv.pdf"); setSizeText("");
     } catch (e) {
       setErr(e.message || "Could not remove the CV.");
