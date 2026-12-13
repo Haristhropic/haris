@@ -3,6 +3,8 @@
 .hero-h{margin:0;font-size:clamp(42px,6.1vw,77px);font-weight:500;line-height:.94;letter-spacing:-.03em;text-transform:uppercase}
 .hero-h .mask{display:block;overflow:hidden}
 .hero-h .mask b{display:block;font-weight:500;animation:rise 1s var(--ease) both}
+/* Entrance animations stay paused until the loader finishes (lib/loaded.js toggles .app-ready). */
+html:not(.app-ready) .hero-h .mask b,html:not(.app-ready) .idx>li,html:not(.app-ready) .note-card,html:not(.app-ready) .flight-target{animation-play-state:paused}
 .hero-h .mask:nth-child(2) b{animation-delay:.08s}.hero-h .mask:nth-child(3) b{animation-delay:.16s}.hero-h .mask:nth-child(4) b{animation-delay:.24s}
 @keyframes rise{from{transform:translateY(105%)}to{transform:none}}
 .hero-bio{margin:41px 0 0;font-size:24px;line-height:1.6;letter-spacing:-.01em;max-width:379px}

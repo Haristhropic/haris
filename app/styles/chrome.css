@@ -112,9 +112,8 @@ body{overflow-wrap:break-word}
 .idx-year{text-align:right}
 .idx-arrow{opacity:0;justify-self:end;transition:opacity .22s cubic-bezier(.22,1,.36,1),transform .22s cubic-bezier(.22,1,.36,1)}
 .idx-row:hover .idx-arrow,.idx-row:focus-visible .idx-arrow{opacity:1;transform:translate(3px,-3px)}
-.work-float{position:fixed;top:0;left:0;width:303px;height:189px;z-index:70;pointer-events:none;opacity:0;transition:opacity .22s cubic-bezier(.22,1,.36,1);will-change:transform}
-.work-float.on{opacity:1}
-.work-float-inner{position:absolute;inset:0;border-radius:6px;opacity:0;transform:scale(.96);transition:opacity .35s cubic-bezier(.22,1,.36,1),transform .35s cubic-bezier(.22,1,.36,1)}
+.work-float{position:fixed;top:0;left:0;width:307px;height:192px;z-index:70;pointer-events:none;will-change:transform}
+.work-float-inner{position:absolute;inset:0;border-radius:3px;opacity:0;transform:scale(.96);transition:opacity .32s cubic-bezier(.22,1,.36,1),transform .32s cubic-bezier(.22,1,.36,1)}
 .work-float-inner.on{opacity:1;transform:none}
 @media(hover:none){.work-float{display:none}}
 @media(max-width:1000px){.idx-row{grid-template-columns:44px 1fr}.idx-cat,.idx-year{grid-column:2}.idx-arrow{display:none}}
@@ -134,6 +133,12 @@ main{padding-top:64px}
 .site-head.scrolled{background:color-mix(in srgb,var(--navbg) 55%,transparent);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1)}
 .site-head[data-theme="dark"]{--navbg:#202020;--navfg:#f2f2f0}
 .site-head.compact{height:50px}
+/* --- page loader overlay (first load ~1.8s, navigations ~0.9s) --- */
+.page-loader{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .65s cubic-bezier(.22,1,.36,1);animation:loaderIn .55s cubic-bezier(.22,1,.36,1)}
+@keyframes loaderIn{from{opacity:0}to{opacity:1}}
+.page-loader canvas{transition:transform .65s cubic-bezier(.22,1,.36,1)}
+.page-loader.done{opacity:0}
+.page-loader.done canvas{transform:translateY(10px) scale(.98)}
 
 /* contact form result + sending state */
 .contact-form-sent{display:flex;flex-direction:column;align-items:flex-start;gap:16px;border:1px solid var(--hair);background:#fff;border-radius:14px;padding:30px;max-width:560px}

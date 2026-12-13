@@ -1,9 +1,12 @@
 "use client";
 // Scroll-entry reveal via GSAP ScrollTrigger (transform/opacity only),
 // with prefers-reduced-motion respected (CSS also forces .reveal visible under reduced motion).
+// Init waits for the loader to finish (lib/loaded gate) so above-the-fold
+// reveals only play once loading completes.
 import {useEffect, useRef} from "react";
 import gsap from "gsap";
 import {ScrollTrigger} from "gsap/ScrollTrigger";
+import {appLoaded, onAppLoaded} from "@/lib/loaded";
 
 export default function Reveal({children, className = "", as: Tag = "div", y = 14, ...rest}) {
   const ref = useRef(null);
@@ -21,8 +24,8 @@ export default function Reveal({children, className = "", as: Tag = "div", y = 1
         });
       });
     };
-    init();
-    return () => { if (ctx) ctx.revert(); };
+    const unsub = appLoaded() ? (() => { init(); return () => {}; })() : onAppLoaded(init);
+    return () => { unsub(); if (ctx) ctx.revert(); };
   }, []);
   return <Tag ref={ref} className={`reveal ${className}`} {...rest}>{children}</Tag>;
 }

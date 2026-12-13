@@ -36,7 +36,6 @@ export default function WorkArchive({projects}) {
   const [filter, setFilter] = useState("all");
   const [active, setActive] = useState(null);
   const floatRef = useRef(null);
-  const activeRef = useRef(false);
   const pos = useRef({x: 0, y: 0, cx: -400, cy: -400, raf: 0});
   const reduce = useRef(false);
 
@@ -47,9 +46,9 @@ export default function WorkArchive({projects}) {
 
   const applyFloat = () => {
     const p = pos.current;
-    const W = 303, H = 189;
-    const x = Math.min(Math.max(p.cx - 61, 12), innerWidth - W - 12);
-    const y = Math.min(Math.max(p.cy - 24, 76), innerHeight - H - 12);
+    const W = 307, H = 192;
+    const x = Math.min(Math.max(p.cx + 38, 12), innerWidth - W - 12);
+    const y = Math.min(Math.max(p.cy - 116, 76), innerHeight - H - 12);
     if (floatRef.current) floatRef.current.style.transform = `translate3d(${x}px,${y}px,0)`;
   };
   const tick = () => {
@@ -58,23 +57,24 @@ export default function WorkArchive({projects}) {
     p.cx += (p.x - p.cx) * k;
     p.cy += (p.y - p.cy) * k;
     applyFloat();
-    if (Math.abs(p.x - p.cx) > 0.4 || Math.abs(p.y - p.cy) > 0.4 || activeRef.current) p.raf = requestAnimationFrame(tick);
+    if (Math.abs(p.x - p.cx) > 0.4 || Math.abs(p.y - p.cy) > 0.4) p.raf = requestAnimationFrame(tick);
     else p.raf = 0;
   };
   const track = (x, y) => {
     const p = pos.current;
+    if (reduce.current && p.placed) return;
     p.x = x; p.y = y;
     if (p.cx === -400) { p.cx = x; p.cy = y; }
+    p.placed = true;
     if (!p.raf) p.raf = requestAnimationFrame(tick);
   };
   const onEnter = (w, e) => {
-    activeRef.current = true;
     setActive(w);
     router.prefetch(`/work/${w.slug}`);
     if (typeof e.clientX === "number" && (e.clientX || e.clientY)) track(e.clientX, e.clientY);
     else { const r = e.currentTarget.getBoundingClientRect(); track(r.left + r.width * 0.72, r.top + r.height / 2); }
   };
-  const onLeave = () => { activeRef.current = false; setActive(null); };
+  const onLeave = () => { pos.current.placed = false; setActive(null); };
   // Flight capture (mirrors the reference): clicking a row captures the
   // hover/focus preview that is currently following the cursor, not the row.
   // Touch taps skip the flight entirely, as there is no hover preview.
