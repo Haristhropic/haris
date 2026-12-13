@@ -1,13 +1,12 @@
 "use client";
 // Projects editor: expandable rows with every field the public case study
 // page renders, plus per-slot image uploads (6 desktop, 5 mobile).
-import {useMemo, useState} from "react";
-import Link from "next/link";
-import {useRouter} from "next/navigation";
+import {useState} from "react";
 import {CATEGORIES, CATEGORY_LABELS, isValidSlug} from "@/lib/vocabulary";
 import ImageSlot from "./ImageSlot";
-import {rowUrl, projectShotKey, projectPhoneKey} from "@/lib/media";
+import {projectShotKey, projectPhoneKey} from "@/lib/media";
 import {shotsFor, phonesFor} from "@/lib/fallback";
+import {fmtDate, Thumb, useMediaMap, useEditableList, slugTitleError, EditorToolbar, ItemShell, ItemFoot} from "./editor-shared";
 
 const blank = () => ({
   _key: "__new", slug: "", title: "", description: "", role: "", year: "2026", industry: "",
@@ -16,40 +15,15 @@ const blank = () => ({
   story: ["", "", ""], outcomes: ["", "", "", ""],
 });
 
-const fmt = (d) => (d ? new Intl.DateTimeFormat("id-ID", {day: "numeric", month: "short", year: "numeric"}).format(new Date(d)) : "");
-
-function Thumb({src, alt}) {
-  const [bad, setBad] = useState(false);
-  if (!src || bad) return <span className="ad-thumb empty" aria-hidden="true">—</span>;
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img className="ad-thumb" src={src} alt={alt} loading="lazy" onError={() => setBad(true)} />;
-}
-
 const pad = (arr, n) => Array.from({length: n}, (_, i) => (Array.isArray(arr) ? arr[i] || "" : ""));
 
 export default function ProjectsEditor({initial, media}) {
-  const router = useRouter();
-  const [items, setItems] = useState(initial.map((p) => ({
-    ...p, _key: p.slug, story: pad(p.story, 3), outcomes: pad(p.outcomes, 4),
-  })));
-  const [open, setOpen] = useState(() => new Set(initial[0] ? [initial[0].slug] : []));
-  const [msg, setMsg] = useState({});
-  const [busy, setBusy] = useState({});
-  const [q, setQ] = useState("");
+  const {items, open, msg, busy, q, setQ, hasDraft, patch, toggle, addDraft, dirty, setItemMsg, setItemBusy, completeSave, completeRemove} =
+    useEditableList(initial, (p) => ({story: pad(p.story, 3), outcomes: pad(p.outcomes, 4)}));
   const [filter, setFilter] = useState("all");
-  const [baseline, setBaseline] = useState(() =>
-    Object.fromEntries(initial.map((p) => [p.slug, JSON.stringify({...p, _key: p.slug, story: pad(p.story, 3), outcomes: pad(p.outcomes, 4)})])));
-
-  const mediaMap = useMemo(
-    () => Object.fromEntries(media.map((r) => [r.key, rowUrl(r)])),
-    [media],
-  );
+  const mediaMap = useMediaMap(media);
   const [covers, setCovers] = useState(() =>
     Object.fromEntries(initial.map((p) => [p.slug, mediaMap[projectShotKey(p.slug, 1)] || shotsFor(p.slug)[0]])));
-
-  const hasDraft = items.some((p) => p._key === "__new");
-  const patch = (key, fields) =>
-    setItems((ps) => ps.map((p) => (p._key === key ? {...p, ...fields} : p)));
 
   const visible = items.filter((p) => {
     if (filter !== "all" && p.status !== filter) return false;
@@ -57,53 +31,39 @@ export default function ProjectsEditor({initial, media}) {
     return !needle || `${p.title} ${p.slug} ${p.industry}`.toLowerCase().includes(needle);
   });
 
-  const toggle = (key) =>
-    setOpen((s) => { const n = new Set(s); n.has(key) ? n.delete(key) : n.add(key); return n; });
-
   const save = async (p) => {
     const key = p._key;
-    if (!isValidSlug(p.slug)) return setMsg((m) => ({...m, [key]: {t: "e", text: "Slug wajib: huruf kecil, angka, tanda hubung."}}));
-    if (!p.title.trim()) return setMsg((m) => ({...m, [key]: {t: "e", text: "Judul wajib diisi."}}));
-    setBusy((b) => ({...b, [key]: true}));
+    const errText = slugTitleError(p);
+    if (errText) return setItemMsg(key, "e", errText);
+    setItemBusy(key, true);
     const payload = {...p, story: p.story.filter((s) => s.trim()), outcomes: p.outcomes.filter((s) => s.trim())};
     const res = await fetch("/api/admin/projects", {
       method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload),
     });
     const data = await res.json().catch(() => ({}));
-    setBusy((b) => ({...b, [key]: false}));
-    if (!res.ok) return setMsg((m) => ({...m, [key]: {t: "e", text: data.error || "Gagal menyimpan."}}));
-    setMsg((m) => ({...m, [key]: {t: "ok", text: "Tersimpan"}}));
-    const normalized = {...p, story: pad(payload.story, 3), outcomes: pad(payload.outcomes, 4), _key: p.slug};
-    setItems((ps) => ps.map((x) => (x._key === key ? normalized : x)));
-    if (key !== p.slug) setOpen((s) => { const n = new Set(s); n.delete(key); n.add(p.slug); return n; });
-    setBaseline((b) => ({...b, [p.slug]: JSON.stringify(normalized)}));
-    router.refresh();
+    setItemBusy(key, false);
+    if (!res.ok) return setItemMsg(key, "e", data.error || "Gagal menyimpan.");
+    completeSave(key, {...p, story: pad(payload.story, 3), outcomes: pad(payload.outcomes, 4), _key: p.slug});
   };
 
   const remove = async (p) => {
     if (!window.confirm(`Hapus project "${p.title}" dari situs? Tindakan ini tidak bisa dibatalkan.`)) return;
     const res = await fetch(`/api/admin/projects?slug=${encodeURIComponent(p.slug)}`, {method: "DELETE"});
-    if (!res.ok) return setMsg((m) => ({...m, [p._key]: {t: "e", text: "Gagal menghapus."}}));
-    setItems((ps) => ps.filter((x) => x._key !== p._key));
-    router.refresh();
+    if (!res.ok) return setItemMsg(p._key, "e", "Gagal menghapus.");
+    completeRemove(p._key);
   };
-
-  const dirty = (p) => p._key === "__new" || JSON.stringify(p) !== baseline[p.slug];
 
   return (
     <>
-      <div className="ad-toolbar">
-        <input className="ad-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cari project…" aria-label="Cari project" />
+      <EditorToolbar q={q} onQ={setQ} searchPlaceholder="Cari project…" searchLabel="Cari project"
+        newLabel="Project baru" hasDraft={hasDraft}
+        onNew={() => { if (hasDraft) return; addDraft(blank()); }}>
         <select className="ad-select" value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="Filter status">
           <option value="all">Semua status</option>
           <option value="launched">Launched</option>
           <option value="building">Currently building</option>
         </select>
-        <button type="button" className="ad-btn primary" disabled={hasDraft}
-          onClick={() => { if (hasDraft) return; const p = blank(); setItems((ps) => [p, ...ps]); setOpen((s) => new Set(s).add("__new")); }}>
-          Project baru
-        </button>
-      </div>
+      </EditorToolbar>
 
       <div className="ad-list">
         {visible.length === 0 && <p className="ad-empty"><b>Kosong</b>Tidak ada project yang cocok dengan pencarian.</p>}
@@ -115,19 +75,16 @@ export default function ProjectsEditor({initial, media}) {
           const m = msg[key];
           return (
             <article key={key} className={`ad-item${isOpen ? " open" : ""}`}>
-              <button type="button" className="ad-item-head" onClick={() => toggle(key)} aria-expanded={isOpen}>
-                <Thumb src={covers[p.slug] || mediaMap[`project/${p.slug}/1`] || (p.slug ? `/shots/${p.slug}-1.jpg` : "")} alt="" />
+              <ItemShell isOpen={isOpen} onToggle={() => toggle(key)} head={<>
+                <Thumb src={covers[p.slug] || mediaMap[projectShotKey(p.slug, 1)] || (p.slug ? shotsFor(p.slug)[0] : "")} alt="" />
                 <span className="ad-item-id">
                   <b>{p.title || (isNew ? "Project baru" : p.slug)}</b>
                   <span>{p.slug || "slug-belum-diisi"}{isNew ? " · belum disimpan" : ""}</span>
                 </span>
                 <span className={`ad-status ${p.status}`}>{p.status === "launched" ? "Launched" : "Building"}</span>
                 <span className="ad-cat">{p.category}</span>
-                <svg className="ad-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="m5 8 5 5 5-5"/></svg>
-              </button>
+              </>}>
 
-              {isOpen && (
-                <div className="ad-item-body">
                   <div className="ad-sec">
                     <h3>Informasi <span>{isNew ? "Slug dipakai untuk URL /work/slug dan nama file gambar." : "Slug tidak bisa diubah setelah dibuat."}</span></h3>
                     <div className="ad-stack">
@@ -236,19 +193,11 @@ export default function ProjectsEditor({initial, media}) {
                     </div>
                   </div>
 
-                  <div className="ad-item-foot">
-                    <button type="button" className="ad-btn primary" onClick={() => save(p)} disabled={busy[key]}>
-                      {busy[key] ? "Menyimpan…" : isNew ? "Simpan project baru" : "Simpan perubahan"}
-                    </button>
-                    {!isNew && <Link className="ad-btn" href={`/work/${p.slug}`} target="_blank">Lihat halaman ↗</Link>}
-                    {!isNew && <button type="button" className="ad-btn danger" onClick={() => remove(p)}>Hapus</button>}
-                    <span style={{flex: 1}} />
-                    {m ? <p className={m.t === "ok" ? "ad-ok" : "ad-error"}>{m.text}</p>
-                      : dirty(p) ? <p className="ad-dirty">Perubahan belum disimpan</p>
-                      : <p className="ad-clean">Disimpan {fmt(p.updated_at)}</p>}
-                  </div>
-                </div>
-              )}
+                  <ItemFoot busy={busy[key]} savingLabel="Menyimpan…" saveLabel={isNew ? "Simpan project baru" : "Simpan perubahan"}
+                    viewHref={isNew ? null : `/work/${p.slug}`} viewLabel="Lihat halaman ↗"
+                    onSave={() => save(p)} onRemove={isNew ? null : () => remove(p)}
+                    msg={m} isDirty={dirty(p)} cleanText={`Disimpan ${fmtDate(p.updated_at)}`} />
+              </ItemShell>
             </article>
           );
         })}

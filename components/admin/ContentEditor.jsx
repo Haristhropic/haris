@@ -1,12 +1,13 @@
 "use client";
 // Site-wide content editor: identity and links, hero, about, contact copy,
 // footer and the CV file. Saves one settings object to the database.
-import {useMemo, useState} from "react";
+import {useState} from "react";
 import {useRouter} from "next/navigation";
 import ImageSlot from "./ImageSlot";
 import CvSlot from "./CvSlot";
 import ListEditor from "./ListEditor";
-import {rowUrl, PORTRAIT_KEY, CV_KEY} from "@/lib/media";
+import {PORTRAIT_KEY, CV_KEY} from "@/lib/media";
+import {useMediaMap} from "./editor-shared";
 
 const TABS = ["Identitas", "Hero", "About", "Kontak", "Footer", "CV & foto"];
 
@@ -46,7 +47,7 @@ export default function ContentEditor({initial, media}) {
   const [msg, setMsg] = useState("");
   const [err, setErr] = useState("");
 
-  const mediaMap = useMemo(() => Object.fromEntries(media.map((r) => [r.key, rowUrl(r)])), [media]);
+  const mediaMap = useMediaMap(media);
   const update = (path, value) => { setS((prev) => setIn(prev, path, value)); setMsg(""); };
   const dirty = JSON.stringify(payload(s)) !== saved;
 

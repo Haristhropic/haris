@@ -1,37 +1,18 @@
 "use client";
 // Notes editor: article fields plus the markdown-lite body and cover image.
-import {useMemo, useState} from "react";
-import Link from "next/link";
-import {useRouter} from "next/navigation";
+import {useState} from "react";
 import {CATEGORIES, CATEGORY_LABELS, isValidSlug} from "@/lib/vocabulary";
 import ImageSlot from "./ImageSlot";
-import {rowUrl, noteCoverKey} from "@/lib/media";
+import {noteCoverKey} from "@/lib/media";
+import {fmtDate, Thumb, useMediaMap, useEditableList, slugTitleError, EditorToolbar, ItemShell, ItemFoot} from "./editor-shared";
 
 const blank = () => ({_key: "__new", slug: "", title: "", meta: "", description: "", lead: "", category: "websites", position: 0, tags: "Field notes", body: ""});
-const fmt = (d) => (d ? new Intl.DateTimeFormat("id-ID", {day: "numeric", month: "short", year: "numeric"}).format(new Date(d)) : "");
-
-function Thumb({src}) {
-  const [bad, setBad] = useState(false);
-  if (!src || bad) return <span className="ad-thumb empty" aria-hidden="true">—</span>;
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img className="ad-thumb" src={src} alt="" loading="lazy" onError={() => setBad(true)} />;
-}
-
 export default function NotesEditor({initial, media}) {
-  const router = useRouter();
-  const [items, setItems] = useState(initial.map((n) => ({...n, _key: n.slug})));
-  const [open, setOpen] = useState(() => new Set(initial[0] ? [initial[0].slug] : []));
-  const [msg, setMsg] = useState({});
-  const [busy, setBusy] = useState({});
-  const [q, setQ] = useState("");
-  const [baseline, setBaseline] = useState(() => Object.fromEntries(initial.map((n) => [n.slug, JSON.stringify({...n, _key: n.slug})])));
-  const mediaMap = useMemo(() => Object.fromEntries(media.map((r) => [r.key, rowUrl(r)])), [media]);
+  const {items, open, msg, busy, q, setQ, hasDraft, patch, toggle, addDraft, dirty, setItemMsg, setItemBusy, completeSave, completeRemove} = useEditableList(initial);
+  const mediaMap = useMediaMap(media);
   const [covers, setCovers] = useState(() =>
     Object.fromEntries(initial.map((n) => [n.slug, mediaMap[noteCoverKey(n.slug)] || `/notes/${n.slug}.jpg`])));
 
-  const hasDraft = items.some((n) => n._key === "__new");
-  const patch = (key, fields) => setItems((ns) => ns.map((n) => (n._key === key ? {...n, ...fields} : n)));
-  const toggle = (key) => setOpen((s) => { const n = new Set(s); n.has(key) ? n.delete(key) : n.add(key); return n; });
   const visible = items.filter((n) => {
     const needle = q.trim().toLowerCase();
     return !needle || `${n.title} ${n.slug}`.toLowerCase().includes(needle);
@@ -39,42 +20,30 @@ export default function NotesEditor({initial, media}) {
 
   const save = async (n) => {
     const key = n._key;
-    if (!isValidSlug(n.slug)) return setMsg((m) => ({...m, [key]: {t: "e", text: "Slug wajib: huruf kecil, angka, tanda hubung."}}));
-    if (!n.title.trim()) return setMsg((m) => ({...m, [key]: {t: "e", text: "Judul wajib diisi."}}));
-    setBusy((b) => ({...b, [key]: true}));
+    const errText = slugTitleError(n);
+    if (errText) return setItemMsg(key, "e", errText);
+    setItemBusy(key, true);
     const res = await fetch("/api/admin/notes", {
       method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(n),
     });
     const data = await res.json().catch(() => ({}));
-    setBusy((b) => ({...b, [key]: false}));
-    if (!res.ok) return setMsg((m) => ({...m, [key]: {t: "e", text: data.error || "Gagal menyimpan."}}));
-    setMsg((m) => ({...m, [key]: {t: "ok", text: "Tersimpan"}}));
-    const normalized = {...n, _key: n.slug};
-    setItems((ns) => ns.map((x) => (x._key === key ? normalized : x)));
-    if (key !== n.slug) setOpen((s) => { const t = new Set(s); t.delete(key); t.add(n.slug); return t; });
-    setBaseline((b) => ({...b, [n.slug]: JSON.stringify(normalized)}));
-    router.refresh();
+    setItemBusy(key, false);
+    if (!res.ok) return setItemMsg(key, "e", data.error || "Gagal menyimpan.");
+    completeSave(key, {...n, _key: n.slug});
   };
 
   const remove = async (n) => {
     if (!window.confirm(`Hapus note "${n.title}" dari situs?`)) return;
     const res = await fetch(`/api/admin/notes?slug=${encodeURIComponent(n.slug)}`, {method: "DELETE"});
-    if (!res.ok) return setMsg((m) => ({...m, [n._key]: {t: "e", text: "Gagal menghapus."}}));
-    setItems((ns) => ns.filter((x) => x._key !== n._key));
-    router.refresh();
+    if (!res.ok) return setItemMsg(n._key, "e", "Gagal menghapus.");
+    completeRemove(n._key);
   };
-
-  const dirty = (n) => n._key === "__new" || JSON.stringify(n) !== baseline[n.slug];
 
   return (
     <>
-      <div className="ad-toolbar">
-        <input className="ad-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cari note…" aria-label="Cari note" />
-        <button type="button" className="ad-btn primary" disabled={hasDraft}
-          onClick={() => { if (hasDraft) return; setItems((ns) => [{...blank()}, ...ns]); setOpen((s) => new Set(s).add("__new")); }}>
-          Note baru
-        </button>
-      </div>
+      <EditorToolbar q={q} onQ={setQ} searchPlaceholder="Cari note…" searchLabel="Cari note"
+        newLabel="Note baru" hasDraft={hasDraft}
+        onNew={() => { if (hasDraft) return; addDraft(blank()); }} />
 
       <div className="ad-list">
         {visible.length === 0 && <p className="ad-empty"><b>Kosong</b>Tidak ada note yang cocok dengan pencarian.</p>}
@@ -86,16 +55,13 @@ export default function NotesEditor({initial, media}) {
           const m = msg[key];
           return (
             <article key={key} className={`ad-item${isOpen ? " open" : ""}`}>
-              <button type="button" className="ad-item-head" onClick={() => toggle(key)} aria-expanded={isOpen}>
-                <Thumb src={covers[n.slug] || mediaMap[`note/${n.slug}`] || (n.slug ? `/notes/${n.slug}.jpg` : "")} />
+              <ItemShell isOpen={isOpen} onToggle={() => toggle(key)} head={<>
+                <Thumb src={covers[n.slug] || mediaMap[noteCoverKey(n.slug)] || (n.slug ? `/notes/${n.slug}.jpg` : "")} />
                 <span className="ad-item-id"><b>{n.title || (isNew ? "Note baru" : n.slug)}</b><span>{n.slug || "slug-belum-diisi"}</span></span>
                 <span className="ad-cat">{n.category}</span>
-                <span className="ad-row-time">{fmt(n.updated_at)}</span>
-                <svg className="ad-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="m5 8 5 5 5-5"/></svg>
-              </button>
+                <span className="ad-row-time">{fmtDate(n.updated_at)}</span>
+              </>}>
 
-              {isOpen && (
-                <div className="ad-item-body">
                   <div className="ad-sec">
                     <h3>Informasi</h3>
                     <div className="ad-stack">
@@ -147,19 +113,11 @@ export default function NotesEditor({initial, media}) {
                     </div>
                   </div>
 
-                  <div className="ad-item-foot">
-                    <button type="button" className="ad-btn primary" onClick={() => save(n)} disabled={busy[key]}>
-                      {busy[key] ? "Menyimpan…" : isNew ? "Simpan note baru" : "Simpan perubahan"}
-                    </button>
-                    {!isNew && <Link className="ad-btn" href={`/notes/${n.slug}`} target="_blank">Lihat artikel ↗</Link>}
-                    {!isNew && <button type="button" className="ad-btn danger" onClick={() => remove(n)}>Hapus</button>}
-                    <span style={{flex: 1}} />
-                    {m ? <p className={m.t === "ok" ? "ad-ok" : "ad-error"}>{m.text}</p>
-                      : dirty(n) ? <p className="ad-dirty">Perubahan belum disimpan</p>
-                      : <p className="ad-clean">{fmt(n.updated_at) ? `Disimpan ${fmt(n.updated_at)}` : ""}</p>}
-                  </div>
-                </div>
-              )}
+                  <ItemFoot busy={busy[key]} savingLabel="Menyimpan…" saveLabel={isNew ? "Simpan note baru" : "Simpan perubahan"}
+                    viewHref={isNew ? null : `/notes/${n.slug}`} viewLabel="Lihat artikel ↗"
+                    onSave={() => save(n)} onRemove={isNew ? null : () => remove(n)}
+                    msg={m} isDirty={dirty(n)} cleanText={fmtDate(n.updated_at) ? `Disimpan ${fmtDate(n.updated_at)}` : ""} />
+              </ItemShell>
             </article>
           );
         })}
