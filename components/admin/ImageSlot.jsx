@@ -1,10 +1,10 @@
 "use client";
-// One image slot: preview, upload, replace, remove. Photos upload straight
-// to Cloudinary (folder "harisport", unsigned preset; preset converts the
-// stored original to AVIF) and the returned public_id is saved to Neon, so
-// the public page serves the WebP delivery URL immediately after saving.
+// One image slot: preview, upload, replace, remove. Photos are converted
+// to AVIF in the browser, upload straight to Cloudinary (folder
+// "harisport", unsigned preset), and the returned public_id is saved to
+// Neon; the public page serves the WebP delivery URL after saving.
 import {useRef, useState} from "react";
-import {prepareImageBlob} from "@/lib/client-image";
+import {prepareImageAvif} from "@/lib/client-image";
 
 const CLOUD = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || "ppeinojo";
 const PRESET = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET || "harisport";
@@ -21,7 +21,7 @@ export default function ImageSlot({label, mediaKey, fallback = "", apiUrl = "", 
     if (!file) return;
     setBusy(true); setErr("");
     try {
-      const {blob, filename, size} = await prepareImageBlob(file, phone ? 720 : maxW);
+      const {blob, filename, size} = await prepareImageAvif(file, phone ? 720 : maxW);
       const form = new FormData();
       form.append("file", blob, filename);
       form.append("upload_preset", PRESET);
