@@ -1,4 +1,4 @@
-import NotesArchive from "@/components/site/NotesArchive";
+import NotesArchive from "./NotesArchive";
 import {getNotes} from "@/lib/server/content";
 
 export const metadata = {title: "Field Notes — On Building Websites, Stores & Apps"};

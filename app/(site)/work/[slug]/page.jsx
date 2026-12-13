@@ -2,10 +2,10 @@ import Link from "next/link";
 import {notFound} from "next/navigation";
 import {getProjects} from "@/lib/server/content";
 import Reveal from "@/components/site/Reveal";
-import CaseIntro from "@/components/site/CaseIntro";
-import Shot from "@/components/site/Shot";
+import CaseIntro from "./CaseIntro";
+import Shot from "./Shot";
 import SmartImg from "@/components/site/SmartImg";
-import FlightShot from "@/components/site/FlightShot";
+import FlightShot from "./FlightShot";
 import NextFlightLink from "@/components/site/NextFlightLink";
 
 export const revalidate = 60;

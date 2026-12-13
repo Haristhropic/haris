@@ -1,4 +1,4 @@
-import SmartImg from "./SmartImg";
+import SmartImg from "@/components/site/SmartImg";
 
 export default function Shot({accent, label, className = "", src}) {
   const phone = className.includes("phone");

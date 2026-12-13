@@ -2,7 +2,7 @@
 // blank-line paragraphs, "## heading", "- list", "> quote",
 // "![caption](image)" figures, and **bold** / *italic* / [links](url) inline.
 // Deliberately small: note bodies are prose, not a document editor.
-import SmartImg from "./SmartImg";
+import SmartImg from "@/components/site/SmartImg";
 
 function inline(text, keyBase) {
   const parts = [];

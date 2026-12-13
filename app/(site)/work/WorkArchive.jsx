@@ -9,7 +9,7 @@ import {useEffect, useRef, useState} from "react";
 import Link from "next/link";
 import {useRouter} from "next/navigation";
 import {captureFlightFromHost} from "@/lib/client/flight";
-import SmartImg from "./SmartImg";
+import SmartImg from "@/components/site/SmartImg";
 import {CATEGORIES, CATEGORY_LABELS_PUBLIC} from "@/lib/vocabulary";
 
 const FILTERS = [["all", "All"], ...CATEGORIES.map((c) => [c, CATEGORY_LABELS_PUBLIC[c]])];

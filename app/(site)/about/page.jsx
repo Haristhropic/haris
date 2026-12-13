@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Reveal from "@/components/site/Reveal";
-import CvDownload from "@/components/site/CvDownload";
+import CvDownload from "./CvDownload";
 import {getSite} from "@/lib/server/content";
 
 export const metadata = {title: "About — Website & App Developer"};

@@ -4,7 +4,7 @@
 // Data comes from the server page (Neon DB via lib/content.js).
 import {useState} from "react";
 import Link from "next/link";
-import SmartImg from "./SmartImg";
+import SmartImg from "@/components/site/SmartImg";
 import {CATEGORIES, CATEGORY_LABELS_PUBLIC} from "@/lib/vocabulary";
 const ACCENTS = ["#b8a888", "#8a9a8e", "#c9b8a3", "#7d8b96", "#a98a68", "#98a48f"];
 

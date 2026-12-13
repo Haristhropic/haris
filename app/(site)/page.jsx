@@ -1,6 +1,6 @@
 import Link from "next/link";
 import {getProjects, getSite} from "@/lib/server/content";
-import HeroBio from "@/components/site/HeroBio";
+import HeroBio from "./HeroBio";
 import SmartImg from "@/components/site/SmartImg";
 import NextFlightLink from "@/components/site/NextFlightLink";
 

@@ -1,4 +1,4 @@
-import WorkArchive from "@/components/site/WorkArchive";
+import WorkArchive from "./WorkArchive";
 import {getProjects} from "@/lib/server/content";
 
 export const metadata = {title: "Work — Cloud, DevOps & Web Development"};

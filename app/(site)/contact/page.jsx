@@ -1,5 +1,5 @@
 import Reveal from "@/components/site/Reveal";
-import ContactForm from "@/components/site/ContactForm";
+import ContactForm from "./ContactForm";
 import {getSite} from "@/lib/server/content";
 
 export const metadata = {title: "Contact — Hire a Website & App Developer"};
