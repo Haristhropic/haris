@@ -21,18 +21,6 @@ export async function generateMetadata({params}) {
   return w ? {title: `${w.title} — ${w.industry}`} : {};
 }
 
-const DEFAULT_STORY = (w) => [
-  `${w.desc} The starting point needed clearer structure, faster delivery and infrastructure that can grow with the product instead of being rebuilt every year.`,
-  "Architecture, pipeline and interface stayed in one conversation from the first sketch to launch: structure first, then the build, then automated deploys with monitoring and rollback ready from day one.",
-  "The result runs quietly in production: observable, patched on schedule and easy to extend, with a team that can ship changes without fear of breaking what already works.",
-];
-const DEFAULT_OUTCOMES = [
-  "Automated deploys with rollback in minutes",
-  "Monitoring that catches problems before users do",
-  "Hardened servers, patched and backed up on schedule",
-  "Infrastructure the team can run and extend",
-];
-
 export default async function CaseStudy({params}) {
   const {slug} = await params;
   const WORK = await getProjects();
@@ -45,13 +33,13 @@ export default async function CaseStudy({params}) {
     ["Industry", w.industry],
     ["Year", w.year],
     ["Role", w.role],
-    ["Platform", w.platform || "Web"],
-    ["Deliverables", w.deliverables || "Website, UX/UI Design"],
-    ["Website", w.website || "— ↗"],
+    ["Platform", w.platform],
+    ["Deliverables", w.deliverables],
+    ["Website", w.website],
   ];
-  const overview = w.overview || `${w.desc} The result is a system that keeps working after launch: observable, secured and simple to operate, with delivery pipelines the team trusts.`;
-  const story = w.story?.length ? w.story : DEFAULT_STORY(w);
-  const outcomes = w.outcomes?.length ? w.outcomes : DEFAULT_OUTCOMES;
+  const overview = w.overview;
+  const story = w.story;
+  const outcomes = w.outcomes;
   const labels = ["The challenge", "The approach", "The result"];
 
   return (
