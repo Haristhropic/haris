@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
-import {CATEGORIES, CATEGORY_LABELS, CATEGORY_LABELS_PUBLIC, STATUSES, NAV, isValidSlug} from "../lib/vocabulary.js";
+import {CATEGORIES, CATEGORY_LABELS, CATEGORY_LABELS_PUBLIC, STATUSES, NAV, isValidSlug, SITE_URL} from "../lib/vocabulary.js";
 
 test("isValidSlug accepts kebab-case slugs only", () => {
   assert.equal(isValidSlug("a-kindergarten-before-the-photo-shoot"), true);
@@ -24,6 +24,10 @@ test("every category has both admin and public labels", () => {
     assert.ok(CATEGORY_LABELS_PUBLIC[c], `public label for ${c}`);
   }
   assert.deepEqual(STATUSES, ["launched", "building"]);
+});
+
+test("SITE_URL is the canonical www https origin", () => {
+  assert.equal(SITE_URL, "https://www.harisabdil.web.id");
 });
 
 test("NAV entries are internal routes", () => {

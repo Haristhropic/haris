@@ -1,11 +1,20 @@
 import "./globals.css";
+import {SITE_URL} from "@/lib/vocabulary";
 
 // Root shell only. The public site's chrome (header, footer, smooth scroll)
 // lives in app/(site)/layout.jsx; the admin area has its own shell in
 // app/admin/layout.jsx, so the two never share navigation.
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {default: "Rahmad Haris — Cloud & DevOps Engineer", template: "%s — Rahmad Haris"},
   description: "Cloud and DevOps engineer for websites, stores, platforms and apps. Infrastructure, CI/CD, containers and security, built to run reliably.",
+  openGraph: {
+    title: "Rahmad Haris — Cloud & DevOps Engineer",
+    description: "Cloud and DevOps engineer for websites, stores, platforms and apps. Infrastructure, CI/CD, containers and security, built to run reliably.",
+    url: SITE_URL,
+    siteName: "Rahmad Haris",
+    type: "website",
+  },
   other: {"page-type": "service", "site-kind": "other"},
 };
 

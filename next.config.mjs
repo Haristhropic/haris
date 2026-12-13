@@ -11,6 +11,18 @@ const nextConfig = (phase) => {
     distDir: isDev ? ".next-dev" : ".next",
     // viewTransition breaks dynamic [slug] routes in dev (500s) — enable for production only.
     experimental: {viewTransition: !isDev},
+    async headers() {
+      return [
+        {
+          source: "/:path*",
+          headers: [
+            {key: "X-Content-Type-Options", value: "nosniff"},
+            {key: "Referrer-Policy", value: "strict-origin-when-cross-origin"},
+            {key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()"},
+          ],
+        },
+      ];
+    },
   };
 };
 

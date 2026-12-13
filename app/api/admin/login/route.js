@@ -8,7 +8,7 @@ export async function POST(req) {
   }
   const res = NextResponse.json({ok: true});
   res.cookies.set(ADMIN_COOKIE, adminToken(), {
-    httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 7,
+    secure: process.env.NODE_ENV === "production", httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 7,
   });
   return res;
 }
