@@ -3,7 +3,6 @@
 // one by one (staggered), then rest. Reduced-motion users get the plain paragraph.
 import {useEffect, useState} from "react";
 import {motion, useReducedMotion} from "framer-motion";
-import {appLoaded, onAppLoaded} from "@/lib/loaded";
 
 const container = {
   hidden: {},
@@ -17,9 +16,8 @@ const word = {
 export default function HeroBio({text}) {
   const TEXT = text || "";
   const reduce = useReducedMotion();
-  // Words only rise after the loader finishes (lib/loaded gate).
   const [ready, setReady] = useState(false);
-  useEffect(() => (appLoaded() ? (setReady(true), () => {}) : onAppLoaded(() => setReady(true))), []);
+  useEffect(() => { setReady(true); }, []);
   if (reduce) return <p className="hero-bio">{TEXT}</p>;
   return (
     <motion.p
