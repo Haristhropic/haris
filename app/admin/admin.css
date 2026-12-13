@@ -119,8 +119,6 @@ a.ad-row:hover{background:var(--ad-wash)}
 .ad-grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .ad-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
 .ad-stack{display:flex;flex-direction:column;gap:18px}
-.ad-color{display:flex;gap:10px;align-items:center}
-.ad-color input[type=color]{width:34px;height:30px;padding:0;border:1px solid var(--ad-line-2);background:none;cursor:pointer}
 .ad-hint{font-size:11.5px;color:var(--ad-muted);margin:0;line-height:1.55}
 .ad-error{color:var(--ad-danger);font-size:12px;margin:0}
 .ad-ok{color:var(--ad-ok);font-size:12px;margin:0}

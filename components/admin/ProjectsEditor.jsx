@@ -176,13 +176,6 @@ export default function ProjectsEditor({initial, media}) {
                           <input value={p.year} onChange={(e) => patch(key, {year: e.target.value})} />
                         </div>
                       </div>
-                      <div className="ad-field" style={{maxWidth: 220}}>
-                        <label>Warna aksen</label>
-                        <div className="ad-color">
-                          <input type="color" value={p.accent} onChange={(e) => patch(key, {accent: e.target.value})} aria-label="Warna aksen" />
-                          <input value={p.accent} onChange={(e) => patch(key, {accent: e.target.value})} aria-label="Kode warna aksen" />
-                        </div>
-                      </div>
                     </div>
                   </div>
 
