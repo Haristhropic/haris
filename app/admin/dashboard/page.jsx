@@ -1,7 +1,7 @@
 import Link from "next/link";
 import {redirect} from "next/navigation";
-import {isAdmin} from "@/lib/admin-guard";
-import {listProjects, listNotes, listMessages} from "@/lib/db";
+import {isAdmin} from "@/lib/server/auth";
+import {listProjects, listNotes, listMessages} from "@/lib/server/db";
 import PageHead from "@/components/admin/PageHead";
 
 export const dynamic = "force-dynamic";

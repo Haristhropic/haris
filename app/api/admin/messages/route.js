@@ -1,7 +1,7 @@
 import {NextResponse} from "next/server";
 import {revalidatePath} from "next/cache";
-import {requireAdmin} from "@/lib/admin-guard";
-import {listMessages, setMessageRead, deleteMessage} from "@/lib/db";
+import {requireAdmin} from "@/lib/server/auth";
+import {listMessages, setMessageRead, deleteMessage} from "@/lib/server/db";
 
 export const dynamic = "force-dynamic";
 

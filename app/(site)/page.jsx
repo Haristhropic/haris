@@ -1,7 +1,7 @@
 import Link from "next/link";
-import {getProjects, getSite} from "@/lib/content";
-import HeroBio from "@/components/HeroBio";
-import SmartImg from "@/components/SmartImg";
+import {getProjects, getSite} from "@/lib/server/content";
+import HeroBio from "@/components/site/HeroBio";
+import SmartImg from "@/components/site/SmartImg";
 
 export const revalidate = 60;
 

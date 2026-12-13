@@ -1,5 +1,5 @@
 import {NextResponse} from "next/server";
-import {ADMIN_COOKIE, adminToken, passwordMatches} from "@/lib/admin-auth";
+import {ADMIN_COOKIE, adminToken, passwordMatches} from "@/lib/server/auth";
 
 export async function POST(req) {
   const {password} = await req.json().catch(() => ({}));

@@ -1,7 +1,7 @@
 import {NextResponse} from "next/server";
 import {revalidatePath} from "next/cache";
-import {requireAdmin} from "@/lib/admin-guard";
-import {listProjects, upsertProject, deleteProject} from "@/lib/db";
+import {requireAdmin} from "@/lib/server/auth";
+import {listProjects, upsertProject, deleteProject} from "@/lib/server/db";
 import {CATEGORIES, STATUSES, isValidSlug} from "@/lib/vocabulary";
 
 export async function GET() {

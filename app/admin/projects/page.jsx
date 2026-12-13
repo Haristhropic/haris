@@ -1,6 +1,6 @@
 import {redirect} from "next/navigation";
-import {isAdmin} from "@/lib/admin-guard";
-import {listProjects, listMedia} from "@/lib/db";
+import {isAdmin} from "@/lib/server/auth";
+import {listProjects, listMedia} from "@/lib/server/db";
 import PageHead from "@/components/admin/PageHead";
 import ProjectsEditor from "@/components/admin/ProjectsEditor";
 

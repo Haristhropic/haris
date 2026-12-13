@@ -1,4 +1,4 @@
-import {getMedia} from "@/lib/db";
+import {getMedia} from "@/lib/server/db";
 
 export const dynamic = "force-dynamic";
 

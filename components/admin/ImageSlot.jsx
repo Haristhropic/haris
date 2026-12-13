@@ -4,7 +4,7 @@
 // "harisport", unsigned preset), and the returned public_id is saved to
 // Neon; the public page serves the WebP delivery URL after saving.
 import {useRef, useState} from "react";
-import {prepareImageAvif} from "@/lib/client-image";
+import {prepareImageAvif} from "@/lib/client/client-image";
 import {CLOUDINARY_CLOUD, CLOUDINARY_PRESET, CLOUDINARY_FOLDER} from "@/lib/media";
 
 export default function ImageSlot({label, mediaKey, fallback = "", apiUrl = "", maxW = 1600, phone = false, onSaved}) {

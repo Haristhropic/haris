@@ -3,7 +3,7 @@
 // slug, the real shot hides and the clone flies onto its rect; the shot is
 // revealed again when the clone lands. Direct visits are unaffected.
 import {useLayoutEffect, useRef} from "react";
-import {mountFlightTarget} from "@/lib/flight";
+import {mountFlightTarget} from "@/lib/client/flight";
 import Shot from "./Shot";
 
 export default function FlightShot({slug, accent, label, src}) {

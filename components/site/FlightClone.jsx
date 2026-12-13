@@ -2,7 +2,7 @@
 // Layout-level host for the flight clone: renders the fixed element that
 // playFlight animates between the next-project band and the hero shot.
 import {useEffect, useRef, useState} from "react";
-import {flightPending, registerFlightHost} from "@/lib/flight";
+import {flightPending, registerFlightHost} from "@/lib/client/flight";
 
 export default function FlightClone() {
   const ref = useRef(null);

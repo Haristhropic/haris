@@ -1,7 +1,7 @@
 import Link from "next/link";
-import Reveal from "@/components/Reveal";
-import CvDownload from "@/components/CvDownload";
-import {getSite} from "@/lib/content";
+import Reveal from "@/components/site/Reveal";
+import CvDownload from "@/components/site/CvDownload";
+import {getSite} from "@/lib/server/content";
 
 export const metadata = {title: "About — Website & App Developer"};
 export const revalidate = 60;

@@ -1,8 +1,8 @@
 import Link from "next/link";
 import {notFound} from "next/navigation";
-import {getNotes, getSite} from "@/lib/content";
-import Markdown from "@/components/Markdown";
-import SmartImg from "@/components/SmartImg";
+import {getNotes, getSite} from "@/lib/server/content";
+import Markdown from "@/components/site/Markdown";
+import SmartImg from "@/components/site/SmartImg";
 
 export const revalidate = 60;
 

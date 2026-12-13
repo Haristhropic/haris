@@ -1,6 +1,6 @@
 import "./admin.css";
-import {isAdmin} from "@/lib/admin-guard";
-import {unreadCount} from "@/lib/db";
+import {isAdmin} from "@/lib/server/auth";
+import {unreadCount} from "@/lib/server/db";
 import AdminShell from "@/components/admin/AdminShell";
 
 export const metadata = {

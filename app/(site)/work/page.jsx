@@ -1,5 +1,5 @@
-import WorkArchive from "@/components/WorkArchive";
-import {getProjects} from "@/lib/content";
+import WorkArchive from "@/components/site/WorkArchive";
+import {getProjects} from "@/lib/server/content";
 
 export const metadata = {title: "Work — Cloud, DevOps & Web Development"};
 export const revalidate = 60;

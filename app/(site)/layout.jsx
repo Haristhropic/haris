@@ -1,8 +1,8 @@
-import SmoothScroll from "@/components/SmoothScroll";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import FlightClone from "@/components/FlightClone";
-import {getSite} from "@/lib/content";
+import SmoothScroll from "@/components/site/SmoothScroll";
+import Header from "@/components/site/Header";
+import Footer from "@/components/site/Footer";
+import FlightClone from "@/components/site/FlightClone";
+import {getSite} from "@/lib/server/content";
 
 export const revalidate = 60;
 

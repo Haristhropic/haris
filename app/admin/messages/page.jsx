@@ -1,6 +1,6 @@
 import {redirect} from "next/navigation";
-import {isAdmin} from "@/lib/admin-guard";
-import {listMessages} from "@/lib/db";
+import {isAdmin} from "@/lib/server/auth";
+import {listMessages} from "@/lib/server/db";
 import PageHead from "@/components/admin/PageHead";
 import MessagesInbox from "@/components/admin/MessagesInbox";
 

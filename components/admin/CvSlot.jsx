@@ -1,7 +1,7 @@
 "use client";
 // CV file slot: upload a PDF, see the current file, replace or remove it.
 import {useRef, useState} from "react";
-import {prepareFile} from "@/lib/client-image";
+import {prepareFile} from "@/lib/client/client-image";
 import {formatBytes} from "@/lib/media";
 
 export default function CvSlot({mediaKey, apiUrl = "", filename = "", size = ""}) {

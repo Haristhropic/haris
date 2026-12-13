@@ -1,8 +1,8 @@
 import {NextResponse} from "next/server";
 import {revalidatePath} from "next/cache";
 import {createHash} from "node:crypto";
-import {requireAdmin} from "@/lib/admin-guard";
-import {putMedia, deleteMedia, getMedia} from "@/lib/db";
+import {requireAdmin} from "@/lib/server/auth";
+import {putMedia, deleteMedia, getMedia} from "@/lib/server/db";
 import {cloudinaryUrl, CLOUDINARY_CLOUD, MEDIA_KEY_RE, CLOUDINARY_ID_RE} from "@/lib/media";
 
 export const dynamic = "force-dynamic";

@@ -8,7 +8,7 @@
 import {useEffect, useRef, useState} from "react";
 import Link from "next/link";
 import {useRouter} from "next/navigation";
-import {captureFlight} from "@/lib/flight";
+import {captureFlight} from "@/lib/client/flight";
 import SmartImg from "./SmartImg";
 import {CATEGORIES, CATEGORY_LABELS_PUBLIC} from "@/lib/vocabulary";
 

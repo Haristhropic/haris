@@ -1,5 +1,5 @@
 import {NextResponse} from "next/server";
-import {createMessage, putMedia} from "@/lib/db";
+import {createMessage, putMedia} from "@/lib/server/db";
 
 const MAX_FILE = 5 * 1024 * 1024;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

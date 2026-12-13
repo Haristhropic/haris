@@ -6,10 +6,10 @@ import {useEffect, useRef} from "react";
 import {usePathname} from "next/navigation";
 import gsap from "gsap";
 import {useReducedMotion} from "framer-motion";
-import {flightOwnsEntrance} from "@/lib/flight";
+import {flightOwnsEntrance} from "@/lib/client/flight";
 
-export default function Template({children}: {children: React.ReactNode}) {
-  const ref = useRef<HTMLDivElement>(null);
+export default function Template({children}) {
+  const ref = useRef(null);
   const reduce = useReducedMotion();
   const pathname = usePathname();
 

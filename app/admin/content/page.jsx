@@ -1,7 +1,7 @@
 import {redirect} from "next/navigation";
-import {isAdmin} from "@/lib/admin-guard";
-import {listMedia} from "@/lib/db";
-import {getSite} from "@/lib/content";
+import {isAdmin} from "@/lib/server/auth";
+import {listMedia} from "@/lib/server/db";
+import {getSite} from "@/lib/server/content";
 import PageHead from "@/components/admin/PageHead";
 import ContentEditor from "@/components/admin/ContentEditor";
 

@@ -1,5 +1,5 @@
-import NotesArchive from "@/components/NotesArchive";
-import {getNotes} from "@/lib/content";
+import NotesArchive from "@/components/site/NotesArchive";
+import {getNotes} from "@/lib/server/content";
 
 export const metadata = {title: "Field Notes — On Building Websites, Stores & Apps"};
 export const revalidate = 60;
