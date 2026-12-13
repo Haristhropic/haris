@@ -8,6 +8,7 @@ export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {default: "Rahmad Haris — Cloud & DevOps Engineer", template: "%s — Rahmad Haris"},
   description: "Cloud and DevOps engineer for websites, stores, platforms and apps. Infrastructure, CI/CD, containers and security, built to run reliably.",
+  verification: {google: "9mFWw-GyxdzgRaQPqJWppCojUKD8U6wwpMh2uQZwLE0"},
   openGraph: {
     title: "Rahmad Haris — Cloud & DevOps Engineer",
     description: "Cloud and DevOps engineer for websites, stores, platforms and apps. Infrastructure, CI/CD, containers and security, built to run reliably.",
