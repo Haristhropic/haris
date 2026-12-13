@@ -8,7 +8,6 @@ import {useMemo, useState} from "react";
 import Link from "next/link";
 import {useRouter} from "next/navigation";
 import {rowUrl} from "@/lib/media";
-import {isValidSlug} from "@/lib/vocabulary";
 
 export const fmtDate = (d) =>
   d ? new Intl.DateTimeFormat("id-ID", {day: "numeric", month: "short", year: "numeric"}).format(new Date(d)) : "";
@@ -22,12 +21,6 @@ export function Thumb({src, alt = ""}) {
 
 export function useMediaMap(media) {
   return useMemo(() => Object.fromEntries(media.map((r) => [r.key, rowUrl(r)])), [media]);
-}
-
-export function slugTitleError(item) {
-  if (!isValidSlug(item.slug)) return "Slug wajib: huruf kecil, angka, tanda hubung.";
-  if (!item.title.trim()) return "Judul wajib diisi.";
-  return null;
 }
 
 export function useEditableList(initial, prepareRow = () => ({})) {

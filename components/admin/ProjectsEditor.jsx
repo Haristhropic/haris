@@ -2,11 +2,12 @@
 // Projects editor: expandable rows with every field the public case study
 // page renders, plus per-slot image uploads (6 desktop, 5 mobile).
 import {useState} from "react";
-import {CATEGORIES, CATEGORY_LABELS, isValidSlug} from "@/lib/vocabulary";
+import {CATEGORIES, CATEGORY_LABELS, isValidSlug, slugTitleError} from "@/lib/vocabulary";
 import ImageSlot from "./ImageSlot";
+import ListEditor from "./ListEditor";
 import {projectShotKey, projectPhoneKey} from "@/lib/media";
 import {shotsFor, phonesFor} from "@/lib/fallback";
-import {fmtDate, Thumb, useMediaMap, useEditableList, slugTitleError, EditorToolbar, ItemShell, ItemFoot} from "./editor-shared";
+import {fmtDate, Thumb, useMediaMap, useEditableList, EditorToolbar, ItemShell, ItemFoot} from "./editor-shared";
 
 const blank = () => ({
   _key: "__new", slug: "", title: "", description: "", role: "", year: "2026", industry: "",
@@ -155,16 +156,7 @@ export default function ProjectsEditor({initial, media}) {
                           }} />
                         </div>
                       ))}
-                      <div className="ad-grid2">
-                        {[0, 1, 2, 3].map((i) => (
-                          <div className="ad-field" key={i}>
-                            <label>Outcome {i + 1}</label>
-                            <input value={p.outcomes[i] || ""} onChange={(e) => {
-                              const outcomes = [...p.outcomes]; outcomes[i] = e.target.value; patch(key, {outcomes});
-                            }} />
-                          </div>
-                        ))}
-                      </div>
+                      <ListEditor label="Outcomes" items={p.outcomes} onChange={(v) => patch(key, {outcomes: v})} />
                     </div>
                   </div>
 

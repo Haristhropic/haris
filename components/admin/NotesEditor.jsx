@@ -1,10 +1,10 @@
 "use client";
 // Notes editor: article fields plus the markdown-lite body and cover image.
 import {useState} from "react";
-import {CATEGORIES, CATEGORY_LABELS, isValidSlug} from "@/lib/vocabulary";
+import {CATEGORIES, CATEGORY_LABELS, isValidSlug, slugTitleError} from "@/lib/vocabulary";
 import ImageSlot from "./ImageSlot";
 import {noteCoverKey} from "@/lib/media";
-import {fmtDate, Thumb, useMediaMap, useEditableList, slugTitleError, EditorToolbar, ItemShell, ItemFoot} from "./editor-shared";
+import {fmtDate, Thumb, useMediaMap, useEditableList, EditorToolbar, ItemShell, ItemFoot} from "./editor-shared";
 
 const blank = () => ({_key: "__new", slug: "", title: "", meta: "", description: "", lead: "", category: "websites", position: 0, tags: "Field notes", body: ""});
 export default function NotesEditor({initial, media}) {
