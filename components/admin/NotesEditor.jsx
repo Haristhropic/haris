@@ -5,10 +5,9 @@ import Link from "next/link";
 import {useRouter} from "next/navigation";
 import {CATEGORIES, CATEGORY_LABELS, isValidSlug} from "@/lib/vocabulary";
 import ImageSlot from "./ImageSlot";
-import {rowUrl} from "@/lib/cloudinary";
+import {rowUrl, noteCoverKey} from "@/lib/media";
 
 const blank = () => ({_key: "__new", slug: "", title: "", meta: "", description: "", lead: "", category: "websites", position: 0, tags: "Field notes", body: ""});
-const medUrl = (r) => rowUrl(r);
 const fmt = (d) => (d ? new Intl.DateTimeFormat("id-ID", {day: "numeric", month: "short", year: "numeric"}).format(new Date(d)) : "");
 
 function Thumb({src}) {
@@ -26,9 +25,9 @@ export default function NotesEditor({initial, media}) {
   const [busy, setBusy] = useState({});
   const [q, setQ] = useState("");
   const [baseline, setBaseline] = useState(() => Object.fromEntries(initial.map((n) => [n.slug, JSON.stringify({...n, _key: n.slug})])));
-  const mediaMap = useMemo(() => Object.fromEntries(media.map((r) => [r.key, medUrl(r)])), [media]);
+  const mediaMap = useMemo(() => Object.fromEntries(media.map((r) => [r.key, rowUrl(r)])), [media]);
   const [covers, setCovers] = useState(() =>
-    Object.fromEntries(initial.map((n) => [n.slug, mediaMap[`note/${n.slug}`] || `/notes/${n.slug}.jpg`])));
+    Object.fromEntries(initial.map((n) => [n.slug, mediaMap[noteCoverKey(n.slug)] || `/notes/${n.slug}.jpg`])));
 
   const hasDraft = items.some((n) => n._key === "__new");
   const patch = (key, fields) => setItems((ns) => ns.map((n) => (n._key === key ? {...n, ...fields} : n)));
@@ -142,8 +141,8 @@ export default function NotesEditor({initial, media}) {
                     <h3>Gambar sampul</h3>
                     {!slugReady && <p className="ad-hint">Isi slug dulu, lalu unggah gambar.</p>}
                     <div style={{maxWidth: 380}}>
-                      <ImageSlot label="Cover" mediaKey={slugReady ? `note/${n.slug}` : ""}
-                        fallback={slugReady ? `/notes/${n.slug}.jpg` : ""} apiUrl={slugReady ? (mediaMap[`note/${n.slug}`] || "") : ""}
+                      <ImageSlot label="Cover" mediaKey={slugReady ? noteCoverKey(n.slug) : ""}
+                        fallback={slugReady ? `/notes/${n.slug}.jpg` : ""} apiUrl={slugReady ? (mediaMap[noteCoverKey(n.slug)] || "") : ""}
                         onSaved={(url) => setCovers((c) => ({...c, [n.slug]: url}))} />
                     </div>
                   </div>

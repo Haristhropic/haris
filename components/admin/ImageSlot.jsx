@@ -5,9 +5,7 @@
 // Neon; the public page serves the WebP delivery URL after saving.
 import {useRef, useState} from "react";
 import {prepareImageAvif} from "@/lib/client-image";
-
-const CLOUD = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || "ppeinojo";
-const PRESET = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET || "harisport";
+import {CLOUDINARY_CLOUD, CLOUDINARY_PRESET, CLOUDINARY_FOLDER} from "@/lib/media";
 
 export default function ImageSlot({label, mediaKey, fallback = "", apiUrl = "", maxW = 1600, phone = false, onSaved}) {
   const fileRef = useRef(null);
@@ -24,11 +22,11 @@ export default function ImageSlot({label, mediaKey, fallback = "", apiUrl = "", 
       const {blob, filename, size} = await prepareImageAvif(file, phone ? 720 : maxW);
       const form = new FormData();
       form.append("file", blob, filename);
-      form.append("upload_preset", PRESET);
-      form.append("folder", "harisport");
+      form.append("upload_preset", CLOUDINARY_PRESET);
+      form.append("folder", CLOUDINARY_FOLDER);
       form.append("public_id", mediaKey);
       form.append("overwrite", "true");
-      const up = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/image/upload`, {method: "POST", body: form});
+      const up = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`, {method: "POST", body: form});
       const data = await up.json().catch(() => ({}));
       if (!up.ok) throw new Error(data.error?.message || "Upload ke Cloudinary gagal.");
       const res = await fetch("/api/admin/media", {

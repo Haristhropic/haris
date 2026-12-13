@@ -6,7 +6,8 @@ import Link from "next/link";
 import {useRouter} from "next/navigation";
 import {CATEGORIES, CATEGORY_LABELS, isValidSlug} from "@/lib/vocabulary";
 import ImageSlot from "./ImageSlot";
-import {rowUrl} from "@/lib/cloudinary";
+import {rowUrl, projectShotKey, projectPhoneKey} from "@/lib/media";
+import {shotsFor, phonesFor} from "@/lib/fallback";
 
 const blank = () => ({
   _key: "__new", slug: "", title: "", description: "", role: "", year: "2026", industry: "",
@@ -15,7 +16,6 @@ const blank = () => ({
   story: ["", "", ""], outcomes: ["", "", "", ""],
 });
 
-const medUrl = (r) => rowUrl(r);
 const fmt = (d) => (d ? new Intl.DateTimeFormat("id-ID", {day: "numeric", month: "short", year: "numeric"}).format(new Date(d)) : "");
 
 function Thumb({src, alt}) {
@@ -41,11 +41,11 @@ export default function ProjectsEditor({initial, media}) {
     Object.fromEntries(initial.map((p) => [p.slug, JSON.stringify({...p, _key: p.slug, story: pad(p.story, 3), outcomes: pad(p.outcomes, 4)})])));
 
   const mediaMap = useMemo(
-    () => Object.fromEntries(media.map((r) => [r.key, medUrl(r)])),
+    () => Object.fromEntries(media.map((r) => [r.key, rowUrl(r)])),
     [media],
   );
   const [covers, setCovers] = useState(() =>
-    Object.fromEntries(initial.map((p) => [p.slug, mediaMap[`project/${p.slug}/1`] || `/shots/${p.slug}-1.jpg`])));
+    Object.fromEntries(initial.map((p) => [p.slug, mediaMap[projectShotKey(p.slug, 1)] || shotsFor(p.slug)[0]])));
 
   const hasDraft = items.some((p) => p._key === "__new");
   const patch = (key, fields) =>
@@ -217,9 +217,9 @@ export default function ProjectsEditor({initial, media}) {
                     <div className="ad-slots">
                       {[1, 2, 3, 4, 5, 6].map((n) => (
                         <ImageSlot key={`${p.slug}-${n}`} label={`Desktop ${n}`}
-                          mediaKey={slugReady ? `project/${p.slug}/${n}` : ""}
-                          fallback={slugReady ? `/shots/${p.slug}-${n}.jpg` : ""}
-                          apiUrl={slugReady ? (mediaMap[`project/${p.slug}/${n}`] || "") : ""}
+                          mediaKey={slugReady ? projectShotKey(p.slug, n) : ""}
+                          fallback={slugReady ? shotsFor(p.slug)[n - 1] : ""}
+                          apiUrl={slugReady ? (mediaMap[projectShotKey(p.slug, n)] || "") : ""}
                           maxW={1600}
                           onSaved={(url) => n === 1 && setCovers((c) => ({...c, [p.slug]: url}))} />
                       ))}
@@ -228,9 +228,9 @@ export default function ProjectsEditor({initial, media}) {
                     <div className="ad-slots phones">
                       {[1, 2, 3, 4, 5].map((n) => (
                         <ImageSlot key={`${p.slug}-m${n}`} label={`Mobile ${n}`} phone
-                          mediaKey={slugReady ? `project/${p.slug}/m${n}` : ""}
-                          fallback={slugReady ? `/shots/${p.slug}-m${n}.jpg` : ""}
-                          apiUrl={slugReady ? (mediaMap[`project/${p.slug}/m${n}`] || "") : ""}
+                          mediaKey={slugReady ? projectPhoneKey(p.slug, n) : ""}
+                          fallback={slugReady ? phonesFor(p.slug)[n - 1] : ""}
+                          apiUrl={slugReady ? (mediaMap[projectPhoneKey(p.slug, n)] || "") : ""}
                           maxW={720} />
                       ))}
                     </div>

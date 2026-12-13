@@ -3,12 +3,10 @@ import {revalidatePath} from "next/cache";
 import {createHash} from "node:crypto";
 import {requireAdmin} from "@/lib/admin-guard";
 import {putMedia, deleteMedia, getMedia} from "@/lib/db";
-import {cloudinaryUrl, CLOUDINARY_CLOUD} from "@/lib/cloudinary";
+import {cloudinaryUrl, CLOUDINARY_CLOUD, MEDIA_KEY_RE, CLOUDINARY_ID_RE} from "@/lib/media";
 
 export const dynamic = "force-dynamic";
 
-const KEY = /^(project|note|site|messages)\/[a-zA-Z0-9][a-zA-Z0-9._/-]*$/;
-const CLOUDINARY_ID = /^harisport\/[a-zA-Z0-9][a-zA-Z0-9._/-]*$/;
 const MAX_BYTES = 8 * 1024 * 1024;
 const MIME = ["image/jpeg", "image/png", "image/webp", "image/gif", "application/pdf"];
 const IMAGE_MIME = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"];
@@ -36,7 +34,7 @@ export async function POST(req) {
   const denied = await requireAdmin();
   if (denied) return denied;
   const body = await req.json().catch(() => null);
-  if (!body?.key || typeof body.key !== "string" || !KEY.test(body.key)) {
+  if (!body?.key || typeof body.key !== "string" || !MEDIA_KEY_RE.test(body.key)) {
     return NextResponse.json({error: "Invalid media key."}, {status: 400});
   }
 
@@ -44,7 +42,7 @@ export async function POST(req) {
   // browser; save only its public_id mapping in Neon.
   const cloudinaryId = String(body.cloudinaryId || "");
   if (cloudinaryId) {
-    if (!CLOUDINARY_ID.test(cloudinaryId)) {
+    if (!CLOUDINARY_ID_RE.test(cloudinaryId)) {
       return NextResponse.json({error: "Invalid Cloudinary id."}, {status: 400});
     }
     const mime = String(body.mime || "");
@@ -93,7 +91,7 @@ export async function DELETE(req) {
   const denied = await requireAdmin();
   if (denied) return denied;
   const key = new URL(req.url).searchParams.get("key");
-  if (!key || !KEY.test(key)) return NextResponse.json({error: "Invalid media key."}, {status: 400});
+  if (!key || !MEDIA_KEY_RE.test(key)) return NextResponse.json({error: "Invalid media key."}, {status: 400});
   const row = await getMedia(key).catch(() => null);
   await deleteMedia(key);
   await destroyCloudinary(row?.cloudinary_id);

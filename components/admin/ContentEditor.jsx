@@ -6,7 +6,7 @@ import {useRouter} from "next/navigation";
 import ImageSlot from "./ImageSlot";
 import CvSlot from "./CvSlot";
 import ListEditor from "./ListEditor";
-import {rowUrl} from "@/lib/cloudinary";
+import {rowUrl, PORTRAIT_KEY, CV_KEY} from "@/lib/media";
 
 const TABS = ["Identitas", "Hero", "About", "Kontak", "Footer", "CV & foto"];
 
@@ -37,8 +37,6 @@ function payload(s) {
   };
 }
 
-const mediaUrl = (r) => rowUrl(r);
-
 export default function ContentEditor({initial, media}) {
   const router = useRouter();
   const [tab, setTab] = useState("Identitas");
@@ -48,7 +46,7 @@ export default function ContentEditor({initial, media}) {
   const [msg, setMsg] = useState("");
   const [err, setErr] = useState("");
 
-  const mediaMap = useMemo(() => Object.fromEntries(media.map((r) => [r.key, mediaUrl(r)])), [media]);
+  const mediaMap = useMemo(() => Object.fromEntries(media.map((r) => [r.key, rowUrl(r)])), [media]);
   const update = (path, value) => { setS((prev) => setIn(prev, path, value)); setMsg(""); };
   const dirty = JSON.stringify(payload(s)) !== saved;
 
@@ -128,8 +126,8 @@ export default function ContentEditor({initial, media}) {
                 <ListEditor label="What I work on" items={s.about.outcomes} onChange={(v) => update(["about", "outcomes"], v)} />
                 <ListEditor label="Selected projects" items={s.about.clients} onChange={(v) => update(["about", "clients"], v)} />
                 <div style={{maxWidth: 320, marginTop: 6}}>
-                  <ImageSlot label="Foto portrait" mediaKey="site/portrait"
-                    fallback="/about-portrait.jpg?v=2" apiUrl={mediaMap["site/portrait"] || ""} maxW={1400}
+                  <ImageSlot label="Foto portrait" mediaKey={PORTRAIT_KEY}
+                    fallback="/about-portrait.jpg?v=2" apiUrl={mediaMap[PORTRAIT_KEY] || ""} maxW={1400}
                     onSaved={() => router.refresh()} />
                 </div>
               </div>
@@ -176,7 +174,7 @@ export default function ContentEditor({initial, media}) {
             <div className="ad-sec">
               <h3>CV</h3>
               <div className="ad-stack">
-                <CvSlot mediaKey="site/cv" apiUrl={mediaMap["site/cv"] || ""}
+                <CvSlot mediaKey={CV_KEY} apiUrl={mediaMap[CV_KEY] || ""}
                   filename={s.cv.filename} size={s.cv.size} />
                 <div className="ad-grid2">
                   <div className="ad-field"><label>Format</label><input value={s.cv.format} onChange={(e) => update(["cv", "format"], e.target.value)} /></div>

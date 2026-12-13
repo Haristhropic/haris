@@ -2,6 +2,7 @@
 // CV file slot: upload a PDF, see the current file, replace or remove it.
 import {useRef, useState} from "react";
 import {prepareFile} from "@/lib/client-image";
+import {formatBytes} from "@/lib/media";
 
 export default function CvSlot({mediaKey, apiUrl = "", filename = "", size = ""}) {
   const fileRef = useRef(null);
@@ -29,7 +30,7 @@ export default function CvSlot({mediaKey, apiUrl = "", filename = "", size = ""}
       if (!res.ok) throw new Error(data.error || "Upload failed.");
       setUrl(data.url); setHas(true);
       setName(file.name);
-      setSizeText(data.size ? `${Math.round(data.size / 1024)} KB` : "");
+      setSizeText(formatBytes(data.size));
     } catch (e) {
       setErr(e.message || "Upload failed.");
     } finally {
