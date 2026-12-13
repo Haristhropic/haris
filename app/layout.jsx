@@ -1,16 +1,12 @@
 import "./globals.css";
-import SmoothScroll from "@/components/SmoothScroll";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import PageLoader from "@/components/PageLoader";
-import FlightClone from "@/components/FlightClone";
 
-// All typography uses the Helvetica Neue system stack (see --sans in globals.css).
-
+// Root shell only. The public site's chrome (header, footer, loader, smooth
+// scroll) lives in app/(site)/layout.jsx; the admin area has its own shell in
+// app/admin/layout.jsx, so the two never share navigation.
 export const metadata = {
   title: {default: "Rahmad Haris — Cloud & DevOps Engineer", template: "%s — Rahmad Haris"},
   description: "Cloud and DevOps engineer for websites, stores, platforms and apps. Infrastructure, CI/CD, containers and security, built to run reliably.",
-  other: {"page-type": "service", "site-kind": "other"}, // design-taste-frontend kind declaration: people are hired -> service
+  other: {"page-type": "service", "site-kind": "other"},
 };
 
 export const viewport = {
@@ -24,15 +20,7 @@ export const viewport = {
 export default function RootLayout({children}) {
   return (
     <html lang="en" data-type="service" suppressHydrationWarning>
-      <body>
-        <SmoothScroll>
-          <Header />
-          <main>{children}</main>
-          <Footer />
-        </SmoothScroll>
-        <PageLoader />
-        <FlightClone />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

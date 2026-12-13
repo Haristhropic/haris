@@ -404,3 +404,8 @@ main{padding-top:64px}
 .site-head.scrolled{background:color-mix(in srgb,var(--navbg) 55%,transparent);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1)}
 .site-head[data-theme="dark"]{--navbg:#202020;--navfg:#f2f2f0}
 .site-head.compact{height:50px}
+
+/* contact form result + sending state */
+.contact-form-sent{display:flex;flex-direction:column;align-items:flex-start;gap:16px;border:1px solid var(--hair);background:#fff;border-radius:14px;padding:30px;max-width:560px}
+.contact-form-sent p{margin:0;font-size:17px;line-height:1.55}
+.contact-form button[disabled]{opacity:.6;cursor:progress;transform:none}

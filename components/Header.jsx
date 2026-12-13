@@ -9,7 +9,7 @@ import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {NAV} from "@/lib/data";
 
-export default function Header() {
+export default function Header({menuMeta = "Sidoarjo, Indonesia — Available worldwide"}) {
   const dialogRef = useRef(null);
   const dotRef = useRef(null);
   const linkRefs = useRef([]);
@@ -90,7 +90,7 @@ export default function Header() {
             <Link key={u} className="ov-link" href={u} onClick={closeMenu}>{t}<sup>0{i + 1}</sup></Link>
           ))}
         </nav>
-        <p className="ov-meta meta-s">Sidoarjo, Indonesia — Available worldwide</p>
+        <p className="ov-meta meta-s">{menuMeta}</p>
       </dialog>
     </>
   );

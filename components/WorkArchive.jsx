@@ -4,26 +4,16 @@
 // while a row is hovered/focused, with an arrow that fades in at the row's end.
 // Previews crossfade (all panels mounted, opacity-toggled) so moving from row
 // to row never cuts out — the old panel fades while the new one fades in.
+// Data comes from the server page (Neon DB via lib/content.js).
 import {useEffect, useRef, useState} from "react";
 import Link from "next/link";
 import {useRouter} from "next/navigation";
-import {LAUNCHED, BUILDING} from "@/lib/data";
 import {captureFlight} from "@/lib/flight";
 
-// Three launched projects plus three in progress.
-const CATS = {
-  "108-in-se": "websites",
-  "sofa-store": "stores",
-  "entrevue": "platforms",
-  "nota-club": "platforms",
-  "oleg-semak": "personal",
-  "closer-connection": "apps",
-};
 const FILTERS = [["all", "All"], ["websites", "Websites"], ["stores", "Stores"], ["platforms", "Platforms"], ["personal", "Personal sites"], ["apps", "Apps"]];
-const ALL = [...LAUNCHED, ...BUILDING];
 
 function Row({w, i, building, onEnter, onCapture}) {
-  const [slug, title, desc, role, year, industry] = w;
+  const {slug, title, desc, role, year, industry} = w;
   return (
     <li style={{animationDelay: `${Math.min(i, 12) * 35}ms`}}>
       <Link className="idx-row" href={`/work/${slug}`} aria-label={`${title} — ${industry}, ${year}`}
@@ -39,7 +29,14 @@ function Row({w, i, building, onEnter, onCapture}) {
   );
 }
 
-export default function WorkArchive() {
+const imgFallback = (seed, w, h) => (e) => {
+  const el = e.currentTarget;
+  if (el.dataset.fb) return;
+  el.dataset.fb = "1";
+  el.src = `https://picsum.photos/seed/${seed}/${w}/${h}`;
+};
+
+export default function WorkArchive({projects}) {
   const router = useRouter();
   const [filter, setFilter] = useState("all");
   const [active, setActive] = useState(null);
@@ -78,7 +75,7 @@ export default function WorkArchive() {
   const onEnter = (w, e) => {
     activeRef.current = true;
     setActive(w);
-    router.prefetch(`/work/${w[0]}`);
+    router.prefetch(`/work/${w.slug}`);
     if (typeof e.clientX === "number" && (e.clientX || e.clientY)) track(e.clientX, e.clientY);
     else { const r = e.currentTarget.getBoundingClientRect(); track(r.left + r.width * 0.72, r.top + r.height / 2); }
   };
@@ -93,14 +90,16 @@ export default function WorkArchive() {
     // inner is located by project order, not by the .on class, so a very fast
     // hover->click still captures even before the active state commits.
     applyFloat();
-    const idx = ALL.findIndex((w) => w[0] === slug);
+    const idx = projects.findIndex((w) => w.slug === slug);
     const inner = idx >= 0 ? floatRef.current?.children[idx] : null;
     if (inner) captureFlight(slug, floatRef.current, inner);
   };
-  const matches = (w) => filter === "all" || CATS[w[0]] === filter;
-  const launched = LAUNCHED.filter(matches);
-  const building = BUILDING.filter(matches);
-  const count = (f) => f === "all" ? ALL.length : ALL.filter((w) => CATS[w[0]] === f).length;
+  const matches = (w) => filter === "all" || w.cat === filter;
+  const launchedAll = projects.filter((w) => !w.building);
+  const buildingAll = projects.filter((w) => w.building);
+  const launched = launchedAll.filter(matches);
+  const building = buildingAll.filter(matches);
+  const count = (f) => f === "all" ? projects.length : projects.filter((w) => w.cat === f).length;
 
   return (
     <>
@@ -120,19 +119,19 @@ export default function WorkArchive() {
         {launched.length > 0 && (
           <section><h2 className="sec-label">Launched</h2>
             <ul className="idx" key={`l-${filter}`}>
-              {launched.map((w) => <Row key={w[0]} w={w} i={LAUNCHED.indexOf(w)} building={false} onEnter={onEnter} onCapture={onCapture} />)}
+              {launched.map((w) => <Row key={w.slug} w={w} i={launchedAll.indexOf(w)} building={false} onEnter={onEnter} onCapture={onCapture} />)}
             </ul></section>
         )}
         {building.length > 0 && (
           <section><h2 className="sec-label">Currently building</h2>
             <ul className="idx" key={`b-${filter}`}>
-              {building.map((w, i) => <Row key={w[0]} w={w} i={i} building onEnter={onEnter} onCapture={onCapture} />)}
+              {building.map((w) => <Row key={w.slug} w={w} i={buildingAll.indexOf(w)} building onEnter={onEnter} onCapture={onCapture} />)}
             </ul></section>
         )}
       </div>
       <div ref={floatRef} className={`work-float${active ? " on" : ""}`} aria-hidden="true">
-        {ALL.map((w) => (
-          <div key={w[0]} className={`work-float-inner ph${active?.[0] === w[0] ? " on" : ""}`} style={{"--acc": w[6]}}><img src={`/shots/${w[0]}-1.jpg`} alt="" /></div>
+        {projects.map((w) => (
+          <div key={w.slug} className={`work-float-inner ph${active?.slug === w.slug ? " on" : ""}`} style={{"--acc": w.accent}}><img src={w.shots[0]} alt="" onError={imgFallback(`${w.slug}-1`, 303, 189)} /></div>
         ))}
       </div>
     </>

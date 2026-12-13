@@ -1,28 +1,32 @@
 import Link from "next/link";
-import {FEATURED} from "@/lib/data";
+import {getProjects, getSite} from "@/lib/content";
 import HeroBio from "@/components/HeroBio";
+import SmartImg from "@/components/SmartImg";
 
-export default function Home() {
+export const revalidate = 60;
+
+export default async function Home() {
+  const [projects, site] = await Promise.all([getProjects(), getSite()]);
+  const featured = projects.filter((w) => !w.building).slice(0, 3);
   return (
     <>
       <section className="hero">
         <h1 className="hero-h">
-          <span className="mask"><b>I build cloud</b></span>
-          <span className="mask"><b>systems that stay</b></span>
-          <span className="mask"><b>fast, secure</b></span>
-          <span className="mask"><b>and online.</b></span>
+          {site.hero.lines.map((line, i) => (
+            <span className="mask" key={i}><b>{line}</b></span>
+          ))}
         </h1>
-        <HeroBio />
+        <HeroBio text={site.hero.bio} />
       </section>
       <section>
         <ul className="plist">
-          {FEATURED.map((w, i) => (
+          {featured.map((w, i) => (
             <li key={w.slug}>
                 <Link className="prow" href={`/work/${w.slug}`} aria-label={`${w.title} — ${w.industry}, ${w.year}`} style={{"--project-accent": w.accent}}>
                   <span className="num">0{i + 1}</span>
                   <span className="ptitle-cell"><span className="ptitle">{w.title}</span><span className="pdesc">{w.desc}</span></span>
                   <span className="meta-stack"><span className="meta-t">{w.industry}</span><span className="meta-s">{w.role}</span></span>
-                  <span className="pthumb ph" style={{"--acc": w.accent}}><img src={`/shots/${w.slug}-1.jpg`} alt="" loading="lazy" /></span>
+                  <span className="pthumb ph" style={{"--acc": w.accent}}><SmartImg src={w.shots[0]} seed={`${w.slug}-1`} w={278} h={174} loading="lazy" /></span>
                 </Link>
             </li>
           ))}

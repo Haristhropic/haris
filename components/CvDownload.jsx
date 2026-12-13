@@ -1,6 +1,10 @@
 // CV download card: document preview + file facts + download action.
-// The PDF lives in public/rahmad-haris-cv.pdf (served at /rahmad-haris-cv.pdf).
-export default function CvDownload() {
+// The PDF is either an upload stored in Neon (/api/media/site/cv) or the
+// static public/rahmad-haris-cv.pdf fallback.
+export default function CvDownload({cv}) {
+  const file = cv?.filename || "rahmad-haris-cv.pdf";
+  const url = cv?.url || "/rahmad-haris-cv.pdf";
+  const downloadName = file.replace(/\.pdf$/i, "") || "Rahmad-Haris-CV";
   return (
     <section className="cv-section" aria-labelledby="cv-title">
       <div className="cv-head">
@@ -13,21 +17,21 @@ export default function CvDownload() {
           <div className="cv-sheet-name">Rahmad Haris A. <span>| he/him</span></div>
           <div className="cv-sheet-role">DevOps &amp; Cloud engineer</div>
           <div className="cv-sheet-h">About me</div>
-          <p className="cv-sheet-text">Cloud &amp; DevOps Engineer passionate about scalable cloud architectures and infrastructure security. Specialized in containerization, automated deployments, and monitoring for high-availability systems.</p>
+          <p className="cv-sheet-text">{cv?.summary}</p>
           <div className="cv-sheet-h">My skills</div>
           <p className="cv-sheet-text">Cloud architecture · CI/CD pipelines · Containerization · Infrastructure as Code</p>
         </div>
         <div className="cv-info">
-          <p className="cv-file">rahmad-haris-cv.pdf</p>
+          <p className="cv-file">{file}</p>
           <dl className="cv-meta">
-            <div><dt>Format</dt><dd>PDF · 1 page</dd></div>
-            <div><dt>Size</dt><dd>482 KB</dd></div>
-            <div><dt>Language</dt><dd>English</dd></div>
-            <div><dt>Updated</dt><dd>2026</dd></div>
+            <div><dt>Format</dt><dd>{cv?.format}</dd></div>
+            <div><dt>Size</dt><dd>{cv?.size}</dd></div>
+            <div><dt>Language</dt><dd>{cv?.language}</dd></div>
+            <div><dt>Updated</dt><dd>{cv?.updated}</dd></div>
           </dl>
           <div className="cv-actions">
-            <a className="cv-download" href="/rahmad-haris-cv.pdf" download="Rahmad-Haris-CV.pdf">Download CV <span aria-hidden="true">↓</span></a>
-            <a className="cv-view" href="/rahmad-haris-cv.pdf" target="_blank" rel="noreferrer">View PDF ↗</a>
+            <a className="cv-download" href={url} download={`${downloadName}.pdf`}>Download CV <span aria-hidden="true">↓</span></a>
+            <a className="cv-view" href={url} target="_blank" rel="noreferrer">View PDF ↗</a>
           </div>
         </div>
       </div>
