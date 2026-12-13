@@ -3,7 +3,7 @@
 import {useMemo, useState} from "react";
 import Link from "next/link";
 import {useRouter} from "next/navigation";
-import {CATEGORIES} from "./constants";
+import {CATEGORIES, CATEGORY_LABELS} from "./constants";
 import ImageSlot from "./ImageSlot";
 
 const blank = () => ({_key: "__new", slug: "", title: "", meta: "", description: "", lead: "", category: "websites", position: 0, tags: "Field notes", body: ""});
@@ -49,7 +49,7 @@ export default function NotesEditor({initial, media}) {
     const data = await res.json().catch(() => ({}));
     setBusy((b) => ({...b, [key]: false}));
     if (!res.ok) return setMsg((m) => ({...m, [key]: {t: "e", text: data.error || "Gagal menyimpan."}}));
-    setMsg((m) => ({...m, [key]: {t: "ok", text: "Tersimpan ✓"}}));
+    setMsg((m) => ({...m, [key]: {t: "ok", text: "Tersimpan"}}));
     const normalized = {...n, _key: n.slug};
     setItems((ns) => ns.map((x) => (x._key === key ? normalized : x)));
     if (key !== n.slug) setOpen((s) => { const t = new Set(s); t.delete(key); t.add(n.slug); return t; });
@@ -69,19 +69,16 @@ export default function NotesEditor({initial, media}) {
 
   return (
     <>
-      <div className="ad-card" style={{marginBottom: 14}}>
-        <div className="ad-card-body" style={{display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center"}}>
-          <input style={{flex: 1, minWidth: 180, height: 34, border: "1px solid var(--ad-line-strong)", borderRadius: 7, padding: "0 10px", font: "inherit", fontSize: 13.5}}
-            value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cari note…" aria-label="Cari note" />
-          <button type="button" className="ad-btn primary" disabled={hasDraft}
-            onClick={() => { if (hasDraft) return; setItems((ns) => [{...blank()}, ...ns]); setOpen((s) => new Set(s).add("__new")); }}>
-            + Tambah note
-          </button>
-        </div>
+      <div className="ad-toolbar">
+        <input className="ad-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cari note…" aria-label="Cari note" />
+        <button type="button" className="ad-btn primary" disabled={hasDraft}
+          onClick={() => { if (hasDraft) return; setItems((ns) => [{...blank()}, ...ns]); setOpen((s) => new Set(s).add("__new")); }}>
+          Note baru
+        </button>
       </div>
 
       <div className="ad-list">
-        {visible.length === 0 && <p className="ad-empty">Tidak ada note yang cocok.</p>}
+        {visible.length === 0 && <p className="ad-empty"><b>Kosong</b>Tidak ada note yang cocok dengan pencarian.</p>}
         {visible.map((n) => {
           const key = n._key;
           const isNew = key === "__new";
@@ -93,7 +90,7 @@ export default function NotesEditor({initial, media}) {
               <button type="button" className="ad-item-head" onClick={() => toggle(key)} aria-expanded={isOpen}>
                 <Thumb src={covers[n.slug] || mediaMap[`note/${n.slug}`] || (n.slug ? `/notes/${n.slug}.jpg` : "")} />
                 <span className="ad-item-id"><b>{n.title || (isNew ? "Note baru" : n.slug)}</b><span>{n.slug || "slug-belum-diisi"}</span></span>
-                <span className="ad-badge">{n.category}</span>
+                <span className="ad-cat">{n.category}</span>
                 <span className="ad-row-time">{fmt(n.updated_at)}</span>
                 <svg className="ad-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="m5 8 5 5 5-5"/></svg>
               </button>
@@ -108,13 +105,13 @@ export default function NotesEditor({initial, media}) {
                         <div className="ad-field"><label>Slug</label>
                           {isNew
                             ? <input value={n.slug} placeholder="judul-note" onChange={(e) => patch(key, {slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-")})} />
-                            : <input value={n.slug} readOnly style={{background: "var(--ad-soft)", color: "var(--ad-muted)"}} />}
+                            : <input value={n.slug} readOnly />}
                         </div>
                       </div>
                       <div className="ad-grid3">
                         <div className="ad-field"><label>Kategori</label>
                           <select value={n.category} onChange={(e) => patch(key, {category: e.target.value})}>
-                            {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
+                            {CATEGORIES.map((c) => <option key={c} value={c}>{CATEGORY_LABELS[c]}</option>)}
                           </select>
                         </div>
                         <div className="ad-field"><label>Meta <small>tanggal · waktu baca</small></label>
@@ -135,10 +132,9 @@ export default function NotesEditor({initial, media}) {
                   </div>
 
                   <div className="ad-sec">
-                    <h3>Isi artikel <span>format: paragraf kosong antar blok, ## judul, - daftar, &gt; kutipan, ![caption](gambar)</span></h3>
+                    <h3>Isi artikel <span>Paragraf kosong antar blok · ## judul · - daftar · &gt; kutipan · ![caption](gambar)</span></h3>
                     <div className="ad-field">
-                      <textarea rows={18} value={n.body} onChange={(e) => patch(key, {body: e.target.value})}
-                        style={{fontFamily: "ui-monospace,SFMono-Regular,Menlo,monospace", fontSize: 12.5, lineHeight: 1.6}} />
+                      <textarea className="ad-body-input" rows={18} value={n.body} onChange={(e) => patch(key, {body: e.target.value})} />
                     </div>
                   </div>
 
@@ -152,7 +148,7 @@ export default function NotesEditor({initial, media}) {
                     </div>
                   </div>
 
-                  <div className="ad-card-foot" style={{margin: "18px -18px -18px", borderTop: "1px solid var(--ad-line)"}}>
+                  <div className="ad-item-foot">
                     <button type="button" className="ad-btn primary" onClick={() => save(n)} disabled={busy[key]}>
                       {busy[key] ? "Menyimpan…" : isNew ? "Simpan note baru" : "Simpan perubahan"}
                     </button>
@@ -160,8 +156,8 @@ export default function NotesEditor({initial, media}) {
                     {!isNew && <button type="button" className="ad-btn danger" onClick={() => remove(n)}>Hapus</button>}
                     <span style={{flex: 1}} />
                     {m ? <p className={m.t === "ok" ? "ad-ok" : "ad-error"}>{m.text}</p>
-                      : dirty(n) ? <p className="ad-hint">Perubahan belum disimpan</p>
-                      : <p className="ad-hint">{fmt(n.updated_at) ? `Terakhir disimpan ${fmt(n.updated_at)}` : ""}</p>}
+                      : dirty(n) ? <p className="ad-dirty">Perubahan belum disimpan</p>
+                      : <p className="ad-clean">{fmt(n.updated_at) ? `Disimpan ${fmt(n.updated_at)}` : ""}</p>}
                   </div>
                 </div>
               )}

@@ -56,14 +56,16 @@ export default function CvSlot({mediaKey, apiUrl = "", filename = "", size = ""}
   return (
     <div className="ad-field">
       <span className="ad-field-label">File CV (PDF)</span>
-      <div style={{display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", border: "1px solid var(--ad-line)", borderRadius: 8, padding: "12px 14px", background: "var(--ad-soft)"}}>
-        <span style={{width: 34, height: 40, borderRadius: 4, background: "#fff", border: "1px solid var(--ad-line-strong)", display: "grid", placeItems: "center", fontSize: 9, fontWeight: 700, letterSpacing: ".04em"}}>PDF</span>
-        <span style={{minWidth: 0, flex: 1}}>
-          <b style={{display: "block", fontSize: 13, fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap"}}>{name}</b>
-          <small style={{fontSize: 12, color: "var(--ad-muted)"}}>{sizeText ? `${sizeText} · ` : ""}{has ? "diunggah ke database" : "file statis di /public"}</small>
+      <div className="ad-file">
+        <span className="ad-file-mark">PDF</span>
+        <span className="ad-file-info">
+          <b>{name}</b>
+          <small>{sizeText ? `${sizeText} · ` : ""}{has ? "tersimpan di database" : "file statis di /public"}</small>
         </span>
         <a className="ad-btn small" href={url} target="_blank" rel="noreferrer">Buka ↗</a>
-        <button type="button" className="ad-btn small" onClick={() => fileRef.current?.click()} disabled={busy}>{has ? "Ganti" : "Unggah PDF"}</button>
+        <button type="button" className="ad-btn small" onClick={() => fileRef.current?.click()} disabled={busy}>
+          {has ? "Ganti" : "Unggah PDF"}
+        </button>
         {has && <button type="button" className="ad-btn small danger" onClick={remove} disabled={busy}>Hapus</button>}
         <input ref={fileRef} type="file" accept="application/pdf,.pdf" hidden onChange={(e) => upload(e.target.files?.[0])} />
       </div>

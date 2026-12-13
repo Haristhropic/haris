@@ -4,7 +4,7 @@
 import {useMemo, useState} from "react";
 import Link from "next/link";
 import {useRouter} from "next/navigation";
-import {CATEGORIES} from "./constants";
+import {CATEGORIES, CATEGORY_LABELS} from "./constants";
 import ImageSlot from "./ImageSlot";
 
 const blank = () => ({
@@ -72,7 +72,7 @@ export default function ProjectsEditor({initial, media}) {
     const data = await res.json().catch(() => ({}));
     setBusy((b) => ({...b, [key]: false}));
     if (!res.ok) return setMsg((m) => ({...m, [key]: {t: "e", text: data.error || "Gagal menyimpan."}}));
-    setMsg((m) => ({...m, [key]: {t: "ok", text: "Tersimpan ✓"}}));
+    setMsg((m) => ({...m, [key]: {t: "ok", text: "Tersimpan"}}));
     const normalized = {...p, story: pad(payload.story, 3), outcomes: pad(payload.outcomes, 4), _key: p.slug};
     setItems((ps) => ps.map((x) => (x._key === key ? normalized : x)));
     if (key !== p.slug) setOpen((s) => { const n = new Set(s); n.delete(key); n.add(p.slug); return n; });
@@ -92,25 +92,21 @@ export default function ProjectsEditor({initial, media}) {
 
   return (
     <>
-      <div className="ad-card" style={{marginBottom: 14}}>
-        <div className="ad-card-body" style={{display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center"}}>
-          <input className="ad-input" style={{flex: 1, minWidth: 180, height: 34, border: "1px solid var(--ad-line-strong)", borderRadius: 7, padding: "0 10px", font: "inherit", fontSize: 13.5}}
-            value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cari project…" aria-label="Cari project" />
-          <select value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="Filter status"
-            style={{height: 34, border: "1px solid var(--ad-line-strong)", borderRadius: 7, padding: "0 8px", font: "inherit", fontSize: 13}}>
-            <option value="all">Semua status</option>
-            <option value="launched">Launched</option>
-            <option value="building">Currently building</option>
-          </select>
-          <button type="button" className="ad-btn primary" disabled={hasDraft}
-            onClick={() => { if (hasDraft) return; const p = blank(); setItems((ps) => [p, ...ps]); setOpen((s) => new Set(s).add("__new")); }}>
-            + Tambah project
-          </button>
-        </div>
+      <div className="ad-toolbar">
+        <input className="ad-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cari project…" aria-label="Cari project" />
+        <select className="ad-select" value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="Filter status">
+          <option value="all">Semua status</option>
+          <option value="launched">Launched</option>
+          <option value="building">Currently building</option>
+        </select>
+        <button type="button" className="ad-btn primary" disabled={hasDraft}
+          onClick={() => { if (hasDraft) return; const p = blank(); setItems((ps) => [p, ...ps]); setOpen((s) => new Set(s).add("__new")); }}>
+          Project baru
+        </button>
       </div>
 
       <div className="ad-list">
-        {visible.length === 0 && <p className="ad-empty">Tidak ada project yang cocok.</p>}
+        {visible.length === 0 && <p className="ad-empty"><b>Kosong</b>Tidak ada project yang cocok dengan pencarian.</p>}
         {visible.map((p) => {
           const key = p._key;
           const isNew = key === "__new";
@@ -125,8 +121,8 @@ export default function ProjectsEditor({initial, media}) {
                   <b>{p.title || (isNew ? "Project baru" : p.slug)}</b>
                   <span>{p.slug || "slug-belum-diisi"}{isNew ? " · belum disimpan" : ""}</span>
                 </span>
-                <span className={`ad-badge ${p.status}`}>{p.status === "launched" ? "Launched" : "Building"}</span>
-                <span className="ad-badge">{p.category}</span>
+                <span className={`ad-status ${p.status}`}><i aria-hidden="true" />{p.status === "launched" ? "Launched" : "Building"}</span>
+                <span className="ad-cat">{p.category}</span>
                 <svg className="ad-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="m5 8 5 5 5-5"/></svg>
               </button>
 
@@ -145,7 +141,7 @@ export default function ProjectsEditor({initial, media}) {
                           {isNew ? (
                             <input id={`${key}-slug`} value={p.slug} placeholder="nama-project" onChange={(e) => patch(key, {slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-")})} />
                           ) : (
-                            <input id={`${key}-slug`} value={p.slug} readOnly style={{background: "var(--ad-soft)", color: "var(--ad-muted)"}} />
+                            <input id={`${key}-slug`} value={p.slug} readOnly />
                           )}
                         </div>
                       </div>
@@ -162,7 +158,7 @@ export default function ProjectsEditor({initial, media}) {
                         </div>
                         <div className="ad-field"><label>Kategori</label>
                           <select value={p.category} onChange={(e) => patch(key, {category: e.target.value})}>
-                            {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
+                            {CATEGORIES.map((c) => <option key={c} value={c}>{CATEGORY_LABELS[c]}</option>)}
                           </select>
                         </div>
                         <div className="ad-field"><label>Urutan <small>0 paling atas</small></label>
@@ -223,9 +219,9 @@ export default function ProjectsEditor({initial, media}) {
                   </div>
 
                   <div className="ad-sec">
-                    <h3>Gambar <span>otomatis dikompres. Tanpa upload, situs memakai file /shots/{p.slug || "slug"}-…</span></h3>
+                    <h3>Gambar <span>Dikompres otomatis. Tanpa unggahan, situs memakai file bawaan.</span></h3>
                     {!slugReady && <p className="ad-hint">Isi slug dulu, lalu unggah gambar.</p>}
-                    <div className="ad-slots" style={{marginTop: 8}}>
+                    <div className="ad-slots">
                       {[1, 2, 3, 4, 5, 6].map((n) => (
                         <ImageSlot key={`${p.slug}-${n}`} label={`Desktop ${n}`}
                           mediaKey={slugReady ? `project/${p.slug}/${n}` : ""}
@@ -235,8 +231,8 @@ export default function ProjectsEditor({initial, media}) {
                           onSaved={(url) => n === 1 && setCovers((c) => ({...c, [p.slug]: url}))} />
                       ))}
                     </div>
-                    <p className="ad-hint" style={{marginTop: 12}}>Layar mobile (rasio potret):</p>
-                    <div className="ad-slots phones" style={{marginTop: 6}}>
+                    <p className="ad-hint" style={{margin: "20px 0 8px"}}>Layar mobile — rasio potret</p>
+                    <div className="ad-slots phones">
                       {[1, 2, 3, 4, 5].map((n) => (
                         <ImageSlot key={`${p.slug}-m${n}`} label={`Mobile ${n}`} phone
                           mediaKey={slugReady ? `project/${p.slug}/m${n}` : ""}
@@ -247,7 +243,7 @@ export default function ProjectsEditor({initial, media}) {
                     </div>
                   </div>
 
-                  <div className="ad-card-foot" style={{margin: "18px -18px -18px", borderTop: "1px solid var(--ad-line)"}}>
+                  <div className="ad-item-foot">
                     <button type="button" className="ad-btn primary" onClick={() => save(p)} disabled={busy[key]}>
                       {busy[key] ? "Menyimpan…" : isNew ? "Simpan project baru" : "Simpan perubahan"}
                     </button>
@@ -255,8 +251,8 @@ export default function ProjectsEditor({initial, media}) {
                     {!isNew && <button type="button" className="ad-btn danger" onClick={() => remove(p)}>Hapus</button>}
                     <span style={{flex: 1}} />
                     {m ? <p className={m.t === "ok" ? "ad-ok" : "ad-error"}>{m.text}</p>
-                      : dirty(p) ? <p className="ad-hint">Perubahan belum disimpan</p>
-                      : <p className="ad-hint">Terakhir disimpan {fmt(p.updated_at)}</p>}
+                      : dirty(p) ? <p className="ad-dirty">Perubahan belum disimpan</p>
+                      : <p className="ad-clean">Disimpan {fmt(p.updated_at)}</p>}
                   </div>
                 </div>
               )}

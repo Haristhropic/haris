@@ -12,7 +12,7 @@ export default async function AdminContentPage() {
   const [site, media] = await Promise.all([getSite(), listMedia()]);
   return (
     <>
-      <PageHead eyebrow="Konten" title="Halaman & info" sub="Email, LinkedIn, teks hero dan about, footer, foto portrait, dan file CV.">
+      <PageHead eyebrow="Konten" title="Situs" sub="Email, LinkedIn, teks hero dan about, footer, foto portrait, dan file CV.">
         <a className="ad-btn" href="/" target="_blank" rel="noreferrer">Buka situs ↗</a>
       </PageHead>
       <ContentEditor initial={site} media={media} />

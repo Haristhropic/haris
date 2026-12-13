@@ -71,9 +71,9 @@ export default function MessagesInbox({initial}) {
           </button>
         </div>
         <div className="ad-inbox-scroll">
-          {visible.length === 0 && <p className="ad-empty">{messages.length === 0 ? "Belum ada pesan masuk." : "Tidak ada pesan yang cocok."}</p>}
+          {visible.length === 0 && <p className="ad-empty"><b>Kosong</b>{messages.length === 0 ? "Belum ada pesan. Form kontak di situs akan mengisi inbox ini." : "Tidak ada pesan yang cocok dengan pencarian."}</p>}
           {visible.map((m) => (
-            <button key={m.id} type="button" className={`ad-msg${String(m.id) === String(selected) ? " active" : ""}`} onClick={() => open(m)}>
+            <button key={m.id} type="button" className={`ad-msg${m.read ? " read" : ""}${String(m.id) === String(selected) ? " active" : ""}`} onClick={() => open(m)}>
               <span className={`ad-dot ad-msg-dot${m.read ? " off" : ""}`} />
               <span className="ad-msg-main">
                 <b>{m.name}</b>
@@ -86,7 +86,7 @@ export default function MessagesInbox({initial}) {
       </div>
 
       <div className="ad-reader">
-        {!current && <p className="ad-empty">Pilih pesan di kiri untuk membacanya.</p>}
+        {!current && <p className="ad-empty"><b>Pesan</b>Pilih pesan di kiri untuk membaca isinya.</p>}
         {current && (
           <>
             <div className="ad-reader-head">
@@ -108,7 +108,7 @@ export default function MessagesInbox({initial}) {
             </div>
             <div className="ad-reader-body">{current.message}</div>
             {current.attachment_key && (
-              <p style={{marginTop: 16, fontSize: 13}}>
+              <p className="ad-attach">
                 Lampiran: <a className="ad-link" href={`/api/media/${current.attachment_key}`} target="_blank" rel="noreferrer">buka file ↗</a>
               </p>
             )}

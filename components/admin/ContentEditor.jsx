@@ -61,7 +61,7 @@ export default function ContentEditor({initial, media}) {
     setBusy(false);
     if (!res.ok) { setErr(data.error || "Gagal menyimpan."); return; }
     setSaved(JSON.stringify(body));
-    setMsg("Tersimpan ✓ Situs sudah diperbarui.");
+    setMsg("Tersimpan. Situs sudah diperbarui.");
     router.refresh();
   };
 

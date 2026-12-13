@@ -11,7 +11,7 @@ export default async function AdminProjectsPage() {
   const [projects, media] = await Promise.all([listProjects(), listMedia()]);
   return (
     <>
-      <PageHead eyebrow="Konten" title="Projects" sub="Teks, studi kasus, status, dan gambar. Perubahan langsung tayang di situs setelah disimpan." />
+      <PageHead eyebrow="Konten" title="Projects" sub="Teks, studi kasus, status dan gambar. Perubahan tayang setelah disimpan." />
       <ProjectsEditor initial={projects} media={media} />
     </>
   );

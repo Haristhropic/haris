@@ -22,41 +22,39 @@ export default async function DashboardPage() {
 
   return (
     <>
-      <PageHead eyebrow="Ikhtisar" title="Dashboard" sub="Semua yang tampil di situs, pesan masuk, dan file — dari satu tempat.">
-        <Link className="ad-btn" href="/admin/projects">+ Project</Link>
-        <Link className="ad-btn" href="/admin/notes">+ Note</Link>
+      <PageHead eyebrow="Ikhtisar" title="Dashboard" sub="Isi situs, pesan masuk dan berkas — dari satu tempat.">
+        <Link className="ad-btn" href="/admin/projects">Project baru</Link>
+        <Link className="ad-btn" href="/admin/notes">Note baru</Link>
       </PageHead>
 
-      <div className="ad-stats">
-        <div className="ad-stat">
+      <div className="ad-ledger">
+        <div>
           <span>Projects</span>
           <strong>{projects.length}</strong>
           <small>{launched} launched · {building} building</small>
         </div>
-        <div className="ad-stat">
+        <div>
           <span>Notes</span>
           <strong>{notes.length}</strong>
-          <small>Artikel yang tayang</small>
+          <small>Artikel tayang</small>
         </div>
-        <div className={`ad-stat${unread ? " attention" : ""}`}>
+        <div>
           <span>Pesan baru</span>
           <strong>{unread}</strong>
           <small>{messages.length} total pesan masuk</small>
         </div>
-        <div className="ad-stat">
-          <span>Halaman</span>
-          <strong>5</strong>
-          <small>Home · Work · Notes · About · Contact</small>
-        </div>
       </div>
 
-      <div className="ad-grid-2">
-        <div className="ad-card">
-          <div className="ad-card-head">
-            <h2>Pesan masuk</h2>
-            <Link className="ad-link" href="/admin/messages">Buka inbox ↗</Link>
+      <div className="ad-cols">
+        <section className="ad-col" aria-labelledby="dash-inbox">
+          <div className="ad-col-head">
+            <h2 id="dash-inbox">Pesan masuk</h2>
+            <span>{unread ? `${unread} belum dibaca` : "semua terbaca"}</span>
+            <Link className="ad-link" href="/admin/messages">Inbox ↗</Link>
           </div>
-          {recentMessages.length === 0 && <p className="ad-empty">Belum ada pesan. Form kontak di situs akan mengisi inbox ini.</p>}
+          {recentMessages.length === 0 && (
+            <p className="ad-empty"><b>Kosong</b>Belum ada pesan. Form kontak di situs akan mengisi daftar ini.</p>
+          )}
           {recentMessages.map((m) => (
             <Link key={m.id} className="ad-row" href="/admin/messages">
               <span className={`ad-dot${m.read ? " off" : ""}`} aria-label={m.read ? "Sudah dibaca" : "Belum dibaca"} />
@@ -64,31 +62,21 @@ export default async function DashboardPage() {
               <span className="ad-row-time">{fmt(m.created_at)}</span>
             </Link>
           ))}
-        </div>
+        </section>
 
-        <div className="ad-card">
-          <div className="ad-card-head">
-            <h2>Terakhir diubah</h2>
-            <Link className="ad-link" href="/admin/content">Info situs ↗</Link>
+        <section className="ad-col" aria-labelledby="dash-changed">
+          <div className="ad-col-head">
+            <h2 id="dash-changed">Terakhir diubah</h2>
+            <Link className="ad-link" href="/admin/content">Situs ↗</Link>
           </div>
           {changed.map((c) => (
             <Link key={`${c.type}-${c.title}`} className="ad-row" href={c.href}>
-              <span className="ad-badge">{c.type}</span>
+              <span className="ad-kind">{c.type}</span>
               <span className="ad-row-main"><b>{c.title}</b></span>
               <span className="ad-row-time">{fmt(c.at)}</span>
             </Link>
           ))}
-        </div>
-      </div>
-
-      <div className="ad-card" style={{marginTop: 16}}>
-        <div className="ad-card-head"><h2>Aksi cepat</h2></div>
-        <div className="ad-card-body" style={{display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 10}}>
-          <Link className="ad-btn" href="/admin/content">Edit email, LinkedIn, CV</Link>
-          <Link className="ad-btn" href="/admin/content">Edit teks hero &amp; about</Link>
-          <Link className="ad-btn" href="/admin/messages">Balas pesan masuk</Link>
-          <Link className="ad-btn" href="/admin/projects">Ganti gambar project</Link>
-        </div>
+        </section>
       </div>
     </>
   );
