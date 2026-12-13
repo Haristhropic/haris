@@ -9,6 +9,7 @@ import {useEffect, useRef, useState} from "react";
 import Link from "next/link";
 import {useRouter} from "next/navigation";
 import {captureFlight} from "@/lib/flight";
+import SmartImg from "./SmartImg";
 
 const FILTERS = [["all", "All"], ["websites", "Websites"], ["stores", "Stores"], ["platforms", "Platforms"], ["personal", "Personal sites"], ["apps", "Apps"]];
 
@@ -28,13 +29,6 @@ function Row({w, i, building, onEnter, onCapture}) {
     </li>
   );
 }
-
-const imgFallback = (seed, w, h) => (e) => {
-  const el = e.currentTarget;
-  if (el.dataset.fb) return;
-  el.dataset.fb = "1";
-  el.src = `https://picsum.photos/seed/${seed}/${w}/${h}`;
-};
 
 export default function WorkArchive({projects}) {
   const router = useRouter();
@@ -131,7 +125,7 @@ export default function WorkArchive({projects}) {
       </div>
       <div ref={floatRef} className={`work-float${active ? " on" : ""}`} aria-hidden="true">
         {projects.map((w) => (
-          <div key={w.slug} className={`work-float-inner ph${active?.slug === w.slug ? " on" : ""}`} style={{"--acc": w.accent}}><img src={w.shots[0]} alt="" onError={imgFallback(`${w.slug}-1`, 303, 189)} /></div>
+          <div key={w.slug} className={`work-float-inner ph${active?.slug === w.slug ? " on" : ""}`} style={{"--acc": w.accent}}><SmartImg src={w.shots[0]} seed={`${w.slug}-1`} w={303} h={189} /></div>
         ))}
       </div>
     </>

@@ -4,28 +4,22 @@
 // Data comes from the server page (Neon DB via lib/content.js).
 import {useState} from "react";
 import Link from "next/link";
+import SmartImg from "./SmartImg";
 
 const CAT_ORDER = ["websites", "stores", "platforms", "personal", "apps"];
 const CAT_LABELS = {websites: "Websites", stores: "Stores", platforms: "Platforms", personal: "Personal sites", apps: "Apps"};
 const ACCENTS = ["#b8a888", "#8a9a8e", "#c9b8a3", "#7d8b96", "#a98a68", "#98a48f"];
-
-const imgFallback = (slug) => (e) => {
-  const el = e.currentTarget;
-  if (el.dataset.fb) return;
-  el.dataset.fb = "1";
-  el.src = `https://picsum.photos/seed/${slug}/800/520`;
-};
 
 function Media({accent, phone, slug, img}) {
   return (
     <span className="note-media">
       <span className="note-browser">
         <span className="note-bar" aria-hidden="true"><i /><i /><i /></span>
-        <span className="note-screen ph" style={{"--acc": accent}}><img src={img || `/notes/${slug}.jpg`} alt="" loading="lazy" onError={imgFallback(slug)} /></span>
+        <span className="note-screen ph" style={{"--acc": accent}}><SmartImg src={img || `/notes/${slug}.jpg`} seed={slug} w={800} h={520} loading="lazy" /></span>
       </span>
       {phone && (
         <span className="note-phone" aria-hidden="true">
-          <span className="note-screen ph" style={{"--acc": accent}}><img src={img || `/notes/${slug}.jpg`} alt="" loading="lazy" onError={imgFallback(slug)} /></span>
+          <span className="note-screen ph" style={{"--acc": accent}}><SmartImg src={img || `/notes/${slug}.jpg`} seed={slug} w={800} h={520} loading="lazy" /></span>
         </span>
       )}
     </span>
