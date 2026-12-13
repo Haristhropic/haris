@@ -6,6 +6,7 @@ import {useRouter} from "next/navigation";
 import ImageSlot from "./ImageSlot";
 import CvSlot from "./CvSlot";
 import ListEditor from "./ListEditor";
+import {rowUrl} from "@/lib/cloudinary";
 
 const TABS = ["Identitas", "Hero", "About", "Kontak", "Footer", "CV & foto"];
 
@@ -36,7 +37,7 @@ function payload(s) {
   };
 }
 
-const mediaUrl = (r) => (r ? `/api/media/${r.key}?v=${Math.floor(new Date(r.updated_at).getTime() / 1000)}` : "");
+const mediaUrl = (r) => rowUrl(r);
 
 export default function ContentEditor({initial, media}) {
   const router = useRouter();

@@ -1,9 +1,13 @@
 "use client";
-// One image slot: preview, upload (resized in the browser), replace, remove.
-// Uploads are stored in Neon and served from /api/media/<key>?v=<ts>, so the
-// public page picks the new file up immediately after revalidation.
+// One image slot: preview, upload, replace, remove. Photos upload straight
+// to Cloudinary (folder "harisport", unsigned preset; preset converts the
+// stored original to AVIF) and the returned public_id is saved to Neon, so
+// the public page serves the WebP delivery URL immediately after saving.
 import {useRef, useState} from "react";
-import {prepareImage} from "@/lib/client-image";
+import {prepareImageBlob} from "@/lib/client-image";
+
+const CLOUD = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || "ppeinojo";
+const PRESET = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET || "harisport";
 
 export default function ImageSlot({label, mediaKey, fallback = "", apiUrl = "", maxW = 1600, phone = false, onSaved}) {
   const fileRef = useRef(null);
@@ -17,16 +21,31 @@ export default function ImageSlot({label, mediaKey, fallback = "", apiUrl = "", 
     if (!file) return;
     setBusy(true); setErr("");
     try {
-      const img = await prepareImage(file, phone ? 720 : maxW);
+      const {blob, filename, size} = await prepareImageBlob(file, phone ? 720 : maxW);
+      const form = new FormData();
+      form.append("file", blob, filename);
+      form.append("upload_preset", PRESET);
+      form.append("folder", "harisport");
+      form.append("public_id", mediaKey);
+      form.append("overwrite", "true");
+      const up = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/image/upload`, {method: "POST", body: form});
+      const data = await up.json().catch(() => ({}));
+      if (!up.ok) throw new Error(data.error?.message || "Upload ke Cloudinary gagal.");
       const res = await fetch("/api/admin/media", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({key: mediaKey, ...img}),
+        body: JSON.stringify({
+          key: mediaKey,
+          cloudinaryId: data.public_id,
+          filename: data.original_filename || filename,
+          mime: `image/${data.format || "jpeg"}`,
+          size: data.bytes || size,
+        }),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || "Upload failed.");
-      setUrl(data.url); setHas(true); setBroken(false);
-      onSaved?.(data.url);
+      const saved = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(saved.error || "Gagal menyimpan ke database.");
+      setUrl(saved.url); setHas(true); setBroken(false);
+      onSaved?.(saved.url);
     } catch (e) {
       setErr(e.message || "Upload failed.");
     } finally {

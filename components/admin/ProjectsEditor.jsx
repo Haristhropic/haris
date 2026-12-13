@@ -6,6 +6,7 @@ import Link from "next/link";
 import {useRouter} from "next/navigation";
 import {CATEGORIES, CATEGORY_LABELS} from "./constants";
 import ImageSlot from "./ImageSlot";
+import {rowUrl} from "@/lib/cloudinary";
 
 const blank = () => ({
   _key: "__new", slug: "", title: "", description: "", role: "", year: "2026", industry: "",
@@ -14,7 +15,7 @@ const blank = () => ({
   story: ["", "", ""], outcomes: ["", "", "", ""],
 });
 
-const medUrl = (r) => `/api/media/${r.key}?v=${Math.floor(new Date(r.updated_at).getTime() / 1000)}`;
+const medUrl = (r) => rowUrl(r);
 const fmt = (d) => (d ? new Intl.DateTimeFormat("id-ID", {day: "numeric", month: "short", year: "numeric"}).format(new Date(d)) : "");
 const slugOk = (s) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s);
 
