@@ -1,5 +1,6 @@
 import "./globals.css";
 import {GoogleTagManager} from "@next/third-parties/google";
+import {Analytics} from "@vercel/analytics/next";
 import {SITE_URL} from "@/lib/vocabulary";
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-NVB5JXSV";
@@ -41,6 +42,7 @@ export default function RootLayout({children}) {
       <body>
         {GTM_ID && <GoogleTagManager gtmId={GTM_ID} />}
         {children}
+        <Analytics />
       </body>
     </html>
   );
