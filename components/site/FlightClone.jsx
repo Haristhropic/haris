@@ -1,14 +1,19 @@
 "use client";
 // Layout-level host for the flight clone: renders the fixed element that
-// playFlight animates between the next-project band and the hero shot.
-import {useEffect, useRef, useState} from "react";
-import {flightPending, registerFlightHost} from "@/lib/client/flight";
+// playFlight animates between a project cover and the hero shot. Mounted
+// in (site)/layout outside SmoothScroll (see lib/client/flight.js for why
+// placement matters). Re-renders on flight.js "flightchange" events.
+import {useEffect, useState} from "react";
+import {flightPending} from "@/lib/client/flight";
 
 export default function FlightClone() {
-  const ref = useRef(null);
   const [, force] = useState(0);
 
-  useEffect(() => registerFlightHost(() => ref.current, () => force((x) => x + 1)), []);
+  useEffect(() => {
+    const onChange = () => force((x) => x + 1);
+    window.addEventListener("flightchange", onChange);
+    return () => window.removeEventListener("flightchange", onChange);
+  }, []);
 
   const p = flightPending();
   if (!p) return null;
@@ -18,6 +23,6 @@ export default function FlightClone() {
     zIndex: 190, pointerEvents: "none",
     willChange: "left, top, width, height",
   };
-  if (p.src) return <img ref={ref} src={p.src} alt="" aria-hidden="true" style={{...style, objectFit: "cover"}} />;
-  return <div ref={ref} aria-hidden="true" style={{...style, background: p.bg}} />;
+  if (p.src) return <img id="flight-clone" src={p.src} alt="" aria-hidden="true" style={{...style, objectFit: "cover"}} />;
+  return <div id="flight-clone" aria-hidden="true" style={{...style, background: p.bg}} />;
 }

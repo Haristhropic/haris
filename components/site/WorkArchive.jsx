@@ -8,7 +8,7 @@
 import {useEffect, useRef, useState} from "react";
 import Link from "next/link";
 import {useRouter} from "next/navigation";
-import {captureFlight} from "@/lib/client/flight";
+import {captureFlightFromHost} from "@/lib/client/flight";
 import SmartImg from "./SmartImg";
 import {CATEGORIES, CATEGORY_LABELS_PUBLIC} from "@/lib/vocabulary";
 
@@ -82,12 +82,10 @@ export default function WorkArchive({projects}) {
     if (window.matchMedia("(pointer: coarse)").matches) return;
     // Capture the preview exactly as it is rendered under the cursor (no snap:
     // teleporting the preview to the pointer reads as a sudden jump). The
-    // inner is located by project order, not by the .on class, so a very fast
+    // inner is located by its data-flight-item slug, so a very fast
     // hover->click still captures even before the active state commits.
     applyFloat();
-    const idx = projects.findIndex((w) => w.slug === slug);
-    const inner = idx >= 0 ? floatRef.current?.children[idx] : null;
-    if (inner) captureFlight(slug, floatRef.current, inner);
+    captureFlightFromHost(slug, floatRef.current);
   };
   const matches = (w) => filter === "all" || w.cat === filter;
   const launchedAll = projects.filter((w) => !w.building);
@@ -126,7 +124,7 @@ export default function WorkArchive({projects}) {
       </div>
       <div ref={floatRef} className={`work-float${active ? " on" : ""}`} aria-hidden="true">
         {projects.map((w) => (
-          <div key={w.slug} className={`work-float-inner ph${active?.slug === w.slug ? " on" : ""}`} style={{"--acc": w.accent}}><SmartImg src={w.shots[0]} seed={`${w.slug}-1`} w={303} h={189} /></div>
+          <div key={w.slug} data-flight-item={w.slug} className={`work-float-inner ph${active?.slug === w.slug ? " on" : ""}`} style={{"--acc": w.accent}}><SmartImg src={w.shots[0]} seed={`${w.slug}-1`} w={303} h={189} /></div>
         ))}
       </div>
     </>
