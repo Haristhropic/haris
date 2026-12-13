@@ -3,6 +3,8 @@ import {notFound} from "next/navigation";
 import {NOTES} from "@/lib/data";
 import {NOTE_META, NOTE_DESC} from "@/lib/notes-data";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return NOTES.map((n) => ({slug: n.slug}));
 }
@@ -98,23 +100,23 @@ function StudioBody() {
   );
 }
 
-function GenericBody() {
+function GenericBody({slug}) {
   return (
     <div className="post-body">
-      <p>This page is a layout placeholder for the article body. In the live site this is where the full notes article lives — decisions, trade-offs and lessons from the project, written from the work itself.</p>
-      <h2>Start with the decision</h2>
-      <p>Most digital problems are business problems in disguise. The work begins by naming the decision that needs to improve, then shaping the interface around it.</p>
+      <p>This page is a layout placeholder for the article body. In the live site this is where the full note lives: the architecture decision, the pipeline behind it, and what production taught me about running it.</p>
+      <h2>Start with the workload</h2>
+      <p>Most infrastructure problems are product problems in disguise. The work begins by naming what the system actually has to carry, then shaping the stack around that load.</p>
       <ul>
-        <li>What should the visitor notice first?</li>
-        <li>What can safely disappear?</li>
-        <li>What does the team need to run this every week?</li>
+        <li>What fails first when traffic doubles?</li>
+        <li>What can run statically, cheaply, at the edge?</li>
+        <li>What does the team need to operate this every week?</li>
       </ul>
       <figure className="post-figure">
-        <span className="ph post-figure-img" role="img" aria-label="Article illustration" />
-        <figcaption>A figure from the project — replace this placeholder with the real screenshot.</figcaption>
+        <span className="ph post-figure-img" role="img" aria-label="Article illustration"><img src={`/notes/${slug}-b.jpg`} alt="" loading="lazy" /></span>
+        <figcaption>A figure from the project — architecture, pipeline, production.</figcaption>
       </figure>
       <h2>What I would repeat</h2>
-      <p>Move the content exactly as it is, then improve everything around it. Keep design and engineering in one conversation, and let the product carry the story.</p>
+      <p>Automate the boring parts first: deploys, backups, certificates and patching. Then spend the saved attention on the parts that actually break in production.</p>
       <p><em>Placeholder body — replace with your own article text.</em></p>
     </div>
   );
@@ -146,14 +148,14 @@ export default async function Article({params}) {
         <p className="post-lead">{lead}</p>
       </header>
 
-      <figure className="post-cover ph" style={{"--acc": accent}} role="img" aria-label={`${n.title} — cover`} />
+      <figure className="post-cover ph" style={{"--acc": accent}} role="img" aria-label={`${n.title} — cover`}><img src={`/notes/${slug}.jpg`} alt="" /></figure>
 
-      {isStudio ? <StudioBody /> : <GenericBody />}
+      {isStudio ? <StudioBody /> : <GenericBody slug={slug} />}
 
       <p className="post-signoff">— Rahmad Haris, Sidoarjo</p>
 
       <Link className="next-note" href={`/notes/${next.slug}`}>
-        <span className="foot-media ph" style={{"--acc": nextAccent}} />
+        <span className="foot-media ph" style={{"--acc": nextAccent}}><img src={`/notes/${next.slug}.jpg`} alt="" loading="lazy" /></span>
         <span className="meta-s next-note-label">Next note</span>
         <span className="foot-title">{next.title}</span>
         <span className="foot-desc">{NOTE_DESC[next.slug]}</span>

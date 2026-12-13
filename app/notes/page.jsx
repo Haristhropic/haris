@@ -8,7 +8,7 @@ export default function NotesPage() {
       <section className="page-head">
         <p className="meta-s">Field notes</p>
         <h1 className="notes-h1">How real projects<br />get built.</h1>
-        <p className="page-lead notes-lead">The decisions behind the interface, the engineering underneath, and what each project taught me — written from the work itself.</p>
+        <p className="page-lead notes-lead">Notes on cloud architecture, DevOps pipelines, security and running web apps in production, written from real projects.</p>
       </section>
       <NotesArchive />
     </>

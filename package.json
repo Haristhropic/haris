@@ -13,6 +13,11 @@
     "lenis": "1.3.26",
     "next": "15.5.20",
     "react": "19.2.0-canary-0bdb9206-20250818",
-    "react-dom": "19.2.0-canary-0bdb9206-20250818"
+    "react-dom": "19.2.0-canary-0bdb9206-20250818",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "typescript": "5.8.2"
   }
 }

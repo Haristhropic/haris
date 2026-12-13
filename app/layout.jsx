@@ -3,12 +3,13 @@ import SmoothScroll from "@/components/SmoothScroll";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageLoader from "@/components/PageLoader";
+import FlightClone from "@/components/FlightClone";
 
 // All typography uses the Helvetica Neue system stack (see --sans in globals.css).
 
 export const metadata = {
-  title: {default: "Rahmad Haris — Website, App & E-commerce Developer", template: "%s — Rahmad Haris"},
-  description: "Websites, online stores, platforms and mobile apps — designed and built end to end.",
+  title: {default: "Rahmad Haris — Cloud & DevOps Engineer", template: "%s — Rahmad Haris"},
+  description: "Cloud and DevOps engineer for websites, stores, platforms and apps. Infrastructure, CI/CD, containers and security, built to run reliably.",
   other: {"page-type": "service", "site-kind": "other"}, // design-taste-frontend kind declaration: people are hired -> service
 };
 
@@ -30,6 +31,7 @@ export default function RootLayout({children}) {
           <Footer />
         </SmoothScroll>
         <PageLoader />
+        <FlightClone />
       </body>
     </html>
   );

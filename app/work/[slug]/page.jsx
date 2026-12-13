@@ -2,7 +2,12 @@ import Link from "next/link";
 import {notFound} from "next/navigation";
 import {WORK} from "@/lib/data";
 import Reveal from "@/components/Reveal";
+import CaseIntro from "@/components/CaseIntro";
 import Shot from "@/components/Shot";
+import FlightShot from "@/components/FlightShot";
+import NextFlightLink from "@/components/NextFlightLink";
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return WORK.map((w) => ({slug: w.slug}));
@@ -38,23 +43,23 @@ const OVERRIDES = {
     next: "sn-media",
   },
 };
-const NEXT_OVERRIDE = {"108-in-se": "sn-media"};
+const NEXT_OVERRIDE = {"108-in-se": "sofa-store"};
 
 function storyFor(w, ov) {
   if (ov?.story) return ov.story;
   return [
-    `${w.desc} The starting point needed clearer structure, faster pages and an experience that properly supports the goal behind the project.`,
-    "Design and engineering stayed in one conversation from the first sketch to launch: structure first, then the interface, then the build — with the client's content and imagery moved exactly as it was, and everything around it improved.",
-    "The result is a product people can use without friction and the business can build on with confidence — clear to navigate, calm to use, and reliable under the hood.",
+    `${w.desc} The starting point needed clearer structure, faster delivery and infrastructure that can grow with the product instead of being rebuilt every year.`,
+    "Architecture, pipeline and interface stayed in one conversation from the first sketch to launch: structure first, then the build, then automated deploys with monitoring and rollback ready from day one.",
+    "The result runs quietly in production: observable, patched on schedule and easy to extend, with a team that can ship changes without fear of breaking what already works.",
   ];
 }
 function outcomesFor(w, ov) {
   if (ov?.outcomes) return ov.outcomes;
   return [
-    "A clearer route from attention to action",
-    "An interface people understand without instructions",
-    "Faster pages with a stronger technical foundation",
-    "A product the team can run and build on",
+    "Automated deploys with rollback in minutes",
+    "Monitoring that catches problems before users do",
+    "Hardened servers, patched and backed up on schedule",
+    "Infrastructure the team can run and extend",
   ];
 }
 
@@ -75,7 +80,7 @@ export default async function CaseStudy({params}) {
     ["Deliverables", ov?.deliverables || "Website, UX/UI Design"],
     ["Website", ov?.website || "— ↗"],
   ];
-  const overview = ov?.overview || `${w.desc} The result is a focused digital experience where structure, imagery and interaction all support the same story — clear to navigate, calm to use, and built to keep working after launch.`;
+  const overview = ov?.overview || `${w.desc} The result is a system that keeps working after launch: observable, secured and simple to operate, with delivery pipelines the team trusts.`;
   const story = storyFor(w, ov);
   const outcomes = outcomesFor(w, ov);
   const labels = ["The challenge", "The approach", "The result"];
@@ -83,18 +88,24 @@ export default async function CaseStudy({params}) {
   return (
     <article className="case">
       <div className="case-grid">
-        <Reveal className="case-intro">
+        <CaseIntro>
           <h1 className="case-h1">{w.title}</h1>
           <p className="case-lead">{w.desc}</p>
           <p className="case-overview">{overview}</p>
           <dl className="case-meta">
             {meta.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
           </dl>
-        </Reveal>
+        </CaseIntro>
         <div className="case-shots">
-          {[1, 2, 3, 4, 5, 6].map((n) => (
-            <Shot key={n} accent={w.accent} label={`${w.title} — screen ${n}`} />
-          ))}
+          {[1, 2, 3, 4, 5, 6].map((n) =>
+            n === 1 ? (
+              <FlightShot key={n} slug={w.slug} accent={w.accent} label={`${w.title} — screen ${n}`} src={`/shots/${w.slug}-${n}.jpg`} />
+            ) : (
+              <Reveal key={n} y={30}>
+                <Shot accent={w.accent} label={`${w.title} — screen ${n}`} src={`/shots/${w.slug}-${n}.jpg`} />
+              </Reveal>
+            ),
+          )}
         </div>
       </div>
 
@@ -105,7 +116,7 @@ export default async function CaseStudy({params}) {
         </div>
         <div className="phones">
           {[1, 2, 3, 4, 5].map((n) => (
-            <Shot key={n} accent={w.accent} label={`${w.title} — mobile screen ${n}`} className="phone" />
+            <Shot key={n} accent={w.accent} label={`${w.title} — mobile screen ${n}`} className="phone" src={`/shots/${w.slug}-m${n}.jpg`} />
           ))}
         </div>
       </section>
@@ -128,18 +139,17 @@ export default async function CaseStudy({params}) {
         </ul>
       </Reveal>
 
-      <section className="next-band">
+      <section className="next-band" data-section-theme="dark">
         <div className="next-band-top">
           <span className="meta-s next-band-meta">Next project</span>
           <span className="meta-s next-band-meta">{next.industry}<br />{next.year}</span>
         </div>
-        <Link className="next-band-main" href={`/work/${next.slug}`} aria-label={`Next project: ${next.title}`}>
+        <NextFlightLink className="next-band-main" slug={next.slug} aria-label={`Next project: ${next.title}`}>
           <span className="next-band-title">{next.title}</span>
-          <span className="next-ph ph" style={{"--acc": next.accent}} />
-        </Link>
+          <span className="next-ph ph" data-flight="" style={{"--acc": next.accent}}><img src={`/shots/${next.slug}-1.jpg`} alt="" /></span>
+        </NextFlightLink>
         <div className="next-band-foot">
-          <span className="next-view">View case ↗</span>
-          <Link className="next-allwork" href="/work">All work ↗<small>35 projects</small></Link>
+          <Link className="next-allwork" href="/work">All work ↗<small>6 projects</small></Link>
         </div>
       </section>
     </article>

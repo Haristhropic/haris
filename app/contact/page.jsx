@@ -14,7 +14,7 @@ export default function ContactPage() {
         <Reveal><ContactForm /></Reveal>
       </section>
       <section className="contact-bottom">
-        <p className="contact-statement">Have an idea worth building? Tell me what you’re trying to create — I’ll tell you how I’d approach it.</p>
+        <p className="contact-statement">Have an infrastructure problem? Tell me what you’re running and where it hurts. I’ll tell you how I’d approach it.</p>
         <div className="contact-enquiries">
           <span className="meta-s">Business enquiries</span>
           <a href="mailto:hrisscloud@gmail.com">hrisscloud@gmail.com</a>

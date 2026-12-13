@@ -1,87 +1,92 @@
 "use client";
-// Page loader overlay: plays on first load (~1.8s) and on every route change
-// (~0.9s) — name reveal + determinate progress bar + percent counter, then
-// the panel sweeps up. Locks body scroll while visible; skipped entirely
-// for prefers-reduced-motion users.
-import {useEffect, useRef, useState} from "react";
+// Splash loader: only the pixel figure from components/ui/loading-animation
+// centred on a plain paper field, fading out when it completes.
+// First load ~1.6s + fade; the 700ms replay runs only for navbar navigations
+// (all other route changes — work rows, flights, footer, back/forward — skip it).
+// Skipped entirely for prefers-reduced-motion; scroll locked while visible.
+import {useEffect, useLayoutEffect, useRef, useState} from "react";
 import {usePathname} from "next/navigation";
-import {AnimatePresence, animate, motion, useMotionValue, useReducedMotion, useTransform} from "framer-motion";
-
-const NAME = "RAHMAD HARIS";
-const EASE = [0.65, 0, 0.15, 1];
-
-const letter = {
-  hidden: {y: "110%"},
-  show: (i) => ({y: "0%", transition: {duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.08 + i * 0.045}}),
-};
+import {useReducedMotion} from "framer-motion";
+import {LoadingAnimation} from "@/components/ui/loading-animation";
+import {flightPending} from "@/lib/flight";
+import {setAppLoaded} from "@/lib/loaded";
 
 export default function PageLoader() {
   const reduce = useReducedMotion();
   const pathname = usePathname();
-  const progress = useMotionValue(0);
-  const counter = useTransform(progress, (v) => `${Math.round(v)}%`);
-  const fillScale = useTransform(progress, (v) => v / 100);
-  const [phase, setPhase] = useState("initial"); // initial | nav | idle
-  const firstPath = useRef(pathname);
+  const [visible, setVisible] = useState(true);
+  const [leaving, setLeaving] = useState(false);
+  const [navRun, setNavRun] = useState(false);
+  const prevPath = useRef(pathname);
+  const navClick = useRef(false);
 
-  // First load sequence.
+  // Remember whether the latest click came from the navbar (desktop header
+  // or the mobile menu dialog); only those navigations replay the loader.
   useEffect(() => {
-    if (reduce) { setPhase("idle"); return; }
-    const controls = animate(progress, 100, {
-      duration: 1.8, ease: EASE, delay: 0.15,
-      onComplete: () => setPhase("idle"),
-    });
-    return () => controls.stop();
-  }, [reduce, progress]);
+    const onClick = (e) => {
+      const t = e.target;
+      navClick.current = t instanceof Element && !!t.closest(".site-head a, .menu-dialog a");
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
 
-  // Route-change sequences (skip the initial mount — handled above).
-  useEffect(() => {
-    if (pathname === firstPath.current || reduce) return;
-    progress.jump(0);
-    setPhase("nav");
-    const controls = animate(progress, 100, {
-      duration: 0.9, ease: EASE,
-      onComplete: () => setPhase("idle"),
-    });
-    return () => controls.stop();
-  }, [pathname, reduce, progress]);
+  // A manual refresh never shows the loader: hide it before first paint and
+  // open the entrance gate right away. Same for reduced-motion users.
+  useLayoutEffect(() => {
+    if (reduce || performance.getEntriesByType("navigation")[0]?.type === "reload") {
+      setVisible(false);
+      setAppLoaded(true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-  // Lock scroll while the loader is on screen.
   useEffect(() => {
-    if (phase === "idle") return;
+    if (!visible) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => { document.body.style.overflow = prev; };
-  }, [phase]);
+  }, [visible]);
 
-  if (reduce) return null;
+  // Layout effect on purpose: this runs before the destination page's passive
+  // entrance effects, so the app-ready gate is settled before they subscribe.
+  useLayoutEffect(() => {
+    const prev = prevPath.current;
+    if (pathname === prev) return;
+    prevPath.current = pathname;
+    if (reduce) return;
+    const fromNav = navClick.current;
+    navClick.current = false;
+    if (!fromNav) { setAppLoaded(true); return; }
+    // Detail -> detail hops (e.g. the next-project band) use the smooth
+    // page template transition instead of the loader overlay.
+    const isDetail = (p) => /^\/work\/[^/]+\/?$/.test(p);
+    if (isDetail(prev) && isDetail(pathname)) { setAppLoaded(true); return; }
+    // A pending shared-element flight owns this navigation: the loader must
+    // not cover the destination page while the clone is flying onto it.
+    const seg = pathname.replace(/\/+$/, "").split("/").pop();
+    if (flightPending()?.slug === seg) { setAppLoaded(true); return; }
+    setAppLoaded(false);
+    setNavRun(true);
+    setVisible(true);
+  }, [pathname, reduce]);
+
+  useEffect(() => {
+    if (!leaving) return;
+    const t = setTimeout(() => { setVisible(false); setLeaving(false); setNavRun(false); setAppLoaded(true); }, 500);
+    return () => clearTimeout(t);
+  }, [leaving]);
+
+  if (reduce || !visible) return null;
 
   return (
-    <AnimatePresence>
-      {phase !== "idle" && (
-        <motion.div
-          className="page-loader"
-          exit={{y: "-100%"}}
-          transition={{duration: 0.7, ease: [0.76, 0, 0.24, 1]}}
-          role="status"
-          aria-label="Loading"
-        >
-          <div className="page-loader-name" aria-hidden="true">
-            {NAME.split("").map((ch, i) => (
-              <span key={i} className="loader-letter-mask">
-                <motion.span className="loader-letter" custom={i} variants={letter} initial="hidden" animate="show">
-                  {ch === " " ? "\u00A0" : ch}
-                </motion.span>
-              </span>
-            ))}
-          </div>
-          <p className="page-loader-sub" aria-hidden="true">Portfolio ©2026</p>
-          <motion.span className="page-loader-count" aria-hidden="true">{counter}</motion.span>
-          <div className="page-loader-track" aria-hidden="true">
-            <motion.div className="page-loader-fill" style={{scaleX: fillScale}} />
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <div className={`page-loader${leaving ? " done" : ""}`} role="status" aria-label="Loading">
+      <LoadingAnimation
+        key={navRun ? `nav-${pathname}` : "initial"}
+        duration={navRun ? 700 : 1600}
+        color="#171717"
+        onComplete={() => setLeaving(true)}
+      />
+    </div>
   );
 }

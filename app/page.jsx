@@ -7,10 +7,10 @@ export default function Home() {
     <>
       <section className="hero">
         <h1 className="hero-h">
-          <span className="mask"><b>I help you turn</b></span>
-          <span className="mask"><b>an idea into a</b></span>
-          <span className="mask"><b>digital product</b></span>
-          <span className="mask"><b>that works.</b></span>
+          <span className="mask"><b>I build cloud</b></span>
+          <span className="mask"><b>systems that stay</b></span>
+          <span className="mask"><b>fast, secure</b></span>
+          <span className="mask"><b>and online.</b></span>
         </h1>
         <HeroBio />
       </section>
@@ -22,12 +22,12 @@ export default function Home() {
                   <span className="num">0{i + 1}</span>
                   <span className="ptitle-cell"><span className="ptitle">{w.title}</span><span className="pdesc">{w.desc}</span></span>
                   <span className="meta-stack"><span className="meta-t">{w.industry}</span><span className="meta-s">{w.role}</span></span>
-                  <span className="pthumb ph" style={{"--acc": w.accent}} />
+                  <span className="pthumb ph" style={{"--acc": w.accent}}><img src={`/shots/${w.slug}-1.jpg`} alt="" loading="lazy" /></span>
                 </Link>
             </li>
           ))}
         </ul>
-        <Link className="view-all" href="/work">View all projects ●</Link>
+        <Link className="view-all" href="/work"><span className="view-all-label">View all projects</span><span className="view-all-arrow" aria-hidden="true">↗</span></Link>
       </section>
     </>
   );
