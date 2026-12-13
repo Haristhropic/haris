@@ -3,7 +3,7 @@
 // slug, the real shot hides and the clone flies onto its rect; the shot is
 // revealed again when the clone lands. Direct visits are unaffected.
 import {useLayoutEffect, useRef} from "react";
-import {flightPending, playFlight} from "@/lib/flight";
+import {mountFlightTarget} from "@/lib/flight";
 import Shot from "./Shot";
 
 export default function FlightShot({slug, accent, label, src}) {
@@ -11,17 +11,7 @@ export default function FlightShot({slug, accent, label, src}) {
 
   useLayoutEffect(() => {
     const el = ref.current;
-    const p = flightPending();
-    if (!el || !p || p.slug !== slug) return;
-    el.style.animation = "none";
-    el.style.opacity = "0";
-    let raf2;
-    const raf1 = requestAnimationFrame(() => {
-      raf2 = requestAnimationFrame(() => {
-        playFlight(slug, el).then(() => { el.style.opacity = "1"; });
-      });
-    });
-    return () => { cancelAnimationFrame(raf1); if (raf2) cancelAnimationFrame(raf2); };
+    return el ? mountFlightTarget(slug, el) : undefined;
   }, [slug]);
 
   return (

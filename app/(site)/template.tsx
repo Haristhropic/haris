@@ -6,7 +6,7 @@ import {useEffect, useRef} from "react";
 import {usePathname} from "next/navigation";
 import gsap from "gsap";
 import {useReducedMotion} from "framer-motion";
-import {flightPending} from "@/lib/flight";
+import {flightOwnsEntrance} from "@/lib/flight";
 
 export default function Template({children}: {children: React.ReactNode}) {
   const ref = useRef<HTMLDivElement>(null);
@@ -17,8 +17,7 @@ export default function Template({children}: {children: React.ReactNode}) {
     if (reduce || !ref.current) return;
     // A shared-element flight owns this entrance: keep the page static so the
     // flight target rect doesn't move underneath the flying clone.
-    const seg = pathname.replace(/\/+$/, "").split("/").pop();
-    if (flightPending()?.slug === seg) return;
+    if (flightOwnsEntrance(pathname)) return;
     const el = ref.current;
     gsap.set(el, {opacity: 0, y: 14});
     const tween = gsap.to(el, {opacity: 1, y: 0, duration: 0.5, ease: "power3.out", clearProps: "transform"});
