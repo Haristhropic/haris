@@ -25,7 +25,6 @@ export default function ImageSlot({label, mediaKey, fallback = "", apiUrl = "", 
       form.append("upload_preset", CLOUDINARY_PRESET);
       form.append("folder", CLOUDINARY_FOLDER);
       form.append("public_id", mediaKey);
-      form.append("overwrite", "true");
       const up = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`, {method: "POST", body: form});
       const data = await up.json().catch(() => ({}));
       if (!up.ok) throw new Error(data.error?.message || "Upload ke Cloudinary gagal.");
