@@ -1,5 +1,8 @@
 import "./globals.css";
+import {GoogleTagManager} from "@next/third-parties/google";
 import {SITE_URL} from "@/lib/vocabulary";
+
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-NVB5JXSV";
 
 // Root shell only. The public site's chrome (header, footer, smooth scroll)
 // lives in app/(site)/layout.jsx; the admin area has its own shell in
@@ -35,7 +38,10 @@ export const viewport = {
 export default function RootLayout({children}) {
   return (
     <html lang="en" data-type="service" suppressHydrationWarning>
-      <body>{children}</body>
+      <body>
+        {GTM_ID && <GoogleTagManager gtmId={GTM_ID} />}
+        {children}
+      </body>
     </html>
   );
 }
