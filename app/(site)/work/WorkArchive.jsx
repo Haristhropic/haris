@@ -80,10 +80,14 @@ export default function WorkArchive({projects}) {
   // Touch taps skip the flight entirely, as there is no hover preview.
   const onCapture = (slug) => {
     if (window.matchMedia("(pointer: coarse)").matches) return;
-    // Capture the preview exactly as it is rendered under the cursor (no snap:
-    // teleporting the preview to the pointer reads as a sudden jump). The
-    // inner is located by its data-flight-item slug, so a very fast
-    // hover->click still captures even before the active state commits.
+    // Capture from the preview's resting place at the cursor, not its
+    // mid-lerp trailing position: snap the follower to the last pointer
+    // point first, so the clone is born exactly at the hover image and
+    // flies straight to the detail hero. The inner is located by its
+    // data-flight-item slug, so a very fast hover->click still captures
+    // even before the active state commits.
+    const p = pos.current;
+    if (p.cx !== -400) { p.cx = p.x; p.cy = p.y; }
     applyFloat();
     captureFlightFromHost(slug, floatRef.current);
   };
