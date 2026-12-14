@@ -51,14 +51,16 @@ export default function WorkArchive({projects}) {
     const y = Math.min(Math.max(p.cy - 96, 76), innerHeight - H - 12);
     if (floatRef.current) floatRef.current.style.transform = `translate3d(${x}px,${y}px,0)`;
   };
-  const tick = () => {
+  const tick = (now) => {
     const p = pos.current;
-    const k = reduce.current ? 1 : 0.5;
+    const dt = p.lastT ? Math.min(0.05, (now - p.lastT) / 1000) : 0.016;
+    p.lastT = now;
+    const k = reduce.current ? 1 : 1 - Math.exp(-40 * dt);
     p.cx += (p.x - p.cx) * k;
     p.cy += (p.y - p.cy) * k;
     applyFloat();
     if (Math.abs(p.x - p.cx) > 0.4 || Math.abs(p.y - p.cy) > 0.4) p.raf = requestAnimationFrame(tick);
-    else p.raf = 0;
+    else { p.raf = 0; p.lastT = 0; }
   };
   const track = (x, y) => {
     const p = pos.current;
@@ -74,7 +76,7 @@ export default function WorkArchive({projects}) {
     if (typeof e.clientX === "number" && (e.clientX || e.clientY)) track(e.clientX, e.clientY);
     else { const r = e.currentTarget.getBoundingClientRect(); track(r.left + r.width * 0.72, r.top + r.height / 2); }
   };
-  const onLeave = () => { pos.current.placed = false; setActive(null); };
+  const onLeave = () => { pos.current.placed = false; pos.current.lastT = 0; setActive(null); };
   // Flight capture (mirrors the reference): clicking a row captures the
   // hover/focus preview that is currently following the cursor, not the row.
   // Touch taps skip the flight entirely, as there is no hover preview.
