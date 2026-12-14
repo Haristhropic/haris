@@ -44,18 +44,22 @@ export default function WorkArchive({projects}) {
     return () => cancelAnimationFrame(pos.current.raf);
   }, []);
 
+  // Reference-exact placement: +36 right of the (smoothed) cursor, vertically
+  // centered on it, clamped 20px from the right edge and 16px from top/bottom.
   const applyFloat = () => {
     const p = pos.current;
     const W = 307, H = 192;
-    const x = Math.min(Math.max(p.cx + 36, 12), innerWidth - W - 12);
-    const y = Math.min(Math.max(p.cy - 96, 76), innerHeight - H - 12);
-    if (floatRef.current) floatRef.current.style.transform = `translate3d(${x}px,${y}px,0)`;
+    const x = Math.min(p.cx + 36, innerWidth - W - 20);
+    const y = Math.max(16, Math.min(p.cy - H / 2, innerHeight - H - 16));
+    if (floatRef.current) floatRef.current.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
   };
   const tick = (now) => {
     const p = pos.current;
-    const dt = p.lastT ? Math.min(0.05, (now - p.lastT) / 1000) : 0.016;
+    // Reference mouse smoothing (Wn in their bundle): factor 1 - 0.82^(dt/16.667),
+    // dt capped at 64ms — frame-rate independent, ~84ms time constant.
+    const dtMs = p.lastT ? Math.min(64, now - p.lastT) : 16.667;
     p.lastT = now;
-    const k = reduce.current ? 1 : 1 - Math.exp(-40 * dt);
+    const k = reduce.current ? 1 : 1 - Math.pow(0.82, dtMs / 16.667);
     p.cx += (p.x - p.cx) * k;
     p.cy += (p.y - p.cy) * k;
     applyFloat();
@@ -82,15 +86,11 @@ export default function WorkArchive({projects}) {
   // Touch taps skip the flight entirely, as there is no hover preview.
   const onCapture = (slug) => {
     if (window.matchMedia("(pointer: coarse)").matches) return;
-    // Capture from the preview's resting place at the cursor, not its
-    // mid-lerp trailing position: snap the follower to the last pointer
-    // point first, so the clone is born exactly at the hover image and
-    // flies straight to the detail hero. The inner is located by its
-    // data-flight-item slug, so a very fast hover->click still captures
-    // even before the active state commits.
-    const p = pos.current;
-    if (p.cx !== -400) { p.cx = p.x; p.cy = p.y; }
-    applyFloat();
+    // Capture the preview rect exactly as rendered (the reference captures
+    // the float element's rect at click the same way — no snap, so the
+    // clone is born pixel-identical to the hover image under the cursor).
+    // The inner is located by its data-flight-item slug, so a very fast
+    // hover->click still captures even before the active state commits.
     captureFlightFromHost(slug, floatRef.current);
   };
   const matches = (w) => filter === "all" || w.cat === filter;
