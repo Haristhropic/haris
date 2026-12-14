@@ -96,8 +96,17 @@ body{overflow-wrap:break-word}
 ::-webkit-scrollbar-track{background:transparent}
 /* --- top-center navigation: logo left, nav centered, clock right --- */
 .main-nav{position:absolute;left:50%;transform:translateX(-50%)}
-.brand{display:inline-flex;align-items:center;color:var(--navfg)}
-.brand svg{height:22px;width:auto;display:block}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--navfg)}
+.brand svg{height:22px;width:auto;display:block;transition:transform .12s var(--ease-out)}
+.brand:active svg{transform:scale(.96)}
+.brand-name{font-size:13px;font-weight:600;letter-spacing:.02em;white-space:nowrap;clip-path:inset(0 100% 0 0);opacity:0;transform:translateX(-4px);transition:clip-path .26s var(--ease-out),opacity .18s ease-out,transform .26s var(--ease-out)}
+.brand:focus-visible .brand-name{clip-path:inset(0 0 0 0);opacity:1;transform:none}
+@media (hover:hover) and (pointer:fine){
+  .brand:hover .brand-name{clip-path:inset(0 0 0 0);opacity:1;transform:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .brand-name,.brand svg{transition:none}
+}
 .site-head.compact .brand svg{height:18px}
 .main-nav a.active{opacity:1}
 .nav-dot{position:absolute;left:0;top:calc(50% + .95em);width:5px;height:5px;border-radius:999px;background:currentColor;transform:translateX(-50%);pointer-events:none;opacity:0;transition:left .64s var(--ease),opacity .22s var(--ease-out)}

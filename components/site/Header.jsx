@@ -73,7 +73,7 @@ export default function Header({menuMeta = "Sidoarjo, Indonesia — Available wo
   return (
     <>
       <header className={`site-head${compact ? " compact" : ""}${scrolled ? " scrolled" : ""}`} data-theme={theme}>
-        <Link href="/" className="brand" aria-label="Rahmad Haris — Home"><Logo /></Link>
+        <Link href="/" className="brand" aria-label="Rahmad Haris — Home"><Logo /><span className="brand-name">Rahmad Haris</span></Link>
         <nav className="main-nav" aria-label="Primary">
           {NAV.map(([t, u], i) => (
             <Link key={u} href={u} ref={(el) => { linkRefs.current[i] = el; }} className={isActive(u) ? "active" : undefined} aria-current={isActive(u) ? "page" : undefined}>{t}</Link>
