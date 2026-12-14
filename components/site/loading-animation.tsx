@@ -2,9 +2,12 @@
 
 /**
  * LoadingAnimation — only the figure.
- * A pixel human drawn procedurally per frame in fixed side profile:
- * legs stride alternately, arms swing opposite the legs, knees bend and
- * the body bobs with the gait — walking in place, no turning.
+ * A pixel human drawn procedurally per frame in fixed side profile,
+ * following the classic walk cycle (Contact -> Down -> Passing -> Up):
+ * pendulum thighs, knees that bend only during swing-through, feet that
+ * plant flat then roll to toe-off, counter-rotating hips/shoulders, arm
+ * swing opposite the same-side leg, and hip bob lowest at contact and
+ * highest at passing. One full cycle takes ~1s (two steps per second).
  * Pixels start scattered, assemble into the figure, then it walks until
  * `duration` elapses and `onComplete` fires.
  */
@@ -38,73 +41,76 @@ function segDist(px: number, py: number, x1: number, y1: number, x2: number, y2:
 }
 type Pt = {x: number; y: number};
 
-/** Is grid point (x,y) inside the walking figure at gait phase `turn`? Fixed side profile, walking in place. */
+/** Joint at angle `ang` (radians from straight down, + = forward) and length `len` from (cx, cy). */
+function joint(cx: number, cy: number, len: number, ang: number): Pt {
+  return {x: cx + len * Math.sin(ang), y: cy + len * Math.cos(ang)};
+}
+
+function limb(x: number, y: number, x1: number, y1: number, x2: number, y2: number, w: number) {
+  return segDist(x + 0.5, y + 0.5, x1, y1, x2, y2) < w;
+}
+
+/** Is grid point (x,y) inside the walking figure at gait phase `turn`
+ *  (turn advances 1 per half-cycle; phi = turn * PI, 0 = left contact). */
 function isOn(x: number, y: number, turn: number) {
-  const facing = 1; // always profile, facing right
-  const squeeze = 0.32; // constant profile width — no turning
-  const gait = Math.sin(turn * Math.PI); // stride cycle
-  const bob = Math.abs(Math.sin(turn * Math.PI)) * 0.35;
-  const lean = facing * 1.05;
-
-  const headCx = 9.5 + lean * 0.75;
-  const headCy = 3.1 - bob * 0.4;
-  const headRx = 2.7 * squeeze + 0.7;
-  const headRy = 3.0;
-
-  const shoulderY = 7.7 - bob * 0.3;
-  const hipY = 15.2;
-  const shoulderHalf = 3.1 * squeeze + 0.9;
-  const hipHalf = 2.1 * squeeze + 0.8;
-  const torsoCx = 9.5 + lean * 0.45;
-
-  const swing = gait * (1.5 * squeeze + 0.8); // arm swing, opposite to same-side leg
-  const shL: Pt = {x: torsoCx - shoulderHalf, y: shoulderY};
-  const shR: Pt = {x: torsoCx + shoulderHalf, y: shoulderY};
-  const handL: Pt = {x: shL.x + swing - facing * 0.3, y: 14.1 - bob * 0.3};
-  const handR: Pt = {x: shR.x - swing - facing * 0.3, y: 14.1 - bob * 0.3};
-  const elL: Pt = {x: (shL.x + handL.x) / 2 - 0.45 * squeeze - facing * 0.25, y: (shL.y + handL.y) / 2};
-  const elR: Pt = {x: (shR.x + handR.x) / 2 + 0.45 * squeeze - facing * 0.25, y: (shR.y + handR.y) / 2};
-
-  const stride = gait * (1.9 * squeeze + facing * 1.5);
-  const hipL: Pt = {x: torsoCx - hipHalf * 0.55, y: hipY};
-  const hipR: Pt = {x: torsoCx + hipHalf * 0.55, y: hipY};
-  const footL: Pt = {x: hipL.x - stride, y: 28.3};
-  const footR: Pt = {x: hipR.x + stride, y: 28.3};
-  const kneeBend = Math.max(0.35, Math.abs(facing)) * 1.15;
-  const kneeL: Pt = {x: (hipL.x + footL.x) / 2 + facing * kneeBend, y: (hipL.y + footL.y) / 2};
-  const kneeR: Pt = {x: (hipR.x + footR.x) / 2 + facing * kneeBend, y: (hipR.y + footR.y) / 2};
-  const toeDir = facing >= 0 ? 1 : -1;
-  const toeL: Pt = {x: footL.x + toeDir * 1.7, y: 28.9};
-  const toeR: Pt = {x: footR.x + toeDir * 1.7, y: 28.9};
-
+  const ph = turn * Math.PI;
   const px = x + 0.5, py = y + 0.5;
 
-  // head
-  const ex = (px - headCx) / headRx, ey = (py - headCy) / headRy;
+  // Vertical bob: lowest at double support (contact), highest at passing.
+  const bob = 0.8 * Math.abs(Math.sin(ph));
+  const hipCx = 9.8 + 0.4 * Math.sin(ph);
+  const hipY = 15.5 - bob;
+  // Shoulders counter-rotate against the hips, with a slight forward lean.
+  const shCx = 10.9 + 0.7 * Math.sin(ph + Math.PI);
+  const shY = hipY - 7.5;
+  const hipHalf = 1.9, shHalf = 2.4;
+
+  // Head + neck (slight counter-bob against the hips).
+  const headCx = shCx + 0.5, headCy = shY - 4.6 + 0.25 * Math.sin(2 * ph + 1);
+  const ex = (px - headCx) / 1.9, ey = (py - headCy) / 2.5;
   if (ex * ex + ey * ey <= 1) return true;
-  // neck
-  if (py > 5.6 && py < 8 && Math.abs(px - torsoCx) < 0.85) return true;
-  // torso (shoulder-to-hip trapezoid, centre drifts with the lean)
-  if (py >= shoulderY && py <= hipY) {
-    const t = (py - shoulderY) / (hipY - shoulderY);
-    const half = lerp(shoulderHalf, hipHalf, t);
-    const cx = torsoCx + lean * 0.45 * t;
-    if (Math.abs(px - cx) <= half) return true;
+  if (limb(x, y, headCx - 0.2, headCy + 1.6, shCx, shY + 0.4, 1.0)) return true;
+
+  // Torso: tapered quad hip->shoulder with a waist pinch mid-way.
+  if (py >= shY && py <= hipY + 1) {
+    const t = Math.min(1, Math.max(0, (py - shY) / (hipY - shY)));
+    const cxx = lerp(shCx, hipCx, t);
+    const half = lerp(shHalf, hipHalf, t) - 0.3 * Math.sin(Math.PI * t);
+    if (Math.abs(px - cxx) <= half) return true;
   }
-  // hips block down to mid-thigh
-  if (py > hipY && py < hipY + 2.2 && Math.abs(px - (torsoCx + lean * 0.45)) <= hipHalf + 0.15) return true;
-  // arms (two segments each)
-  if (segDist(px, py, shL.x, shL.y, elL.x, elL.y) < 0.85) return true;
-  if (segDist(px, py, elL.x, elL.y, handL.x, handL.y) < 0.72) return true;
-  if (segDist(px, py, shR.x, shR.y, elR.x, elR.y) < 0.85) return true;
-  if (segDist(px, py, elR.x, elR.y, handR.x, handR.y) < 0.72) return true;
-  // legs (thigh + shin) and feet
-  if (segDist(px, py, hipL.x, hipL.y, kneeL.x, kneeL.y) < 1.0) return true;
-  if (segDist(px, py, kneeL.x, kneeL.y, footL.x, footL.y) < 0.85) return true;
-  if (segDist(px, py, hipR.x, hipR.y, kneeR.x, kneeR.y) < 1.0) return true;
-  if (segDist(px, py, kneeR.x, kneeR.y, footR.x, footR.y) < 0.85) return true;
-  if (segDist(px, py, footL.x, footL.y, toeL.x, toeL.y) < 0.8) return true;
-  if (segDist(px, py, footR.x, footR.y, toeR.x, toeR.y) < 0.8) return true;
+
+  // Pelvis bar between the hip joints.
+  if (limb(x, y, hipCx - 1.6, hipY + 0.2, hipCx + 1.6, hipY + 0.2, 1.35)) return true;
+
+  // Legs: thigh swings as a pendulum; knee bends only during swing-through
+  // (peaking at passing); foot plants flat, then rolls to toe-off.
+  for (const side of [0, Math.PI]) {
+    const a = ph + side;
+    const thigh = 0.52 * Math.cos(a);
+    const bend = 1.05 * Math.pow(Math.max(0, Math.sin(a - Math.PI)), 1.3);
+    const shin = thigh - bend;
+    const hipJ = {x: hipCx + (side === 0 ? -0.8 : 0.8), y: hipY + 0.4};
+    const knee = joint(hipJ.x, hipJ.y, 7, thigh);
+    const ankle = joint(knee.x, knee.y, 6.5, shin);
+    const toeOff = Math.pow(Math.max(0, -Math.cos(a)), 2);
+    const toe = {x: ankle.x + 2 * (1 - 0.45 * toeOff), y: ankle.y + 1.1 * toeOff};
+    if (limb(x, y, hipJ.x, hipJ.y, knee.x, knee.y, 1.2)) return true;
+    if (limb(x, y, knee.x, knee.y, ankle.x, ankle.y, 0.95)) return true;
+    if (limb(x, y, ankle.x, ankle.y, toe.x, toe.y, 0.75)) return true;
+  }
+
+  // Arms: swing opposite the same-side leg, elbow held in a soft bend.
+  for (const side of [0, Math.PI]) {
+    const a = ph + side;
+    const upper = -0.45 * Math.cos(a);
+    const fore = upper + 0.55 + 0.25 * Math.sin(a);
+    const shJ = {x: shCx + (side === 0 ? -0.9 : 0.9), y: shY + 0.6};
+    const elbow = joint(shJ.x, shJ.y, 5.5, upper);
+    const hand = joint(elbow.x, elbow.y, 5, fore);
+    if (limb(x, y, shJ.x, shJ.y, elbow.x, elbow.y, 0.9)) return true;
+    if (limb(x, y, elbow.x, elbow.y, hand.x, hand.y, 0.8)) return true;
+  }
+
   return false;
 }
 
@@ -150,7 +156,7 @@ export function LoadingAnimation({duration = 1600, color = "#171717", onComplete
       const elapsed = now - start;
       const p = clamp01(elapsed / duration);
       const assemble = clamp01(p / 0.4);
-      const turn = p > 0.32 ? (elapsed - duration * 0.32) / 95 : 0;
+      const turn = p > 0.32 ? (elapsed - duration * 0.32) / 500 : 0;
 
       ctx.clearRect(0, 0, drawW, drawH);
       ctx.fillStyle = color;
@@ -164,7 +170,7 @@ export function LoadingAnimation({duration = 1600, color = "#171717", onComplete
           const dist = (1 - ease) * cell * (2 + h * 7);
           const px = x * cell + Math.cos(ang) * dist;
           const py = y * cell + Math.sin(ang) * dist;
-          const size = cell * (1 - ease * 0.55);
+          const size = cell * (1 - ease * 0.3);
           ctx.globalAlpha = 0.15 + 0.85 * ease;
           ctx.fillRect(px + (cell - size) / 2, py + (cell - size) / 2, size, size);
         }
