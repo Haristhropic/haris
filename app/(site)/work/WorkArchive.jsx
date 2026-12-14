@@ -47,8 +47,8 @@ export default function WorkArchive({projects}) {
   const applyFloat = () => {
     const p = pos.current;
     const W = 307, H = 192;
-    const x = Math.min(Math.max(p.cx + 38, 12), innerWidth - W - 12);
-    const y = Math.min(Math.max(p.cy - 116, 76), innerHeight - H - 12);
+    const x = Math.min(Math.max(p.cx + 36, 12), innerWidth - W - 12);
+    const y = Math.min(Math.max(p.cy - 96, 76), innerHeight - H - 12);
     if (floatRef.current) floatRef.current.style.transform = `translate3d(${x}px,${y}px,0)`;
   };
   const tick = () => {
@@ -123,9 +123,9 @@ export default function WorkArchive({projects}) {
         )}
       </div>
       <div ref={floatRef} className={`work-float${active ? " on" : ""}`} aria-hidden="true">
-        {projects.map((w) => (
-          <div key={w.slug} data-flight-item={w.slug} className={`work-float-inner ph${active?.slug === w.slug ? " on" : ""}`} style={{"--acc": w.accent}}><SmartImg src={w.shots[0]} seed={`${w.slug}-1`} w={303} h={189} /></div>
-        ))}
+        {active && (
+          <div key={active.slug} data-flight-item={active.slug} className="work-float-inner ph" style={{"--acc": active.accent}}><SmartImg src={active.shots[0]} seed={`${active.slug}-1`} w={307} h={192} /></div>
+        )}
       </div>
     </>
   );

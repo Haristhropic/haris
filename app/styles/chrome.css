@@ -130,8 +130,9 @@ body{overflow-wrap:break-word}
 .idx-arrow{opacity:0;justify-self:end;transition:opacity .22s cubic-bezier(.22,1,.36,1),transform .22s cubic-bezier(.22,1,.36,1)}
 .idx-row:hover .idx-arrow,.idx-row:focus-visible .idx-arrow{opacity:1;transform:translate(3px,-3px)}
 .work-float{position:fixed;top:0;left:0;width:307px;height:192px;z-index:70;pointer-events:none;will-change:transform}
-.work-float-inner{position:absolute;inset:0;border-radius:3px;opacity:0;transform:scale(.96);transition:opacity .32s cubic-bezier(.22,1,.36,1),transform .32s cubic-bezier(.22,1,.36,1)}
-.work-float-inner.on{opacity:1;transform:none}
+.work-float-inner{position:absolute;inset:0;border-radius:3px;animation:floatIn .32s cubic-bezier(.22,1,.36,1) both}
+@keyframes floatIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){.work-float-inner{animation:none}}
 @media(hover:none){.work-float{display:none}}
 @media(max-width:1000px){.idx-row{grid-template-columns:44px 1fr}.idx-cat,.idx-year{grid-column:2}.idx-arrow{display:none}}
 /* --- minimalist error + loading --- */
