@@ -96,16 +96,25 @@ body{overflow-wrap:break-word}
 ::-webkit-scrollbar-track{background:transparent}
 /* --- top-center navigation: logo left, nav centered, clock right --- */
 .main-nav{position:absolute;left:50%;transform:translateX(-50%)}
-.brand{display:inline-flex;align-items:center;gap:10px;color:var(--navfg)}
+.brand{display:inline-flex;align-items:center;font-size:15px;color:var(--navfg)}
 .brand svg{height:22px;width:auto;display:block;transition:transform .12s var(--ease-out)}
 .brand:active svg{transform:scale(.96)}
-.brand-name{font-size:13px;font-weight:600;letter-spacing:.02em;white-space:nowrap;clip-path:inset(0 100% 0 0);opacity:0;transform:translateX(-4px);transition:clip-path .26s var(--ease-out),opacity .18s ease-out,transform .26s var(--ease-out)}
-.brand:focus-visible .brand-name{clip-path:inset(0 0 0 0);opacity:1;transform:none}
+.brand-word{display:inline-flex;align-items:center;font-weight:600;letter-spacing:.01em}
+.brand-word + .brand-word{margin-left:.35em}
+.brand-part{display:grid;grid-template-columns:0fr;opacity:0;transition:grid-template-columns .28s var(--ease-out),opacity .18s ease-out}
+.brand-part>span{overflow:hidden;white-space:nowrap;min-width:0;line-height:1;transform:translate(-3px,2px);transition:transform .28s var(--ease-out)}
+.brand:focus-visible .brand-part{grid-template-columns:1fr;opacity:1}
+.brand:focus-visible .brand-part>span{transform:translateY(2px)}
+.brand:focus-visible .brand-part-2{transition-delay:.07s,0s}
+.brand:focus-visible .brand-part-2>span{transition-delay:.07s}
 @media (hover:hover) and (pointer:fine){
-  .brand:hover .brand-name{clip-path:inset(0 0 0 0);opacity:1;transform:none}
+  .brand:hover .brand-part{grid-template-columns:1fr;opacity:1}
+  .brand:hover .brand-part>span{transform:translateY(2px)}
+  .brand:hover .brand-part-2{transition-delay:.07s,0s}
+  .brand:hover .brand-part-2>span{transition-delay:.07s}
 }
 @media (prefers-reduced-motion: reduce){
-  .brand-name,.brand svg{transition:none}
+  .brand-part,.brand-part>span,.brand svg{transition:none}
 }
 .site-head.compact .brand svg{height:18px}
 .main-nav a.active{opacity:1}

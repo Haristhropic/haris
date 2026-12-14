@@ -8,7 +8,7 @@ import {useEffect, useLayoutEffect, useRef, useState} from "react";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {NAV} from "@/lib/vocabulary";
-import Logo from "./Logo";
+import {LogoR, LogoH} from "./Logo";
 
 export default function Header({menuMeta = "Sidoarjo, Indonesia — Available worldwide"}) {
   const dialogRef = useRef(null);
@@ -73,7 +73,7 @@ export default function Header({menuMeta = "Sidoarjo, Indonesia — Available wo
   return (
     <>
       <header className={`site-head${compact ? " compact" : ""}${scrolled ? " scrolled" : ""}`} data-theme={theme}>
-        <Link href="/" className="brand" aria-label="Rahmad Haris — Home"><Logo /><span className="brand-name">Rahmad Haris</span></Link>
+        <Link href="/" className="brand" aria-label="Rahmad Haris — Home"><span className="brand-word"><LogoR /><span className="brand-part"><span>ahmad</span></span></span><span className="brand-word"><LogoH /><span className="brand-part brand-part-2"><span>aris</span></span></span></Link>
         <nav className="main-nav" aria-label="Primary">
           {NAV.map(([t, u], i) => (
             <Link key={u} href={u} ref={(el) => { linkRefs.current[i] = el; }} className={isActive(u) ? "active" : undefined} aria-current={isActive(u) ? "page" : undefined}>{t}</Link>
