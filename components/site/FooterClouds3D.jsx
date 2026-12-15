@@ -130,6 +130,12 @@ export default function FooterClouds3D() {
       // Fit the whole formation on portrait hosts (tablet/phone): pull the
       // camera back as aspect narrows; desktop aspect ~2 keeps z=13.
       camera.position.z = Math.max(13, 26 / camera.aspect);
+      // On portrait hosts, shift the framing right/down so the formation
+      // floats in the top-right, between the nav row and the headline,
+      // instead of centered behind the nav text.
+      const portrait = camera.aspect < 1.6;
+      camera.position.x = portrait ? -1.6 : 0;
+      camera.position.y = portrait ? 0.9 : 0;
       camera.updateProjectionMatrix();
     };
     resize();
