@@ -1,10 +1,10 @@
 "use client";
-// Lenis (lenis/react) driven by the GSAP ticker — same integration the original site uses:
+// Lenis (lenis/react) driven by the GSAP ticker:
 // ReactLenis{autoRaf:false, duration:1.1, lerp:0.1, smoothWheel:true, touchMultiplier:1.5}
 // + gsap.ticker.add((t)=>lenis.raf(t*1000)) + gsap.ticker.lagSmoothing(0) + ScrollTrigger.update on scroll.
 // The ticker is attached from useLenis()'s returned instance (not a ref read on mount —
 // refs are still null then, which would leave Lenis hijacking the wheel with no raf loop).
-// Also reproduces the original's manual scroll restoration: positions are saved per-route
+// Manual scroll restoration: positions are saved per-route
 // and restored immediately on back/forward navigation only.
 import {useEffect, useLayoutEffect, useRef} from "react";
 import {usePathname} from "next/navigation";

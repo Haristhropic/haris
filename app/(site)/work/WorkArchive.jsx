@@ -1,9 +1,7 @@
 "use client";
 // Work archive: category filters + mouse-following floating preview on row hover.
-// Mirrors the original: a fixed 303x189 preview that lerps after the cursor
-// while a row is hovered/focused, with an arrow that fades in at the row's end.
-// Previews crossfade (all panels mounted, opacity-toggled) so moving from row
-// to row never cuts out — the old panel fades while the new one fades in.
+// A fixed 307x192 preview follows the cursor (smoothed) while a row is
+// hovered/focused, with an arrow that fades in at the row's end.
 // Data comes from the server page (Neon DB via lib/content.js).
 import {useEffect, useRef, useState} from "react";
 import Link from "next/link";
@@ -44,7 +42,7 @@ export default function WorkArchive({projects}) {
     return () => cancelAnimationFrame(pos.current.raf);
   }, []);
 
-  // Reference-exact placement: +36 right of the (smoothed) cursor, vertically
+  // Placement: +36 right of the (smoothed) cursor, vertically
   // centered on it, clamped 20px from the right edge and 16px from top/bottom.
   const applyFloat = () => {
     const p = pos.current;
@@ -55,7 +53,7 @@ export default function WorkArchive({projects}) {
   };
   const tick = (now) => {
     const p = pos.current;
-    // Reference mouse smoothing (Wn in their bundle): factor 1 - 0.82^(dt/16.667),
+    // Mouse smoothing: factor 1 - 0.82^(dt/16.667),
     // dt capped at 64ms — frame-rate independent, ~84ms time constant.
     const dtMs = p.lastT ? Math.min(64, now - p.lastT) : 16.667;
     p.lastT = now;
@@ -81,14 +79,13 @@ export default function WorkArchive({projects}) {
     else { const r = e.currentTarget.getBoundingClientRect(); track(r.left + r.width * 0.72, r.top + r.height / 2); }
   };
   const onLeave = () => { pos.current.placed = false; pos.current.lastT = 0; setActive(null); };
-  // Flight capture (mirrors the reference): clicking a row captures the
+  // Flight capture: clicking a row captures the
   // hover/focus preview that is currently following the cursor, not the row.
   // Touch taps skip the flight entirely, as there is no hover preview.
   const onCapture = (slug) => {
     if (window.matchMedia("(pointer: coarse)").matches) return;
-    // Capture the preview rect exactly as rendered (the reference captures
-    // the float element's rect at click the same way — no snap, so the
-    // clone is born pixel-identical to the hover image under the cursor).
+    // Capture the preview rect exactly as rendered at click (no snap, so
+    // the clone is born pixel-identical to the hover image under the cursor).
     // The inner is located by its data-flight-item slug, so a very fast
     // hover->click still captures even before the active state commits.
     captureFlightFromHost(slug, floatRef.current);

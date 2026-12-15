@@ -1,5 +1,5 @@
 "use client";
-// Work-detail intro column, mirroring the reference: children start hidden
+// Work-detail intro column: children start hidden
 // (.case-intro.pending in globals.css), are held 950ms, then stagger in via
 // CSS transition delays. The hold starts once the loader gate opens
 // (lib/loaded), so a refresh plays: brief hold -> staggered rise.

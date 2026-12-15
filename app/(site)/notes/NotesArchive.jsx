@@ -1,6 +1,6 @@
 "use client";
 // Notes index: category filters + lead card + 2-column grid of framed
-// browser/phone mock cards, mirroring https://serhiirohachov.com/notes/.
+// browser/phone mock cards.
 // Data comes from the server page (Neon DB via lib/content.js).
 import {useState} from "react";
 import Link from "next/link";

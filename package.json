@@ -1,5 +1,6 @@
 {
-  "name": "rahmad-haris-clone-next",
+  "name": "rahmad-haris-portfolio",
+  "description": "Portfolio website of Rahmad Haris — Cloud & DevOps Engineer based in Sidoarjo, Indonesia.",
   "version": "1.0.0",
   "private": true,
   "devEngines": {

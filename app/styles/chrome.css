@@ -49,7 +49,7 @@ dialog.menu-dialog[open]{display:flex;flex-direction:column;justify-content:cent
 dialog:modal{overscroll-behavior:contain}
 dialog::backdrop{overflow:hidden;overscroll-behavior:contain;background:rgba(23,23,23,.4)}
 .menu-dialog nav{display:flex;flex-direction:column;gap:4px}
-/* --- hover/focus states (measured from the original stylesheet) + press feedback --- */
+/* --- hover/focus states + press feedback --- */
 body{overflow-x:clip}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .main-nav a{opacity:.8;transition:opacity .22s var(--ease-out)}

@@ -1,4 +1,4 @@
-/* about — matches the original: headline left, portrait right, 3-column details */
+/* about: headline left, portrait right, 3-column details */
 .about-hero{display:grid;grid-template-columns:minmax(0,827px) 286px;column-gap:38px;align-items:start;margin-top:50px;padding-right:30px;justify-content:space-between}
 .portrait{position:relative;height:405px;margin:0;overflow:hidden;background:#171717}
 .portrait-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:transform .7s cubic-bezier(.22,1,.36,1);will-change:transform}
@@ -18,7 +18,7 @@
 .about-outcomes{margin-top:36px}
 .about-outcomes ul,.about-clients ul{list-style:none;margin:0;padding:0}
 .about-outcomes li,.about-clients li{line-height:1.27;margin-bottom:1px}
-/* contact — matches the original: title/intro left, form right from x=583, statement bottom-left */
+/* contact: title/intro left, form right, statement bottom-left */
 .contact-form label{display:flex;flex-direction:column;gap:10px;font-size:12.3px;font-weight:550;letter-spacing:-.02em;text-transform:uppercase}
 .contact-form input,.contact-form select,.contact-form textarea{font:inherit;font-size:16.9px;letter-spacing:0;text-transform:none;background:transparent;border:0;border-bottom:1px solid #b9b9b5;border-radius:0;padding:5px 2px 9px;color:inherit;outline:none}
 .contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-bottom-color:var(--ink)}

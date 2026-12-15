@@ -15,7 +15,6 @@ main{padding:0 var(--pad)}img{max-width:100%}
 .logo{font-weight:700;letter-spacing:.02em}.logo i{font-style:normal;color:var(--muted)}
 .main-nav{display:flex;gap:37px;letter-spacing:.05em;text-transform:uppercase}
 .head-meta{display:flex;align-items:center;gap:10px;color:var(--muted);letter-spacing:.02em;white-space:nowrap}
-.head-meta .kyiv{color:var(--ink);font-weight:600}
 .burger{display:none;background:none;border:0;cursor:pointer;padding:8px;margin-left:8px}
 .burger span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0;transition:transform .3s var(--ease)}
 body.menu-open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}

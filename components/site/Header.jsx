@@ -1,7 +1,7 @@
 "use client";
 // Header + fullscreen menu. The menu is a native <dialog> (Modern Web Guidance: modal dialog
 // gives inert page, focus containment, Esc handling and focus return for free — no manual trap).
-// Navbar coloring mirrors the reference: transparent at the top, frosted once
+// Navbar coloring: transparent at the top, frosted once
 // scrolled, and the theme flips to dark when the section passing under the
 // bar's top-center point is marked data-section-theme="dark".
 import {useEffect, useLayoutEffect, useRef, useState} from "react";
@@ -16,7 +16,7 @@ export default function Header({menuMeta = "Sidoarjo, Indonesia — Available wo
   const linkRefs = useRef([]);
   const pathname = usePathname();
   const isActive = (u) => pathname === u || (u !== "/" && pathname.startsWith(u));
-  // Shrink on scroll down, expand back on scroll up (like the original).
+  // Shrink on scroll down, expand back on scroll up.
   const [compact, setCompact] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
