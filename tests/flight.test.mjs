@@ -57,7 +57,7 @@ test("captureFlightFromHost finds the preview by data-flight-item slug", async (
   assert.equal(seenSelector, '[data-flight-item="entrevue"]');
   assert.equal(flightPending()?.slug, "entrevue");
   // /work hover-preview captures fly slower than link thumbnails.
-  assert.equal(flightPending()?.durationMs, 1500);
+  assert.equal(flightPending()?.durationMs, 2000);
   assert.equal(await playFlight("entrevue", {}), false);
   assert.equal(flightPending(), null);
 });
