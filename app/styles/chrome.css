@@ -49,6 +49,12 @@ dialog.menu-dialog[open]{display:flex;flex-direction:column;justify-content:cent
 dialog:modal{overscroll-behavior:contain}
 dialog::backdrop{overflow:hidden;overscroll-behavior:contain;background:rgba(23,23,23,.4)}
 .menu-dialog nav{display:flex;flex-direction:column;gap:4px}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.55s;animation-timing-function:cubic-bezier(.76,0,.24,1)}
+/* During a shared-element flight the snapshots would hide the live clone
+   mid-tween (the .55s fade ends with the clone already halfway across,
+   reading as a sudden jump) — cut straight to the live destination page. */
+html.flight-pending::view-transition-old(root),html.flight-pending::view-transition-new(root){animation:none}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 /* --- hover/focus states (measured from the original stylesheet) + press feedback --- */
 body{overflow-x:clip}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
