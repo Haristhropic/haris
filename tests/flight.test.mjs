@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
-import {captureFlight, captureFlightFromHost, flightPending, flightOwnsEntrance, flightRectAt, playFlight} from "../lib/client/flight.js";
+import {captureFlight, captureFlightFromHost, flightEaseInOut, flightEaseInOutQuad, flightPending, flightOwnsEntrance, flightRectAt, playFlight} from "../lib/client/flight.js";
 
 const fakeEl = () => ({
   getBoundingClientRect: () => ({left: 0, top: 0, width: 100, height: 50}),
@@ -42,6 +42,11 @@ test("flightRectAt hits source, midpoint, and target exactly (clock tween)", () 
   // Out-of-range t clamps to the endpoints.
   assert.equal(flightRectAt(src, dst, "3px", "4px", -1).left, 671);
   assert.equal(flightRectAt(src, dst, "3px", "4px", 2).width, 651);
+  // Quadratic ease (the /work 2s glide) is already moving early: at t=.25
+  // it is 2x further along than cubic, so no dead zone after the click.
+  assert.equal(flightEaseInOutQuad(0.25), 0.125);
+  assert.equal(flightEaseInOut(0.25), 0.0625);
+  assert.equal(flightRectAt(src, dst, "3px", "4px", 0.25, flightEaseInOutQuad).left, 658.5);
 });
 
 test("captureFlightFromHost finds the preview by data-flight-item slug", async () => {
@@ -56,8 +61,10 @@ test("captureFlightFromHost finds the preview by data-flight-item slug", async (
   captureFlightFromHost("entrevue", host);
   assert.equal(seenSelector, '[data-flight-item="entrevue"]');
   assert.equal(flightPending()?.slug, "entrevue");
-  // /work hover-preview captures fly slower than link thumbnails.
+  // /work hover-preview captures fly slower, on the quadratic ease.
   assert.equal(flightPending()?.durationMs, 2000);
+  assert.equal(flightPending()?.ease, flightEaseInOutQuad);
+  assert.equal(typeof flightPending()?.capturedAt, "number");
   assert.equal(await playFlight("entrevue", {}), false);
   assert.equal(flightPending(), null);
 });
