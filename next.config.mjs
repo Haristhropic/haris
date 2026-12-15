@@ -9,11 +9,11 @@ const nextConfig = (phase) => {
     // Separate build output for dev vs production so `next dev` and `next build`
     // never share (and corrupt) the same .next manifest/cache.
     distDir: isDev ? ".next-dev" : ".next",
-    // Root view transition crossfades other navigations; during a
-    // shared-element flight it is suppressed via html.flight-pending
-    // (see chrome.css + lib/client/flight.js) so the clone is never
-    // hidden under snapshots mid-tween. Dev disables it (breaks [slug]).
-    experimental: {viewTransition: !isDev},
+    // No experimental viewTransition: the root crossfade (.55s snapshots)
+    // hides the live DOM — including the flight clone — mid-tween, which
+    // made the shared-element flight appear to jump. The flight itself is
+    // the page transition, like the reference site. (Option B; tried the
+    // suppress-only-during-flight variant in 99ff8ea, user chose total.)
     async headers() {
       return [
         {
