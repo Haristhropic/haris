@@ -9,7 +9,8 @@
 .cloud3d:active{cursor:grabbing}
 .cloud3d canvas{display:block;width:100%;height:100%}
 .closing-cta{position:relative;z-index:2}
-@media(max-width:700px){.closing-top{min-height:130px}.closing .cloud3d{width:min(80vw,340px);height:210px;top:2px;right:-14px}}
+@media(max-width:700px){.closing .closing-main{padding-top:20px}.closing-top{min-height:64px}.foot-nav{padding-top:0}.closing .cloud3d{left:50%;right:auto;transform:translateX(-50%);width:min(88vw,360px);height:210px;top:29px}}
+@media(max-width:360px){.closing .cloud3d{top:64px}}
 .foot-cloud svg{overflow:visible;display:block}
 .cloud-main{transform-box:fill-box;animation:cloudFloat 4.6s ease-in-out infinite alternate}
 .cloud-small{transform-box:fill-box;animation:cloudDrift 6.4s ease-in-out infinite alternate}
