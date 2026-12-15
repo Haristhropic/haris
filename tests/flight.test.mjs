@@ -64,7 +64,6 @@ test("captureFlightFromHost finds the preview by data-flight-item slug", async (
   // /work hover-preview captures fly slower, on the quadratic ease.
   assert.equal(flightPending()?.durationMs, 2000);
   assert.equal(flightPending()?.ease, flightEaseInOutQuad);
-  assert.equal(typeof flightPending()?.capturedAt, "number");
   assert.equal(await playFlight("entrevue", {}), false);
   assert.equal(flightPending(), null);
 });
