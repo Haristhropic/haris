@@ -17,6 +17,7 @@ test("capture + flightOwnsEntrance match the destination slug segment", async ()
 
   captureFlight("sofa-store", fakeEl());
   assert.equal(flightPending()?.slug, "sofa-store");
+  assert.equal(flightPending()?.durationMs, 900);
   assert.equal(flightOwnsEntrance("/work/sofa-store"), true);
   assert.equal(flightOwnsEntrance("/work/sofa-store/"), true);
   assert.equal(flightOwnsEntrance("/about"), false);
@@ -55,6 +56,8 @@ test("captureFlightFromHost finds the preview by data-flight-item slug", async (
   captureFlightFromHost("entrevue", host);
   assert.equal(seenSelector, '[data-flight-item="entrevue"]');
   assert.equal(flightPending()?.slug, "entrevue");
+  // /work hover-preview captures fly slower than link thumbnails.
+  assert.equal(flightPending()?.durationMs, 1500);
   assert.equal(await playFlight("entrevue", {}), false);
   assert.equal(flightPending(), null);
 });
