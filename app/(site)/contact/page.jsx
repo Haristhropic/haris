@@ -26,6 +26,7 @@ export default async function ContactPage() {
         <div className="contact-social">
           <a href={`mailto:${identity.email}`}>Email ↗</a>
           <a href={identity.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          {identity.github && <a href={identity.github} target="_blank" rel="noreferrer">GitHub ↗</a>}
         </div>
       </section>
     </>

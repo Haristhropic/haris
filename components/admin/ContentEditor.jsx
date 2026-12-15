@@ -22,6 +22,7 @@ function payload(s) {
     identity: {
       name: s.identity.name, role: s.identity.role, email: s.identity.email,
       linkedin: s.identity.linkedin, linkedinLabel: s.identity.linkedinLabel,
+      github: s.identity.github, githubLabel: s.identity.githubLabel,
       location: s.identity.location, availability: s.identity.availability, menuMeta: s.identity.menuMeta,
     },
     hero: {lines: s.hero.lines, bio: s.hero.bio},
@@ -90,6 +91,10 @@ export default function ContentEditor({initial, media}) {
                 <div className="ad-grid2">
                   <div className="ad-field"><label>Label LinkedIn</label><input value={s.identity.linkedinLabel} onChange={(e) => update(["identity", "linkedinLabel"], e.target.value)} /></div>
                   <div className="ad-field"><label>Lokasi</label><input value={s.identity.location} onChange={(e) => update(["identity", "location"], e.target.value)} /></div>
+                </div>
+                <div className="ad-grid2">
+                  <div className="ad-field"><label>URL GitHub</label><input value={s.identity.github || ""} onChange={(e) => update(["identity", "github"], e.target.value)} /></div>
+                  <div className="ad-field"><label>Label GitHub</label><input value={s.identity.githubLabel || ""} onChange={(e) => update(["identity", "githubLabel"], e.target.value)} /></div>
                 </div>
                 <div className="ad-grid2">
                   <div className="ad-field"><label>Ketersediaan</label><input value={s.identity.availability} onChange={(e) => update(["identity", "availability"], e.target.value)} /></div>

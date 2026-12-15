@@ -28,6 +28,7 @@ export default function Footer({site}) {
         <div className="contacts">
           <div><span>Email</span><a className="c-value" href={`mailto:${identity.email}`}>{identity.email}</a></div>
           <div><span>LinkedIn</span><a className="c-value" href={identity.linkedin} target="_blank" rel="noreferrer">{identity.linkedinLabel}</a></div>
+          {identity.github && <div><span>GitHub</span><a className="c-value" href={identity.github} target="_blank" rel="noreferrer">{identity.githubLabel}</a></div>}
           <div><span>Location</span>{identity.location}</div>
         </div>
         <div className="closing-bottom">

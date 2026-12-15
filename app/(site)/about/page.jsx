@@ -36,6 +36,7 @@ export default async function AboutPage() {
               <span className="about-label">Contact</span>
               <a href={`mailto:${identity.email}`}>{identity.email}</a>
               <a href={identity.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+              {identity.github && <a href={identity.github} target="_blank" rel="noreferrer">GitHub ↗</a>}
             </div>
             <div className="about-outcomes">
               <span className="about-label">What I work on</span>
