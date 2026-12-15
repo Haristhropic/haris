@@ -127,6 +127,9 @@ export default function FooterClouds3D() {
       const h = host.clientHeight || 1;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
+      // Fit the whole formation on portrait hosts (tablet/phone): pull the
+      // camera back as aspect narrows; desktop aspect ~2 keeps z=13.
+      camera.position.z = Math.max(13, 26 / camera.aspect);
       camera.updateProjectionMatrix();
     };
     resize();
