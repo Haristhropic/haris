@@ -6,7 +6,7 @@
 // Skipped entirely for prefers-reduced-motion; scroll locked while visible.
 import {useEffect, useLayoutEffect, useRef, useState} from "react";
 import {usePathname} from "next/navigation";
-import {useReducedMotion} from "framer-motion";
+import {useReducedMotion} from "@/lib/client/useReducedMotion";
 import {LoadingAnimation} from "./loading-animation";
 import {flightPending} from "@/lib/client/flight";
 import {setAppLoaded} from "@/lib/loaded";

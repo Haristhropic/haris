@@ -6,12 +6,11 @@
 // - tap/click the clouds 3 times -> storm mode (grey, heavier); 3 more -> clear
 // Falls back to the previous SVG FooterCloud when WebGL is unavailable.
 import {useEffect, useRef, useState} from "react";
-import * as THREE from "three";
 import FooterCloud from "./FooterCloud";
 
 // Billowy puff texture: fBm value noise shaped by an elliptical falloff, so
 // edges are irregular like a real cloud instead of perfect soft circles.
-function puffTexture(seedStart) {
+function puffTexture(THREE, seedStart) {
   const S = 256;
   const c = document.createElement("canvas");
   c.width = c.height = S;
@@ -59,6 +58,19 @@ export default function FooterClouds3D() {
   useEffect(() => {
     const host = hostRef.current;
     if (!host) return;
+    // three.js (~350KB) is dynamically imported only when the footer is
+    // near the viewport, keeping it out of the initial bundle entirely.
+    let cancelled = false;
+    let cleanup;
+    const init = async () => {
+    let THREE;
+    try {
+      THREE = await import("three");
+    } catch {
+      if (!cancelled) setFailed(true);
+      return;
+    }
+    if (cancelled) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let renderer;
     try {
@@ -75,7 +87,7 @@ export default function FooterClouds3D() {
     const camera = new THREE.PerspectiveCamera(40, 2, 0.1, 120);
     camera.position.set(0, 0, 13);
 
-    const texes = [puffTexture(11), puffTexture(733), puffTexture(3911)];
+    const texes = [puffTexture(THREE, 11), puffTexture(THREE, 733), puffTexture(THREE, 3911)];
     // White tops + shaded bases (the volume trick: darker layer sits lower).
     const whiteMats = [0.16, 0.22, 0.3].map((opacity, i) =>
       new THREE.SpriteMaterial({map: texes[i], transparent: true, opacity, depthWrite: false, color: 0xffffff}));
@@ -203,7 +215,7 @@ export default function FooterClouds3D() {
       renderer.render(scene, camera);
     });
 
-    return () => {
+    cleanup = () => {
       renderer.setAnimationLoop(null);
       window.removeEventListener("pointermove", onMove);
       host.removeEventListener("pointerdown", onDown);
@@ -216,6 +228,12 @@ export default function FooterClouds3D() {
       renderer.dispose();
       renderer.domElement.remove();
     };
+    };
+    const gate = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { gate.disconnect(); init(); }
+    }, {rootMargin: "600px"});
+    gate.observe(host);
+    return () => { cancelled = true; gate.disconnect(); cleanup?.(); };
   }, []);
 
   if (failed) return <FooterCloud />;

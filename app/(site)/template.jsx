@@ -7,7 +7,7 @@
 import {useEffect, useRef} from "react";
 import {usePathname} from "next/navigation";
 import gsap from "gsap";
-import {useReducedMotion} from "framer-motion";
+import {useReducedMotion} from "@/lib/client/useReducedMotion";
 import {flightOwnsEntrance} from "@/lib/client/flight";
 import {appLoaded, onAppLoaded} from "@/lib/loaded";
 
