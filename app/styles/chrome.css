@@ -41,7 +41,7 @@
 .closing{margin:16px 12px 16px;border-radius:20px}.closing-main{padding:48px 24px 24px;min-height:0}.contacts{grid-template-columns:1fr 1fr}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.case-intro.pending>*{opacity:1;transform:none}}
-/* --- additions: native dialog menu, view transitions, lenis --- */
+/* --- additions: native dialog menu, lenis --- */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 .menu-dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--ink);color:var(--bg)}
@@ -49,8 +49,6 @@ dialog.menu-dialog[open]{display:flex;flex-direction:column;justify-content:cent
 dialog:modal{overscroll-behavior:contain}
 dialog::backdrop{overflow:hidden;overscroll-behavior:contain;background:rgba(23,23,23,.4)}
 .menu-dialog nav{display:flex;flex-direction:column;gap:4px}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.55s;animation-timing-function:cubic-bezier(.76,0,.24,1)}
-@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 /* --- hover/focus states (measured from the original stylesheet) + press feedback --- */
 body{overflow-x:clip}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}

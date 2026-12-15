@@ -6,7 +6,7 @@
 // refs are still null then, which would leave Lenis hijacking the wheel with no raf loop).
 // Also reproduces the original's manual scroll restoration: positions are saved per-route
 // and restored immediately on back/forward navigation only.
-import {useEffect, useRef} from "react";
+import {useEffect, useLayoutEffect, useRef} from "react";
 import {usePathname} from "next/navigation";
 import {ReactLenis, useLenis} from "lenis/react";
 import gsap from "gsap";
@@ -14,6 +14,11 @@ import {ScrollTrigger} from "gsap/ScrollTrigger";
 
 const positions = new Map();
 let restoreOnPop = false;
+
+// Layout effect on the client (scroll reset must run before paint so a
+// pending shared-element flight measures the hero at its final position);
+// plain effect during SSR.
+const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 function LenisSync() {
   const lenis = useLenis(() => ScrollTrigger.update());
@@ -37,7 +42,7 @@ function LenisSync() {
     return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("popstate", onPop); };
   }, [pathname]);
 
-  useEffect(() => {
+  useIsoLayoutEffect(() => {
     if (firstRender.current) { firstRender.current = false; return; }
     const y = restoreOnPop ? (positions.get(pathname) || 0) : 0;
     restoreOnPop = false;

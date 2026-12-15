@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
-import {captureFlight, captureFlightFromHost, flightPending, flightOwnsEntrance, playFlight} from "../lib/client/flight.js";
+import {captureFlight, captureFlightFromHost, flightPending, flightOwnsEntrance, flightRectAt, playFlight} from "../lib/client/flight.js";
 
 const fakeEl = () => ({
   getBoundingClientRect: () => ({left: 0, top: 0, width: 100, height: 50}),
@@ -27,6 +27,20 @@ test("capture + flightOwnsEntrance match the destination slug segment", async ()
   // No clone host in this environment: play resolves false and clears pending.
   assert.equal(await playFlight("sofa-store", {}), false);
   assert.equal(flightPending(), null);
+});
+
+test("flightRectAt hits source, midpoint, and target exactly (clock tween)", () => {
+  const src = {left: 671, top: 692, width: 307, height: 192};
+  const dst = {left: 571, top: 36, width: 651, height: 407};
+  assert.deepEqual(flightRectAt(src, dst, "3px", "4px", 0),
+    {left: 671, top: 692, width: 307, height: 192, borderRadius: "3px"});
+  assert.deepEqual(flightRectAt(src, dst, "3px", "4px", 0.5),
+    {left: 621, top: 364, width: 479, height: 299.5, borderRadius: "3.5px"});
+  assert.deepEqual(flightRectAt(src, dst, "3px", "4px", 1),
+    {left: 571, top: 36, width: 651, height: 407, borderRadius: "4px"});
+  // Out-of-range t clamps to the endpoints.
+  assert.equal(flightRectAt(src, dst, "3px", "4px", -1).left, 671);
+  assert.equal(flightRectAt(src, dst, "3px", "4px", 2).width, 651);
 });
 
 test("captureFlightFromHost finds the preview by data-flight-item slug", async () => {
