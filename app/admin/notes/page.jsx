@@ -11,7 +11,7 @@ export default async function AdminNotesPage() {
   const [notes, media] = await Promise.all([listNotes(), listMedia()]);
   return (
     <>
-      <PageHead eyebrow="Konten" title="Notes" sub="Artikel field notes: judul, isi, sampul dan metadata." />
+      <PageHead eyebrow="Konten" title="Certificates" sub="Sertifikat: nama, penerbit, skill, gambar dokumen dan detail." />
       <NotesEditor initial={notes} media={media} />
     </>
   );

@@ -72,7 +72,6 @@ body{overflow-x:clip}
 .idx-row:hover,.idx-row:focus-visible{padding-left:clamp(8px,1vw,16px)}
 .idx-row:hover .idx-mid,.idx-row:focus-visible .idx-mid{transform:translateX(10px)}
 .note-ph{transition:transform .5s var(--ease)}
-.note-card:hover .note-ph,.note-card:focus-visible .note-ph{transform:scale(1.02)}
 .closing-cta:hover{transform:translateX(8px);text-decoration:none}
 .overlay .ov-link{transition:opacity .3s var(--ease)}
 .overlay nav:hover .ov-link{opacity:.35}
@@ -85,7 +84,7 @@ body{overflow-x:clip}
 .page-head,.sec-label,.plist,.idx,.notes-grid,.about-hero,.about-details,.contact-top,.contact-bottom{max-width:none;margin-left:0;margin-right:0}
 .ph{background:color-mix(in srgb,var(--acc,#d8d8d5) 78%,#f7f6f2)}
 h1,h2,h3{text-wrap:balance}
-p,.pdesc,.idx-desc,.note-desc{text-wrap:pretty}
+p,.pdesc,.idx-desc{text-wrap:pretty}
 body{overflow-wrap:break-word}
 .sec-label{margin-top:43px}
 .view-all{margin-bottom:56px}

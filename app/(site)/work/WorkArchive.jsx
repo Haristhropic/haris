@@ -20,8 +20,9 @@ function Row({w, i, building, onEnter, onCapture}) {
         onMouseEnter={(e) => onEnter(w, e)} onFocus={(e) => onEnter(w, e)}
         onClick={() => onCapture?.(slug)}>
         <span className="num">{String(i + 1).padStart(2, "0")}</span>
+        <span className="idx-thumb ph" aria-hidden="true"><SmartImg src={w.shots[0]} seed={`${slug}-1`} w={140} h={172} /></span>
         <span className="idx-mid"><span className="idx-title">{title}</span><span className="idx-desc">{desc}</span></span>
-        <span className="meta-t idx-cat">{building ? "In development · " : ""}{role}</span>
+        <span className="meta-t idx-cat">{building ? "In development · " : ""}{role}<span className="idx-ind">{industry}</span></span>
         <span className="num idx-year">{building ? "" : year}</span>
         <svg className="idx-arrow" viewBox="0 0 120 112" width="20" height="19" aria-hidden="true"><path d="M20 16 H100 V96 M20 96 L100 16" fill="none" stroke="currentColor" strokeWidth="4" /></svg>
       </Link>

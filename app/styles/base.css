@@ -9,7 +9,7 @@
    shifting the centered nav (and everything after it) sideways and back. */
 @media (hover:hover) and (pointer:fine){html{scrollbar-gutter:stable}}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.48;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-.num,.idx-year,.note-meta,.post-meta,.cv-meta dd{font-variant-numeric:tabular-nums}
+.num,.idx-year,.cv-meta dd{font-variant-numeric:tabular-nums}
 a{color:inherit;text-decoration:none}a:hover{text-decoration:none}
 main{padding:0 var(--pad)}img{max-width:100%}
 ::selection{background:var(--ink);color:var(--bg)}

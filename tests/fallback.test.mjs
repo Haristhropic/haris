@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
 import {FALLBACK_PROJECTS, FALLBACK_NOTES, shotsFor, phonesFor, fallbackOverview, fallbackStory} from "../lib/fallback.js";
-import {CATEGORIES} from "../lib/vocabulary.js";
+import {CATEGORIES, CERT_CATEGORIES} from "../lib/vocabulary.js";
 
 test("fallback projects are complete in final public shape", () => {
   assert.equal(FALLBACK_PROJECTS.length, 6);
@@ -24,13 +24,13 @@ test("fallback projects are complete in final public shape", () => {
   }
 });
 
-test("fallback notes are complete in final public shape", () => {
-  assert.equal(FALLBACK_NOTES.length, 3);
+test("fallback certificates are complete in final public shape", () => {
+  assert.equal(FALLBACK_NOTES.length, 14);
   for (const n of FALLBACK_NOTES) {
     assert.ok(n.meta && n.desc && n.lead && n.tags, n.slug);
-    assert.ok(CATEGORIES.includes(n.cat), `${n.slug} cat ${n.cat}`);
+    assert.ok(CERT_CATEGORIES.includes(n.cat), `${n.slug} cat ${n.cat}`);
     assert.equal(n.image, `/images/notes/${n.slug}.jpg`);
-    assert.equal(n.body, "");
+    assert.equal(typeof n.body, "string");
   }
 });
 

@@ -4,7 +4,7 @@
 .hero-h .mask{display:block;overflow:hidden}
 .hero-h .mask b{display:block;font-weight:500;animation:rise 1s var(--ease) both}
 /* Entrance animations stay paused until the loader finishes (lib/loaded.js toggles .app-ready). */
-html:not(.app-ready) .hero-h .mask b,html:not(.app-ready) .idx>li,html:not(.app-ready) .note-card,html:not(.app-ready) .flight-target{animation-play-state:paused}
+html:not(.app-ready) .hero-h .mask b,html:not(.app-ready) .idx>li,html:not(.app-ready) .cert-card,html:not(.app-ready) .flight-target{animation-play-state:paused}
 .hero-h .mask:nth-child(2) b{animation-delay:.08s}.hero-h .mask:nth-child(3) b{animation-delay:.16s}.hero-h .mask:nth-child(4) b{animation-delay:.24s}
 @keyframes rise{from{transform:translateY(105%)}to{transform:none}}
 .hero-bio{margin:41px 0 0;font-size:24px;line-height:1.6;letter-spacing:-.01em;max-width:379px}
@@ -23,7 +23,7 @@ html:not(.app-ready) .hero-h .mask b,html:not(.app-ready) .idx>li,html:not(.app-
 .meta-s{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 .pthumb{height:174px;border-radius:4px;display:block}
 .prow:hover .ptitle{text-decoration:none}
-.prow:hover,.prow:focus-visible,.idx-row:hover,.idx-row:focus-visible,.note-card:hover,.note-card:focus-visible,.next-project:hover{text-decoration:none}
+.prow:hover,.prow:focus-visible,.idx-row:hover,.idx-row:focus-visible,.cert-card:hover,.cert-card:focus-visible,.next-project:hover{text-decoration:none}
 .view-all{display:flex;align-items:center;gap:18px;padding:30px 2px;border-bottom:1px solid var(--hair);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);transition:padding-left .45s cubic-bezier(.22,1,.36,1)}
 .view-all-label{font-size:20px;letter-spacing:.04em}
 .view-all-arrow{margin-left:auto;font-size:22px;line-height:1;transition:transform .35s cubic-bezier(.22,1,.36,1)}
