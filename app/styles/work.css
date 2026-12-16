@@ -1,32 +1,14 @@
-/* work index: dense centered rows (Noomo-pattern: title/meta/arrow columns,
-   dimmed siblings + ink underline sweep on hover). Scoped .idx .idx-row
-   outranks the chrome.css grid/hover rules imported after this file. */
-.idx .idx-row{display:grid;grid-template-columns:64px minmax(0,5fr) minmax(0,3fr) 52px 28px;column-gap:28px;align-items:center;padding:20px 0;border-bottom:1px solid var(--hair);position:relative;transition:opacity .4s var(--ease-out),padding-left .64s cubic-bezier(.22,1,.36,1)}
-.idx .idx-thumb{display:none}
-.idx-title{font-size:clamp(22px,2.1vw,30px);font-weight:600;letter-spacing:-.02em;line-height:1.12;display:block}
-.idx-desc{display:block;margin-top:4px;color:#444;font-size:14.5px;line-height:1.45}
-.idx-cat{font-size:11px;line-height:1.4}
-.idx-ind{display:block;margin-top:5px;font-size:11.5px;font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--muted)}
-.idx-year{font-size:12px;text-align:right}
-.idx .idx-row::after{content:"";position:absolute;left:50%;bottom:-1px;height:1px;width:0;background:var(--ink);opacity:0;transition:left .6s var(--ease-out),width .6s var(--ease-out),opacity .3s}
-.idx .idx-row:hover::after,.idx .idx-row:focus-visible::after{left:0;width:100%;opacity:1}
-.idx:has(.idx-row:hover) .idx-row:not(:hover),.idx:has(.idx-row:focus-visible) .idx-row:not(:focus-visible){opacity:.42}
-.idx .idx-arrow{opacity:.35}
-.idx .idx-row:hover .idx-arrow,.idx .idx-row:focus-visible .idx-arrow{opacity:1}
-@media (prefers-reduced-motion: reduce){.idx .idx-row::after{transition:none}}
+/* work index */
+.idx-row{display:grid;grid-template-columns:64px 1fr auto;gap:28px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--hair)}
+.idx-title{font-size:clamp(24px,2.6vw,36px);font-weight:600;letter-spacing:-.02em;display:block}
+.idx-desc{display:block;margin-top:6px;color:#444;max-width:62ch;font-size:16.1px;line-height:1.45}
+.idx-cat{font-size:9.3px}
+.idx-year{font-size:12px}
 .work-head{padding-top:32px}
 .work-head .page-h1{margin-bottom:16px}
 .work-head .page-lead{margin-bottom:40px}
+.idx-row{padding-top:31px;padding-bottom:31px}
 .idx-row:hover .idx-title{text-decoration:none}
-@media(max-width:1000px){
-  .idx .idx-row{grid-template-columns:36px 70px minmax(0,1fr);column-gap:16px;padding:20px 0}
-  .idx .idx-thumb{display:block;width:70px;aspect-ratio:70/86;border-radius:3px}
-  .idx .idx-cat{grid-column:3;grid-row:2;max-width:76%}
-  .idx .idx-year{grid-column:3;grid-row:2;justify-self:end;align-self:start}
-  .idx .idx-arrow{display:none}
-  .idx-title{font-size:20px}
-  .idx-desc{font-size:14px}
-}
 /* case study: sticky 452px intro, 651px shots, phones row, 3-col story, black next band */
 .case{max-width:none;padding-top:32px}
 .case-grid{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);gap:clamp(40px,4.6vw,96px);align-items:start}

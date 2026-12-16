@@ -25,7 +25,7 @@ test("fallback projects are complete in final public shape", () => {
 });
 
 test("fallback certificates are complete in final public shape", () => {
-  assert.equal(FALLBACK_NOTES.length, 14);
+  assert.equal(FALLBACK_NOTES.length, 15);
   for (const n of FALLBACK_NOTES) {
     assert.ok(n.meta && n.desc && n.lead && n.tags, n.slug);
     assert.ok(CERT_CATEGORIES.includes(n.cat), `${n.slug} cat ${n.cat}`);
