@@ -99,7 +99,7 @@ body{overflow-wrap:break-word}
 .brand svg{height:22px;width:auto;display:block;transition:transform .12s var(--ease-out),height .3s var(--ease-out)}
 .brand:active svg{transform:scale(.96)}
 .brand-word{display:inline-flex;align-items:center;font-weight:400;letter-spacing:.01em}
-.brand-word + .brand-word{margin-left:.35em}
+.brand-word + .brand-word{margin-left:.12em}
 .brand-part{display:grid;grid-template-columns:0fr;opacity:0;transition:grid-template-columns .28s var(--ease-out),opacity .18s ease-out}
 .brand-part>span{overflow:hidden;white-space:nowrap;min-width:0;line-height:1;transform:translate(-3px,2px);transition:transform .28s var(--ease-out)}
 .brand:focus-visible .brand-part{grid-template-columns:1fr;opacity:1}
