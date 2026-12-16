@@ -96,7 +96,7 @@ body{overflow-wrap:break-word}
 /* --- top-center navigation: logo left, nav centered, clock right --- */
 .main-nav{position:absolute;left:50%;transform:translateX(-50%)}
 .brand{display:inline-flex;align-items:center;font-size:15px;color:var(--navfg)}
-.brand svg{height:22px;width:auto;display:block;transition:transform .12s var(--ease-out)}
+.brand svg{height:22px;width:auto;display:block;transition:transform .12s var(--ease-out),height .3s var(--ease-out)}
 .brand:active svg{transform:scale(.96)}
 .brand-word{display:inline-flex;align-items:center;font-weight:400;letter-spacing:.01em}
 .brand-word + .brand-word{margin-left:.35em}
