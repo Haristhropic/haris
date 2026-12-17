@@ -38,7 +38,7 @@ export default function AdminShell({children, unread = 0}) {
         </Link>
         <nav className="ad-nav" aria-label="Admin">
           {NAV.map(([href, label, icon]) => (
-            <Link key={href} href={href} className={pathname.startsWith(href) ? "active" : undefined}>
+            <Link key={href} href={href} aria-current={pathname.startsWith(href) ? "page" : undefined} className={pathname.startsWith(href) ? "active" : undefined}>
               {icon}{label}
               {href === "/admin/messages" && unread > 0 && <span className="ad-count">{unread}</span>}
             </Link>

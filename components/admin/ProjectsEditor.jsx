@@ -56,7 +56,7 @@ export default function ProjectsEditor({initial, media}) {
 
   return (
     <>
-      <EditorToolbar q={q} onQ={setQ} searchPlaceholder="Cari project…" searchLabel="Cari project"
+      <EditorToolbar q={q} onQ={setQ} searchPlaceholder="Cari project, slug, industri…" searchLabel="Cari project"
         newLabel="Project baru" hasDraft={hasDraft}
         onNew={() => { if (hasDraft) return; addDraft(blank()); }}>
         <select className="ad-select" value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="Filter status">
@@ -64,6 +64,7 @@ export default function ProjectsEditor({initial, media}) {
           <option value="launched">Launched</option>
           <option value="building">Currently building</option>
         </select>
+        <span className="ad-hint">{visible.length} item</span>
       </EditorToolbar>
 
       <div className="ad-list">
@@ -80,8 +81,9 @@ export default function ProjectsEditor({initial, media}) {
                 <Thumb src={covers[p.slug] || mediaMap[projectShotKey(p.slug, 1)] || (p.slug ? shotsFor(p.slug)[0] : "")} alt="" />
                 <span className="ad-item-id">
                   <b>{p.title || (isNew ? "Project baru" : p.slug)}</b>
-                  <span>{p.slug || "slug-belum-diisi"}{isNew ? " · belum disimpan" : ""}</span>
+                  <span>{p.slug || "slug-belum-diisi"}</span>
                 </span>
+                {dirty(p) && <span className="ad-badge">Belum disimpan</span>}
                 <span className={`ad-status ${p.status}`}>{p.status === "launched" ? "Launched" : "Building"}</span>
                 <span className="ad-cat">{p.category}</span>
               </>}>
@@ -91,7 +93,7 @@ export default function ProjectsEditor({initial, media}) {
                     <div className="ad-stack">
                       <div className="ad-grid2">
                         <div className="ad-field">
-                          <label htmlFor={`${key}-title`}>Judul</label>
+                          <label htmlFor={`${key}-title`}>Judul <small>wajib</small></label>
                           <input id={`${key}-title`} value={p.title} onChange={(e) => patch(key, {title: e.target.value})} />
                         </div>
                         <div className="ad-field">
@@ -124,7 +126,7 @@ export default function ProjectsEditor({initial, media}) {
                         </div>
                       </div>
                       <div className="ad-grid3">
-                        <div className="ad-field"><label>Industry <small>tampil di kartu</small></label>
+                        <div className="ad-field"><label>Industri <small>tampil di kartu</small></label>
                           <input value={p.industry} onChange={(e) => patch(key, {industry: e.target.value})} />
                         </div>
                         <div className="ad-field"><label>Role / kontribusi</label>

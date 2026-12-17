@@ -44,7 +44,7 @@ export default function ImageSlot({label, mediaKey, fallback = "", apiUrl = "", 
       setUrl(saved.url); setHas(true); setBroken(false);
       onSaved?.(saved.url);
     } catch (e) {
-      setErr(e.message || "Upload failed.");
+      setErr(e.message || "Gagal mengunggah gambar.");
     } finally {
       setBusy(false);
       if (fileRef.current) fileRef.current.value = "";
@@ -56,11 +56,11 @@ export default function ImageSlot({label, mediaKey, fallback = "", apiUrl = "", 
     setBusy(true); setErr("");
     try {
       const res = await fetch(`/api/admin/media?key=${encodeURIComponent(mediaKey)}`, {method: "DELETE"});
-      if (!res.ok) throw new Error("Could not remove the image.");
+      if (!res.ok) throw new Error("Gagal menghapus gambar.");
       setUrl(fallback); setHas(false); setBroken(false);
       onSaved?.(fallback);
     } catch (e) {
-      setErr(e.message || "Could not remove the image.");
+      setErr(e.message || "Gagal menghapus gambar.");
     } finally {
       setBusy(false);
     }

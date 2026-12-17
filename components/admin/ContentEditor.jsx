@@ -119,7 +119,7 @@ export default function ContentEditor({initial, media}) {
 
           {tab === "About" && (
             <div className="ad-sec">
-              <h3>Halaman about &amp; CV</h3>
+              <h3>Halaman about</h3>
               <div className="ad-stack">
                 <div className="ad-field"><label>Judul about</label>
                   <textarea rows={2} value={s.about.headline} onChange={(e) => update(["about", "headline"], e.target.value)} />
@@ -131,11 +131,6 @@ export default function ContentEditor({initial, media}) {
                 </div>
                 <ListEditor label="What I work on" items={s.about.outcomes} onChange={(v) => update(["about", "outcomes"], v)} />
                 <ListEditor label="Selected projects" items={s.about.clients} onChange={(v) => update(["about", "clients"], v)} />
-                <div style={{maxWidth: 320, marginTop: 6}}>
-                  <ImageSlot label="Foto portrait" mediaKey={PORTRAIT_KEY}
-                    fallback="/images/portrait.jpg?v=2" apiUrl={mediaMap[PORTRAIT_KEY] || ""} maxW={1400}
-                    onSaved={() => router.refresh()} />
-                </div>
               </div>
             </div>
           )}
@@ -178,7 +173,7 @@ export default function ContentEditor({initial, media}) {
 
           {tab === "CV & foto" && (
             <div className="ad-sec">
-              <h3>CV</h3>
+              <h3>CV &amp; foto portrait</h3>
               <div className="ad-stack">
                 <CvSlot mediaKey={CV_KEY} apiUrl={mediaMap[CV_KEY] || ""}
                   filename={s.cv.filename} size={s.cv.size} />
@@ -194,6 +189,11 @@ export default function ContentEditor({initial, media}) {
                   <textarea rows={3} value={s.cv.summary} onChange={(e) => update(["cv", "summary"], e.target.value)} />
                 </div>
                 <p className="ad-hint">Mengganti file CV langsung dipakai situs tanpa menekan Simpan. Statistik ukuran dan tahun mengikuti file yang diunggah.</p>
+                <div style={{maxWidth: 320, marginTop: 6}}>
+                  <ImageSlot label="Foto portrait — tampil di halaman about" mediaKey={PORTRAIT_KEY}
+                    fallback="/images/portrait.jpg?v=2" apiUrl={mediaMap[PORTRAIT_KEY] || ""} maxW={1400}
+                    onSaved={() => router.refresh()} />
+                </div>
               </div>
             </div>
           )}

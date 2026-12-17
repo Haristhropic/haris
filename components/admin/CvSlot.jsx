@@ -27,12 +27,12 @@ export default function CvSlot({mediaKey, apiUrl = "", filename = "", size = ""}
         body: JSON.stringify({key: mediaKey, ...prepared}),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || "Upload failed.");
+      if (!res.ok) throw new Error(data.error || "Gagal mengunggah CV.");
       setUrl(data.url); setHas(true);
       setName(file.name);
       setSizeText(formatBytes(data.size));
     } catch (e) {
-      setErr(e.message || "Upload failed.");
+      setErr(e.message || "Gagal mengunggah CV.");
     } finally {
       setBusy(false);
       if (fileRef.current) fileRef.current.value = "";
@@ -44,11 +44,11 @@ export default function CvSlot({mediaKey, apiUrl = "", filename = "", size = ""}
     setBusy(true); setErr("");
     try {
       const res = await fetch(`/api/admin/media?key=${encodeURIComponent(mediaKey)}`, {method: "DELETE"});
-      if (!res.ok) throw new Error("Could not remove the CV.");
+      if (!res.ok) throw new Error("Gagal menghapus CV.");
       setUrl("/images/cv.pdf"); setHas(false);
       setName("rahmad-haris-cv.pdf"); setSizeText("");
     } catch (e) {
-      setErr(e.message || "Could not remove the CV.");
+      setErr(e.message || "Gagal menghapus CV.");
     } finally {
       setBusy(false);
     }

@@ -17,32 +17,29 @@ export default async function DashboardPage() {
   const recentMessages = messages.slice(0, 5);
   const changed = [
     ...projects.map((p) => ({type: "Project", title: p.title, href: "/admin/projects", at: p.updated_at})),
-    ...notes.map((n) => ({type: "Note", title: n.title, href: "/admin/notes", at: n.updated_at})),
+    ...notes.map((n) => ({type: "Sertifikat", title: n.title, href: "/admin/notes", at: n.updated_at})),
   ].sort((a, b) => new Date(b.at) - new Date(a.at)).slice(0, 6);
 
   return (
     <>
-      <PageHead eyebrow="Ikhtisar" title="Dashboard" sub="Isi situs, pesan masuk dan berkas — dari satu tempat.">
-        <Link className="ad-btn" href="/admin/projects">Project baru</Link>
-        <Link className="ad-btn" href="/admin/notes">Note baru</Link>
-      </PageHead>
+      <PageHead eyebrow="Ikhtisar" title="Dashboard" sub="Isi situs, pesan masuk dan berkas — dari satu tempat." />
 
       <div className="ad-ledger">
-        <div>
+        <Link className="ad-stat" href="/admin/projects">
           <span>Projects</span>
           <strong>{projects.length}</strong>
           <small>{launched} launched · {building} building</small>
-        </div>
-        <div>
-          <span>Notes</span>
+        </Link>
+        <Link className="ad-stat" href="/admin/notes">
+          <span>Certificates</span>
           <strong>{notes.length}</strong>
-          <small>Artikel tayang</small>
-        </div>
-        <div>
-          <span>Pesan baru</span>
+          <small>{notes.length} total sertifikat</small>
+        </Link>
+        <Link className="ad-stat" href="/admin/messages">
+          <span>Pesan belum dibaca</span>
           <strong>{unread}</strong>
           <small>{messages.length} total pesan masuk</small>
-        </div>
+        </Link>
       </div>
 
       <div className="ad-cols">
@@ -50,7 +47,7 @@ export default async function DashboardPage() {
           <div className="ad-col-head">
             <h2 id="dash-inbox">Pesan masuk</h2>
             <span>{unread ? `${unread} belum dibaca` : "semua terbaca"}</span>
-            <Link className="ad-link" href="/admin/messages">Inbox ↗</Link>
+            <Link className="ad-link" href="/admin/messages">Lihat semua ↗</Link>
           </div>
           {recentMessages.length === 0 && (
             <p className="ad-empty"><b>Kosong</b>Belum ada pesan. Form kontak di situs akan mengisi daftar ini.</p>
@@ -66,7 +63,7 @@ export default async function DashboardPage() {
         <section className="ad-col" aria-labelledby="dash-changed">
           <div className="ad-col-head">
             <h2 id="dash-changed">Terakhir diubah</h2>
-            <Link className="ad-link" href="/admin/content">Situs ↗</Link>
+            <Link className="ad-link" href="/admin/content">Pengaturan situs ↗</Link>
           </div>
           {changed.map((c) => (
             <Link key={`${c.type}-${c.title}`} className="ad-row" href={c.href}>

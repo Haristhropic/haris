@@ -43,9 +43,11 @@ export default function NotesEditor({initial, media}) {
 
   return (
     <>
-      <EditorToolbar q={q} onQ={setQ} searchPlaceholder="Cari sertifikat…" searchLabel="Cari sertifikat"
+      <EditorToolbar q={q} onQ={setQ} searchPlaceholder="Cari sertifikat, slug…" searchLabel="Cari sertifikat"
         newLabel="Sertifikat baru" hasDraft={hasDraft}
-        onNew={() => { if (hasDraft) return; addDraft(blank()); }} />
+        onNew={() => { if (hasDraft) return; addDraft(blank()); }}>
+        <span className="ad-hint">{visible.length} item</span>
+      </EditorToolbar>
 
       <div className="ad-list">
         {visible.length === 0 && <p className="ad-empty"><b>Kosong</b>Tidak ada sertifikat yang cocok dengan pencarian.</p>}
@@ -60,6 +62,7 @@ export default function NotesEditor({initial, media}) {
               <ItemShell isOpen={isOpen} onToggle={() => toggle(key)} head={<>
                 <Thumb src={covers[n.slug] || mediaMap[noteCoverKey(n.slug)] || (n.slug ? `/images/notes/${n.slug}.jpg` : "")} />
                 <span className="ad-item-id"><b>{n.title || (isNew ? "Sertifikat baru" : n.slug)}</b><span>{n.slug || "slug-belum-diisi"}</span></span>
+                {dirty(n) && <span className="ad-badge">Belum disimpan</span>}
                 <span className="ad-cat">{n.category}</span>
                 <span className="ad-row-time">{fmtDate(n.updated_at)}</span>
               </>}>
@@ -68,15 +71,15 @@ export default function NotesEditor({initial, media}) {
                     <h3>Informasi</h3>
                     <div className="ad-stack">
                       <div className="ad-grid2">
-                        <div className="ad-field"><label>Nama sertifikat</label><input value={n.title} onChange={(e) => patch(key, {title: e.target.value})} /></div>
-                        <div className="ad-field"><label>Slug</label>
+                        <div className="ad-field"><label>Nama sertifikat <small>wajib</small></label><input value={n.title} onChange={(e) => patch(key, {title: e.target.value})} /></div>
+                        <div className="ad-field"><label>Slug <small>{isNew ? "wajib" : "tidak bisa diubah"}</small></label>
                           {isNew
                             ? <input value={n.slug} placeholder="nama-sertifikat" onChange={(e) => patch(key, {slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-")})} />
                             : <input value={n.slug} readOnly />}
                         </div>
                       </div>
                       <div className="ad-grid3">
-                        <div className="ad-field"><label>Domain</label>
+                        <div className="ad-field"><label>Domain <small>tampil di kartu sertifikat</small></label>
                           <select value={n.category} onChange={(e) => patch(key, {category: e.target.value})}>
                             {CERT_CATEGORIES.map((c) => <option key={c} value={c}>{CERT_CATEGORY_LABELS[c]}</option>)}
                           </select>
@@ -84,7 +87,7 @@ export default function NotesEditor({initial, media}) {
                         <div className="ad-field"><label>Penerbit · tahun terbit</label>
                           <input value={n.meta} placeholder="Amazon Web Services · 2025" onChange={(e) => patch(key, {meta: e.target.value})} />
                         </div>
-                        <div className="ad-field"><label>Urutan</label><input type="number" value={n.position} onChange={(e) => patch(key, {position: Number(e.target.value)})} /></div>
+                        <div className="ad-field"><label>Urutan <small>0 paling atas</small></label><input type="number" value={n.position} onChange={(e) => patch(key, {position: Number(e.target.value)})} /></div>
                       </div>
                       <div className="ad-field"><label>Ringkasan skill <small>tampil di daftar sertifikat</small></label>
                         <textarea rows={2} value={n.description} onChange={(e) => patch(key, {description: e.target.value})} />
