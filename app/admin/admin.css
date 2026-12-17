@@ -1,6 +1,7 @@
 /* Superadmin — the site's own paper, Helvetica and hairlines, arranged as a
    working desk: rules instead of cards, underline fields, one ink accent. */
 .ad-shell,.ad-login{
+  color-scheme:light;
   --ad-bg:#f2f2f0;--ad-paper:#fff;--ad-ink:#171717;--ad-muted:#858585;--ad-faint:#a9a9a5;
   --ad-line:#d8d8d5;--ad-line-2:#b9b9b5;--ad-wash:#e9e9e6;--ad-danger:#a32a20;--ad-ok:#3d6b52;
 }
@@ -220,8 +221,8 @@ a.ad-row:hover{background:var(--ad-wash);padding-left:8px}
 .ad-reader-body{font-size:14px;line-height:1.7;white-space:pre-wrap;border-top:1px solid var(--ad-line);padding-top:20px;margin-top:22px;max-width:68ch}
 
 /* ---------- login ---------- */
-.ad-login{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:32px;background:var(--ad-bg);font-family:var(--sans);color:var(--ad-ink,#171717)}
-.ad-login-card{width:100%;max-width:390px;background:transparent;border:0;border-top:2px solid var(--ad-ink,#171717);padding:26px 0 0}
+.ad-login{min-height:100vh;min-height:100dvh;display:grid;place-items:start center;padding:72px 20px 48px;background:var(--ad-bg);font-family:var(--sans);color:var(--ad-ink,#171717)}
+.ad-login-card{width:100%;max-width:390px;background:#fff;border:1px solid var(--ad-line,#d8d8d5);border-radius:14px;padding:30px 28px 26px}
 .ad-login-brand{display:flex;align-items:center;gap:11px;margin-bottom:34px}
 .ad-login-brand .ad-brand-mark{width:34px;height:34px}
 .ad-login-brand b{display:block;font-size:13px;font-weight:600;letter-spacing:-.01em}
