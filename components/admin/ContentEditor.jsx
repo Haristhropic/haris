@@ -145,10 +145,7 @@ export default function ContentEditor({initial, media}) {
                 <div className="ad-field"><label>Statement bawah</label>
                   <textarea rows={2} value={s.contact.statement} onChange={(e) => update(["contact", "statement"], e.target.value)} />
                 </div>
-                <div className="ad-grid2">
-                  <ListEditor label="Pilihan topik" items={s.contact.topics} onChange={(v) => update(["contact", "topics"], v)} />
-                  <ListEditor label="Pilihan budget" items={s.contact.budgets} onChange={(v) => update(["contact", "budgets"], v)} />
-                </div>
+                <ListEditor label="Pilihan topik" items={s.contact.topics} onChange={(v) => update(["contact", "topics"], v)} />
                 <p className="ad-hint">Email dan LinkedIn untuk halaman kontak diambil dari tab Identitas.</p>
               </div>
             </div>

@@ -16,7 +16,7 @@ export default async function ContactPage() {
           <h1 className="contact-h1">Contact</h1>
           <p className="contact-intro">{contact.intro}</p>
         </div>
-        <Reveal><ContactForm topics={contact.topics} budgets={contact.budgets} /></Reveal>
+        <Reveal><ContactForm topics={contact.topics} /></Reveal>
       </section>
       <section className="contact-bottom">
         <p className="contact-statement">{contact.statement}</p>

@@ -3,7 +3,7 @@
 // database (visible in the admin inbox). Success only after a real 200.
 import {useState} from "react";
 
-export default function ContactForm({topics = [], budgets = []}) {
+export default function ContactForm({topics = []}) {
   const [state, setState] = useState("idle");
   const [error, setError] = useState("");
 
@@ -40,8 +40,6 @@ export default function ContactForm({topics = [], budgets = []}) {
       <label>Email*<input name="email" type="email" required autoComplete="email" /></label>
       <label>Topic*<select name="topic" required>{topics.map((t) => <option key={t}>{t}</option>)}</select></label>
       <label>Phone number<input name="phone" type="tel" autoComplete="tel" /></label>
-      <label>Budget*<select name="budget" required>{budgets.map((b) => <option key={b}>{b}</option>)}</select></label>
-      <label>Attach a file<input name="attachment" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.zip" /></label>
       <label className="wide">Message*<textarea name="message" rows={5} required /></label>
       {error && <p className="admin-error wide" role="alert">{error}</p>}
       <button className="btn-dark wide" type="submit" disabled={state === "sending"}>
