@@ -45,7 +45,7 @@ export default function LoginForm() {
           {error && <p className="ad-error" role="alert">{error}</p>}
           <button type="submit" className="ad-btn primary" disabled={busy}>{busy ? "Memeriksa…" : "Masuk ke dashboard"}</button>
         </form>
-        <p className="ad-note">Satu akun admin. Sesi masuk berlaku 7 hari.</p>
+        <p className="ad-note">Satu akun admin. Sesi masuk berlaku 1 hari.</p>
       </div>
     </div>
   );
