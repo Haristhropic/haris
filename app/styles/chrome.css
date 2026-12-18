@@ -35,7 +35,7 @@
 .hero{grid-template-columns:1fr;gap:8px}.hero-bio{margin-top:24px}
 .prow{grid-template-columns:44px 1fr;min-height:0}.prow .meta-stack{grid-column:2;text-align:left}.pthumb{grid-column:2;width:100%;height:auto;aspect-ratio:278/174}
 .idx-row{grid-template-columns:44px 1fr}.idx-row .meta-stack{grid-column:2}
-.case-grid{grid-template-columns:1fr}.case-intro{position:static}.phones{grid-template-columns:repeat(3,1fr)}.phone{height:auto;aspect-ratio:248/537}
+.case-grid{grid-template-columns:1fr}.case-intro{position:static}
 .notes-grid{grid-template-columns:1fr}
 .about-hero{grid-template-columns:1fr}.about-grid{grid-template-columns:1fr;gap:48px}.portrait{max-width:286px}
 .contact-top{grid-template-columns:minmax(0,1fr)}
