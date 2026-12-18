@@ -3,6 +3,7 @@
 // "![caption](image)" figures, and **bold** / *italic* / [links](url) inline.
 // Deliberately small: note bodies are prose, not a document editor.
 import SmartImg from "@/components/site/SmartImg";
+import {safeHttpUrl} from "@/lib/vocabulary";
 
 function inline(text, keyBase) {
   const parts = [];
@@ -16,8 +17,10 @@ function inline(text, keyBase) {
     if (token.startsWith("**")) parts.push(<strong key={`${keyBase}-${i++}`}>{token.slice(2, -2)}</strong>);
     else if (token.startsWith("[")) {
       const [, label, url] = token.match(/\[([^\]]+)\]\(([^)]+)\)/);
-      const external = /^https?:/.test(url);
-      parts.push(<a key={`${keyBase}-${i++}`} href={url} {...(external ? {target: "_blank", rel: "noreferrer"} : {})}>{label}</a>);
+      const href = safeHttpUrl(url) || (/^(mailto:|tel:|\/|#)/i.test(url.trim()) ? url.trim() : null);
+      parts.push(href
+        ? <a key={`${keyBase}-${i++}`} href={href} {...(/^https?:/i.test(href) ? {target: "_blank", rel: "noreferrer"} : {})}>{label}</a>
+        : label);
     } else parts.push(<em key={`${keyBase}-${i++}`}>{token.slice(1, -1)}</em>);
     last = m.index + token.length;
   }

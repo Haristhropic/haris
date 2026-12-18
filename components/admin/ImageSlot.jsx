@@ -20,12 +20,25 @@ export default function ImageSlot({label, mediaKey, fallback = "", apiUrl = "", 
     setBusy(true); setErr("");
     try {
       const {blob, filename, size} = await prepareImageAvif(file, phone ? 720 : maxW);
+      // Signed params from the server when available; unsigned preset is the
+      // fallback so uploads keep working before the API secret is configured.
+      const signRes = await fetch("/api/admin/cloudinary-sign", {
+        method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({publicId: mediaKey}),
+      });
+      const sign = await signRes.json().catch(() => ({}));
+      if (!signRes.ok) throw new Error(sign.error || "Upload gagal.");
       const form = new FormData();
       form.append("file", blob, filename);
-      form.append("upload_preset", CLOUDINARY_PRESET);
       form.append("folder", CLOUDINARY_FOLDER);
       form.append("public_id", mediaKey);
-      const up = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`, {method: "POST", body: form});
+      if (sign.signed) {
+        form.append("api_key", sign.apiKey);
+        form.append("timestamp", String(sign.timestamp));
+        form.append("signature", sign.signature);
+      } else {
+        form.append("upload_preset", CLOUDINARY_PRESET);
+      }
+      const up = await fetch(`https://api.cloudinary.com/v1_1/${sign.cloud || CLOUDINARY_CLOUD}/image/upload`, {method: "POST", body: form});
       const data = await up.json().catch(() => ({}));
       if (!up.ok) throw new Error(data.error?.message || "Upload ke Cloudinary gagal.");
       const res = await fetch("/api/admin/media", {

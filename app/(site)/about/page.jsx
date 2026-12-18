@@ -2,6 +2,7 @@ import Link from "next/link";
 import Reveal from "@/components/site/Reveal";
 import CvDownload from "./CvDownload";
 import {getSite} from "@/lib/server/content";
+import {safeHttpUrl} from "@/lib/vocabulary";
 
 export const metadata = {title: "About — Website & App Developer"};
 export const revalidate = 60;
@@ -35,8 +36,8 @@ export default async function AboutPage() {
             <div className="about-contact">
               <span className="about-label">Contact</span>
               <a href={`mailto:${identity.email}`}>{identity.email}</a>
-              <a href={identity.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
-              {identity.github && <a href={identity.github} target="_blank" rel="noreferrer">GitHub ↗</a>}
+              {safeHttpUrl(identity.linkedin) && <a href={safeHttpUrl(identity.linkedin)} target="_blank" rel="noreferrer">LinkedIn ↗</a>}
+              {safeHttpUrl(identity.github) && <a href={safeHttpUrl(identity.github)} target="_blank" rel="noreferrer">GitHub ↗</a>}
             </div>
             <div className="about-outcomes">
               <span className="about-label">What I work on</span>

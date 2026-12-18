@@ -1,6 +1,7 @@
 import Reveal from "@/components/site/Reveal";
 import ContactForm from "./ContactForm";
 import {getSite} from "@/lib/server/content";
+import {safeHttpUrl} from "@/lib/vocabulary";
 
 export const metadata = {title: "Contact — Hire a Website & App Developer"};
 export const revalidate = 60;
@@ -25,8 +26,8 @@ export default async function ContactPage() {
         </div>
         <div className="contact-social">
           <a href={`mailto:${identity.email}`}>Email ↗</a>
-          <a href={identity.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
-          {identity.github && <a href={identity.github} target="_blank" rel="noreferrer">GitHub ↗</a>}
+          {safeHttpUrl(identity.linkedin) && <a href={safeHttpUrl(identity.linkedin)} target="_blank" rel="noreferrer">LinkedIn ↗</a>}
+          {safeHttpUrl(identity.github) && <a href={safeHttpUrl(identity.github)} target="_blank" rel="noreferrer">GitHub ↗</a>}
         </div>
       </section>
     </>
