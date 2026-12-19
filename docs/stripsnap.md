@@ -41,14 +41,10 @@ jalur yang sama dengan hasil kamera.
 
 ```text
 Browser tamu / admin
-  -> Next.js 16 (App Router) di Vercel
+  -> Next.js (App Router) di Vercel
        halaman publik, booth, studio, galeri, admin
-  -> /api/* diteruskan ke satu aplikasi Hono
-       (src/app/api/[...path]/route.ts -> src/server/app.ts)
-       admin.ts    sesi admin, frame, foto publik
-       sessions.ts simpan sesi, unduh, Live Photo
-       public.ts   katalog frame, galeri, proxy file
-       cron.ts     retensi dan penghapusan otomatis
+  -> Route API Next.js
+       sesi foto, unduh, katalog frame, galeri, cron retensi
   -> Neon Postgres (Drizzle ORM)
        sesi foto, frame admin, pengguna admin, hitungan unduhan
   -> Vercel Blob privat (produksi) / folder lokal (dev)
@@ -57,11 +53,11 @@ Browser tamu / admin
        foto galeri publik dan frame buatan admin
 ```
 
-Keputusan penting di lapisan API: seluruh `/api/*` ditangani satu aplikasi
-Hono di belakang satu catch-all route handler. Menambah endpoint berarti
-mendaftarkannya di modul rutenya, bukan membuat file route baru. Bentuk
-request/response dan perilaku keamanannya dijaga sama dengan versi route
-handler sebelumnya.
+Komponen server dan client dipisah mengikuti pola App Router. Halaman hasil
+dan foto pertama galeri dirender di server supaya gambar pertama ditemukan
+tanpa menunggu hidrasi. Booth, studio, dan tombol unduh adalah komponen
+client karena ketiganya berinteraksi langsung dengan kamera, canvas, dan
+klik unduh.
 
 ## Data dan penyimpanan
 
@@ -97,16 +93,17 @@ dan menempel di strip sebagai bagian dari PNG final, bukan lapisan terpisah.
 
 ## Admin dan keamanan
 
-Dashboard admin sengaja tidak ditautkan dari UI mana pun dan memasang
-`robots: noindex`; pintunya disembunyikan, kuncinya adalah sesi. Login
-memakai JWT HS256 (`SESSION_SECRET`) berumur 8 jam yang tetap dicek ke
-database: role harus ADMIN dan fingerprint hash password di klaim `pwd` harus
-cocok, jadi ganti password langsung mematikan semua sesi lama. Login dibatasi
-10 percobaan per 10 menit per IP, dan email yang tidak ada tetap melewati
-verifikasi scrypt dengan hash dummy agar waktu respons tidak membocorkan
-email mana yang terdaftar. Akun admin dibuat oleh seed dari `ADMIN_EMAIL` dan
-`ADMIN_PASSWORD` yang wajib diisi manual, minimal 12 karakter, tanpa nilai
-default.
+Dashboard ada di `/admin`, sengaja tidak ditautkan dari beranda atau footer
+dan halamannya memasang `robots: noindex`. Itu menyembunyikan pintunya, bukan
+menguncinya. Login memeriksa email dan password terhadap tabel `users`,
+menolak role selain `ADMIN`, lalu memasang cookie sesi yang ditandatangani
+HMAC dengan kunci `SESSION_SECRET`. Yang mengunci adalah pemeriksaan sesi di
+setiap aksi admin, yang membalas `401` tanpa cookie yang sah. Akun admin
+pertama dibuat oleh seed dari `ADMIN_EMAIL` dan `ADMIN_PASSWORD`. Seed
+bersifat upsert berdasarkan email: mengganti password lalu menjalankan seed
+lagi memperbarui akun yang sama, sedangkan mengganti email membuat akun
+admin kedua dan akun lama tetap aktif. Kredensial contoh hanya untuk lokal
+dan harus diganti sebelum deploy.
 
 Retensi berjalan lewat `POST /api/cron/cleanup` dengan bearer token
 `CRON_SECRET`, dijadwalkan harian oleh Vercel cron. Sesi privat dan filenya
@@ -141,6 +138,17 @@ layout otomatis, tally unduhan tanpa reload, semua rute dan tautan navigasi,
 serta dialog kembali dari booth dan studio. Verifikasi rilis yang dipakai:
 typecheck, lint, build produksi, lalu rangkaian e2e itu.
 
+## Keterbatasan yang diakui
+
+Dokumentasi baru proyek ini mencatat tiga keterbatasan secara terbuka.
+Belum ada pendaftaran organizer mandiri: satu-satunya akun admin dibuat oleh
+seed, jadi jalur self-serve belum ada. Belum ada lapisan i18n di UI aplikasi:
+UI yang terpasang masih berbahasa Indonesia penuh, dan komitmen dwibahasa
+saat ini hidup di dokumentasi, bukan di aplikasi. Endpoint unggah sesi
+publik belum memakai autentikasi dan belum ada rate limit, jadi untuk
+produk internet terbuka itu adalah vektor biaya dan penyalahgunaan yang
+harus ditutup sebelum pendaftaran umum dibuka.
+
 ## Deployment
 
 Produksi berjalan di Vercel: import repo, set `DATABASE_URL`,
@@ -148,4 +156,6 @@ Produksi berjalan di Vercel: import repo, set `DATABASE_URL`,
 store privat, jalankan migrasi Drizzle sekali di database baru, lalu deploy
 branch `main`. Kamera hanya aktif di HTTPS, jadi domain produksi adalah
 syarat fungsi, bukan kosmetik. QR dan tautan berbagi mengikuti origin
-request, jadi tetap benar di domain produksi maupun preview.
+request, jadi tetap benar di domain produksi maupun preview. Batas unggahan
+PNG final adalah 4 MB di Vercel dan 12 MB di lokal, ditegakkan di
+`POST /api/sessions`.
