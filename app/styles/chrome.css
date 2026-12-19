@@ -60,7 +60,7 @@ body{overflow-x:clip}
 .pthumb{transition:transform .45s var(--ease)}
 .prow:hover,.prow:focus-visible{padding-left:12px;background-color:color-mix(in srgb,var(--project-accent,#171717) 6%,transparent)}
 .prow:hover .ptitle-cell,.prow:focus-visible .ptitle-cell{transform:translateX(8px)}
-.prow:hover .pdesc,.prow:focus-visible .pdesc{max-height:5em;opacity:1;transform:translateY(0)}
+.prow:hover .pdesc,.prow:focus-visible .pdesc{grid-template-rows:1fr;opacity:1;transform:translateY(0)}
 .prow:hover .pthumb,.prow:focus-visible .pthumb{transform:scale(1.18);position:relative;z-index:2}
 .meta-stack{position:relative;z-index:3;transition:transform .45s var(--ease)}
 .prow:hover .meta-stack,.prow:focus-visible .meta-stack{transform:translateX(-22px)}

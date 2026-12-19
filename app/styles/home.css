@@ -16,8 +16,9 @@ html:not(.app-ready) .hero-h .mask b,html:not(.app-ready) .idx>li,html:not(.app-
 .prow{display:grid;grid-template-columns:70px 1fr auto 278px;align-items:center;gap:28px;min-height:219px;border-bottom:1px solid var(--hair);padding:22px 0}
 .num{font-family:var(--mono);font-size:13px;color:var(--muted)}
 .ptitle{font-size:clamp(30px,3.4vw,44px);font-weight:600;letter-spacing:-.03em;line-height:1.05;display:block}
-.pdesc{display:block;margin-top:10px;max-width:46ch;font-size:15.3px;color:#444;max-height:0;opacity:0;overflow:hidden;transform:translateY(6px);transition:max-height .45s var(--ease),opacity .45s var(--ease),transform .45s var(--ease)}
-@media(hover:none){.pdesc{max-height:none;opacity:1;transform:none;overflow:visible}}
+.pdesc{display:grid;grid-template-rows:0fr;margin-top:10px;max-width:46ch;font-size:15.3px;color:#444;opacity:0;transform:translateY(6px);transition:grid-template-rows .45s var(--ease),opacity .45s var(--ease),transform .45s var(--ease)}
+.pdesc-inner{overflow:hidden;min-height:0}
+@media(hover:none){.pdesc{grid-template-rows:1fr;opacity:1;transform:none}.pdesc-inner{overflow:visible}}
 .meta-stack{text-align:right;display:block}
 .meta-t{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .meta-s{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}
