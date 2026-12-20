@@ -66,6 +66,20 @@ export default async function CaseStudy({params}) {
         </div>
       </div>
 
+      {(w.slug === "montra" || w.slug === "safetylog") && (
+        <section className="phones-section">
+          <div className="phones-head">
+            <span className="meta-s">On mobile</span>
+            <span className="meta-s">{w.phones.length} screens</span>
+          </div>
+          <div className="phones">
+            {w.phones.map((src, i) => (
+              <Shot key={i} accent={w.accent} label={`${w.title} — mobile screen ${i + 1}`} className="phone" src={src} />
+            ))}
+          </div>
+        </section>
+      )}
+
       <Reveal as="section" className="case-story">
         {labels.map((label, i) => (
           <div key={label}>
